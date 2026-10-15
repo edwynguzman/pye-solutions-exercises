@@ -1,0 +1,120 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 1 del tercer parcial del período 2-2024
+% Ubicación: exams/2024_2/exam_03/exercises/ex_01.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 1}
+
+Sean $(U, V)$ variables aleatorias continuas cuya función de distribución acumulada (FDA) conjunta es:
+\begin{equation*}
+    F(u, v) = (1 - e^{-\alpha u})(1 - e^{-\beta v}), \qquad \text{para } u \ge 0 \;\land\; v \ge 0 \quad (\text{con } \alpha, \beta > 0)
+\end{equation*}
+valiendo $0$ en cualquier otro caso. Explicando y justificando formalmente cada paso:
+
+\begin{enumerate}[i)]
+    \item Determine las respectivas FDA y fdp marginales con sus correspondientes medias y varianzas.
+    \item ¿Son $(U, V)$ variables aleatorias independientes? (Sí/No) ¿Por qué?
+    \item Para $\alpha = 1/2$ y $\beta = 1/3$, calcule $P(U > 3 \lor V > 2)$.
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Funciones de distribución marginales, densidades marginales, medias y varianzas}
+
+\textbf{1. Funciones de distribución acumulada (FDA) marginales:}
+Para obtener la probabilidad acumulada de una sola variable a partir de la conjunta, hacemos tender la otra variable hacia infinito ($\infty$). 
+
+Como $\lim_{v \to \infty} e^{-\beta v} = 0$ y $\lim_{u \to \infty} e^{-\alpha u} = 0$:
+\begin{align*}
+    F_U(u) &= \lim_{v \to \infty} F(u, v) = \lim_{v \to \infty} (1 - e^{-\alpha u})(1 - e^{-\beta v}) = (1 - e^{-\alpha u})(1 - 0) = \mathbf{1 - e^{-\alpha u}}, \quad \text{si } u \ge 0 \\
+    F_V(v) &= \lim_{u \to \infty} F(u, v) = \lim_{u \to \infty} (1 - e^{-\alpha u})(1 - e^{-\beta v}) = (1 - 0)(1 - e^{-\beta v}) = \mathbf{1 - e^{-\beta v}}, \quad \text{si } v \ge 0
+\end{align*}
+valiendo $0$ en cualquier otro caso.
+
+\textbf{2. Funciones de densidad de probabilidad (fdp) marginales:}
+Por el teorema fundamental del cálculo, la función de densidad es la derivada ordinaria de la función acumulada:
+\begin{align*}
+    f_U(u) &= \frac{d}{du} F_U(u) = \frac{d}{du}\left(1 - e^{-\alpha u}\right) = -(-\alpha e^{-\alpha u}) = \mathbf{\alpha e^{-\alpha u}}, \quad \text{si } u \ge 0 \\
+    f_V(v) &= \frac{d}{dv} F_V(v) = \frac{d}{dv}\left(1 - e^{-\beta v}\right) = -(-\beta e^{-\beta v}) = \mathbf{\beta e^{-\beta v}}, \quad \text{si } v \ge 0
+\end{align*}
+valiendo $0$ en cualquier otro caso.
+
+\textbf{3. Medias y varianzas marginales:}
+Reconocemos de inmediato que ambas variables aleatorias siguen distribuciones exponenciales:
+\begin{equation*}
+    U \sim \text{Exp}(\alpha), \qquad V \sim \text{Exp}(\beta)
+\end{equation*}
+Por las propiedades teóricas de la distribución exponencial, donde la media es la inversa del parámetro y la varianza es la inversa del parámetro al cuadrado:
+\begin{align*}
+    E(U) &= \mathbf{\frac{1}{\alpha}}, \qquad \text{Var}(U) = \mathbf{\frac{1}{\alpha^2}} \\
+    E(V) &= \mathbf{\frac{1}{\beta}}, \qquad \text{Var}(V) = \mathbf{\frac{1}{\beta^2}}
+\end{align*}
+
+\itemSol{ii}{Estudio de independencia estadística entre $U$ y $V$}
+
+Por definición teórica, dos variables aleatorias continuas son independientes si y solo si su función de distribución acumulada conjunta se factoriza exactamente como el producto de sus respectivas funciones de distribución acumulada marginales para todos los pares $(u, v)$:
+\begin{equation*}
+    F(u, v) = F_U(u) \cdot F_V(v), \qquad \forall (u, v) \in \mathbb{R}^2
+\end{equation*}
+
+Multiplicamos las funciones marginales que calculamos en el ítem anterior:
+\begin{equation*}
+    F_U(u) \cdot F_V(v) = (1 - e^{-\alpha u})(1 - e^{-\beta v})
+\end{equation*}
+Esta expresión coincide de forma idéntica con la función $F(u, v)$ dada en el enunciado para todo $u \ge 0 \land v \ge 0$. Cuando $u < 0$ o $v < 0$, ambos miembros valen idénticamente $0$.
+
+Por consiguiente, se concluye formalmente que $U$ y $V$ \textbf{SÍ son variables aleatorias independientes}.
+
+\itemSol{iii}{Cálculo de $P(U > 3 \lor V > 2)$ para $\alpha = 1/2$ y $\beta = 1/3$}
+
+El símbolo ``$\lor$'' representa el operador lógico disyuntivo (unión de eventos). Buscamos la probabilidad de que $U > 3$ o bien $V > 2$ (o ambos).
+
+\textbf{Método por el complemento (más rápido y directo):}
+El evento complementario a que ocurra al menos uno de los dos eventos es que no ocurra ninguno de ellos, es decir, que simultáneamente $U \le 3$ e $V \le 2$:
+\begin{equation*}
+    P(U > 3 \lor V > 2) = 1 - P(U \le 3 \land V \le 2) = 1 - F(3, 2)
+\end{equation*}
+Sustituimos $u = 3$, $v = 2$, $\alpha = 1/2$ y $\beta = 1/3$ en la función acumulada conjunta:
+\begin{align*}
+    F(3, 2) &= \left( 1 - e^{-(1/2)(3)} \right) \left( 1 - e^{-(1/3)(2)} \right) \\
+            &= \left( 1 - e^{-3/2} \right) \left( 1 - e^{-2/3} \right) = \left( 1 - e^{-1{,}5} \right) \left( 1 - e^{-2/3} \right)
+\end{align*}
+Desarrollamos el producto de los dos paréntesis:
+\begin{equation*}
+    F(3, 2) = 1 - e^{-1{,}5} - e^{-2/3} + e^{-1{,}5 - 2/3}
+\end{equation*}
+Restando de 1:
+\begin{align*}
+    P(U > 3 \lor V > 2) &= 1 - \left[ 1 - e^{-1{,}5} - e^{-2/3} + e^{-1{,}5 - 2/3} \right] \\
+    &= e^{-1{,}5} + e^{-2/3} - e^{-(3/2 + 2/3)}
+\end{align*}
+Sumando las fracciones del exponente: $\frac{3}{2} + \frac{2}{3} = \frac{9 + 4}{6} = \frac{13}{6} \approx 2{,}1667$.
+
+Por tanto, la expresión analítica exacta es:
+\begin{equation*}
+    P(U > 3 \lor V > 2) = e^{-1{,}5} + e^{-2/3} - e^{-13/6}
+\end{equation*}
+
+Calculamos cada término numéricamente para obtener el valor final:
+\begin{itemize}
+    \item $e^{-1{,}5} \approx 0{,}22313016$
+    \item $e^{-2/3} \approx 0{,}51341712$
+    \item $e^{-13/6} \approx 0{,}11455884$
+\end{itemize}
+\begin{equation*}
+    P(U > 3 \lor V > 2) = 0{,}22313016 + 0{,}51341712 - 0{,}11455884 \approx \mathbf{0{,}62198844} \quad (62{,}20\%)
+\end{equation*}
+
+\end{document}

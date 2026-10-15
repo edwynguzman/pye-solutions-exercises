@@ -1,0 +1,272 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 4 del tercer parcial del período 2-2024
+% Ubicación: exams/2024_2/exam_03/exercises/ex_04.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 4}
+
+Sean dos Cadenas de Markov ($A, B$) con espacio de estados $S = \{0, 1, 2, 3, 4, 5, 6\}$ cuyas respectivas Matrices de Probabilidad de Transición ($P_A, P_B$) son las siguientes:
+
+\begin{equation*}
+    P_A =
+    \begin{bmatrix}
+        0{,}8 & 0   & 0{,}1 & 0   & 0   & 0 & 0{,}1 \\
+        0   & 0   & 0{,}6 & 0{,}4 & 0   & 0 & 0   \\
+        0   & 1   & 0   & 0   & 0   & 0 & 0   \\
+        0   & 0   & 0   & 0   & 0   & 0 & 1   \\
+        0   & 0{,}2 & 0   & 0{,}3 & 0{,}5 & 0 & 0   \\
+        0   & 0{,}1 & 0   & 0   & 0   & 0 & 0{,}9 \\
+        0   & 0   & 0{,}3 & 0{,}7 & 0   & 0 & 0
+    \end{bmatrix},
+    \qquad
+    P_B =
+    \begin{bmatrix}
+        0   & 0 & 1 & 0   & 0   & 0   & 0 \\
+        0   & 0 & 0 & 0{,}7 & 0{,}3 & 0   & 0 \\
+        0   & 0 & 0 & 0   & 0{,}2 & 0{,}8 & 0 \\
+        0   & 0 & 0 & 0   & 0   & 0   & 1 \\
+        0{,}5 & 0 & 0 & 0{,}1 & 0   & 0{,}4 & 0 \\
+        0   & 1 & 0 & 0   & 0   & 0   & 0 \\
+        0{,}6 & 0 & 0 & 0   & 0{,}4 & 0   & 0
+    \end{bmatrix}
+\end{equation*}
+
+Explicando y justificando formalmente cada paso:
+\begin{enumerate}[i)]
+    \item Dibuje el correspondiente Diagrama de Transición de Estados y clasifique los estados de cada una de dichas Cadenas de Markov, indicando si es Ergódica o no y por qué.
+    \item Usando $P_A$ calcule: $P(X_5 = 3 \mid X_2 = 4)$ sin redondear.
+    \item Si existe (para A o B) calcule el correspondiente Vector Límite de Probabilidad de Estado
+    \begin{equation*}
+        \boldsymbol{\Pi} = (\pi_0 ;\, \pi_1 ;\, \pi_2 ;\, \pi_3 ;\, \pi_4 ;\, \pi_5 ;\, \pi_6)
+    \end{equation*}
+    Aquí solamente son válidos algunos de los siguientes valores, sin redondear:
+    \begin{center}
+    \footnotesize
+    75/428 ; 90/321 ; 91/642 ; 41/642 ; 53/321 ; 29/321 ; 55/428 ; 57/642 ; 83/642 ; 50/321 ; 25/428 ; 33/428
+    \end{center}
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Diagramas de transición, clasificación de estados y estudio de ergodicidad}
+
+Presentamos los diagramas de transición de ambas cadenas respetando fielmente la distribución espacial solicitada en el examen:
+
+\vspace{1mm}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+{\small\bfseries\color{primary} Cadena A}\par\vspace{1.5mm}
+\begin{tikzpicture}[semithick, scale=0.82, every node/.style={scale=0.82},
+    stateA/.style={circle, draw=primary, fill=lightbg, text=primary, font=\bfseries, inner sep=1pt, minimum size=6.2mm},
+    lbl/.style={font=\tiny\bfseries, fill=white, inner sep=1.2pt, rounded corners=1pt}]
+
+    \node[stateA] (s3) at (-1.1, 1.5) {3};
+    \node[stateA] (s6) at (1.1, 1.5) {6};
+    \node[stateA] (s4) at (-1.8, 0) {4};
+    \node[stateA] (s5) at (0, 0) {5};
+    \node[stateA] (s0) at (1.8, 0) {0};
+    \node[stateA] (s1) at (-1.1, -1.5) {1};
+    \node[stateA] (s2) at (1.1, -1.5) {2};
+
+    \path[-{Stealth[length=3.5pt, width=3pt]}]
+        (s0) edge[loop right] node[lbl, right=1pt] {0,8} (s0)
+        (s0) edge node[lbl, pos=0.5, right=1pt] {0,1} (s2)
+        (s0) edge node[lbl, pos=0.5, right=1pt] {0,1} (s6)
+        (s4) edge[loop left] node[lbl, left=1pt] {0,5} (s4)
+        (s4) edge node[lbl, pos=0.5, left=1pt] {0,2} (s1)
+        (s4) edge node[lbl, pos=0.5, left=1pt] {0,3} (s3)
+        (s5) edge node[lbl, pos=0.5, left=1pt] {0,1} (s1)
+        (s5) edge node[lbl, pos=0.5, left=1pt] {0,9} (s6)
+        (s3) edge[bend left=18] node[lbl, above=1pt] {1,0} (s6)
+        (s6) edge[bend left=18] node[lbl, below=1pt] {0,7} (s3)
+        (s6) edge node[lbl, pos=0.5, right=1pt] {0,3} (s2)
+        (s1) edge[bend left=18] node[lbl, above=1pt] {0,6} (s2)
+        (s2) edge[bend left=18] node[lbl, below=1pt] {1,0} (s1)
+        (s1) edge node[lbl, pos=0.5, left=1pt] {0,4} (s3);
+\end{tikzpicture}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+{\small\bfseries\color{secondary} Cadena B}\par\vspace{1.5mm}
+\begin{tikzpicture}[semithick, scale=0.82, every node/.style={scale=0.82},
+    stateB/.style={circle, draw=secondary, fill=lightbg, text=secondary, font=\bfseries, inner sep=1pt, minimum size=6.2mm},
+    lbl/.style={font=\tiny\bfseries, fill=white, inner sep=1.2pt, rounded corners=1pt}]
+
+    \node[stateB] (sb5) at (-1.1, 1.5) {5};
+    \node[stateB] (sb1) at (1.1, 1.5) {1};
+    \node[stateB] (sb2) at (-1.8, 0) {2};
+    \node[stateB] (sb4) at (0, 0) {4};
+    \node[stateB] (sb3) at (1.8, 0) {3};
+    \node[stateB] (sb0) at (-1.1, -1.5) {0};
+    \node[stateB] (sb6) at (1.1, -1.5) {6};
+
+    \path[-{Stealth[length=3.5pt, width=3pt]}]
+        (sb0) edge node[lbl, pos=0.5, left=1pt] {1,0} (sb2)
+        (sb2) edge node[lbl, pos=0.5, left=1pt] {0,8} (sb5)
+        (sb2) edge node[lbl, pos=0.5, above=1pt] {0,2} (sb4)
+        (sb5) edge node[lbl, above=1pt] {1,0} (sb1)
+        (sb1) edge node[lbl, pos=0.5, right=1pt] {0,7} (sb3)
+        (sb1) edge node[lbl, pos=0.5, above=1pt] {0,3} (sb4)
+        (sb3) edge node[lbl, pos=0.5, right=1pt] {1,0} (sb6)
+        (sb6) edge node[lbl, below=1pt] {0,6} (sb0)
+        (sb6) edge node[lbl, pos=0.5, below=1pt] {0,4} (sb4)
+        (sb4) edge node[lbl, pos=0.5, below=1pt] {0,5} (sb0)
+        (sb4) edge node[lbl, pos=0.5, below=1pt] {0,1} (sb3)
+        (sb4) edge node[lbl, pos=0.5, left=1pt] {0,4} (sb5);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{2mm}
+\textbf{Clasificación de estados y análisis de ergodicidad:}
+\begin{itemize}
+    \item \textbf{Cadena A:}
+    Analizamos la matriz $P_A$ por columnas:
+    \begin{itemize}
+        \item Las columnas $0$, $4$ y $5$ no reciben transiciones de ningún otro estado del sistema. En la columna 5 todas las entradas son cero; en la columna 0 solo existe el auto-retorno $p_{00} = 0{,}8$; en la columna 4 solo existe el auto-retorno $p_{44} = 0{,}5$.
+        \item Por tanto, una vez que el sistema sale de $\{0, 4, 5\}$, la probabilidad de retornar a ellos es estrictamente cero. Esto clasifica a los \textbf{estados 0, 4 y 5 como transitorios}.
+        \item Por el contrario, los estados restantes $\{1, 2, 3, 6\}$ forman una clase cerrada donde todos comunican entre sí: $1 \leftrightarrow 2$, $1 \to 3 \to 6 \to 2 \to 1$. Al ser una clase finita y cerrada, los \textbf{estados 1, 2, 3 y 6 son recurrentes}.
+    \end{itemize}
+    \textbf{¿Es ergódica la Cadena A?} \textbf{No.} Para ser ergódica, una cadena finita debe ser irreducible (todos los estados deben pertenecer a una única clase comunicante). Al tener estados transitorios, no es irreducible y por ende \textbf{no es ergódica}.
+
+    \item \textbf{Cadena B:}
+    Observamos la trayectoria cerrada en la periferia que conecta secuencialmente a casi todos los estados:
+    \begin{equation*}
+        0 \xrightarrow{1{,}0} 2 \xrightarrow{0{,}8} 5 \xrightarrow{1{,}0} 1 \xrightarrow{0{,}7} 3 \xrightarrow{1{,}0} 6 \xrightarrow{0{,}6} 0
+    \end{equation*}
+    Además, el estado 4 situado en el centro recibe transiciones directas desde $1, 2$ y $6$, y a su vez puede enviar transiciones directas hacia $0, 3$ y $5$.
+    
+    Esto demuestra que **todos los estados comunican entre sí**, perteneciendo a una única clase de comunicación. Por consiguiente, la Cadena B es \textbf{irreducible}.
+    
+    Al ser una cadena finita e irreducible, todos sus estados son forzosamente \textbf{recurrentes}.
+    
+    Evaluamos el período del estado 0 encontrando ciclos de retorno de distintas longitudes:
+    \begin{itemize}
+        \item Ciclo corto: $0 \to 2 \to 4 \to 0$ (longitud: $1 + 1 + 1 = 3$ pasos).
+        \item Ciclo medio: $0 \to 2 \to 5 \to 1 \to 4 \to 0$ (longitud: $1 + 1 + 1 + 1 + 1 = 5$ pasos).
+        \item Ciclo largo: $0 \to 2 \to 5 \to 1 \to 3 \to 6 \to 0$ (longitud: $1 + 1 + 1 + 1 + 1 + 1 = 6$ pasos).
+    \end{itemize}
+    Como $\text{mcd}(3, 5, 6) = 1$, los estados son \textbf{aperiódicos}.
+    
+    \textbf{¿Es ergódica la Cadena B?} \textbf{Sí.} Porque es una cadena finita, irreducible, recurrente y aperiódica.
+\end{itemize}
+
+\itemSol{ii}{Cálculo de $P(X_5 = 3 \mid X_2 = 4)$ usando $P_A$ y Chapman-Kolmogorov}
+
+Por la homogeneidad temporal de la cadena, la probabilidad de pasar del estado $4$ en el instante $2$ al estado $3$ en el instante $5$ equivale a la probabilidad de transición en $5 - 2 = 3$ pasos:
+\begin{equation*}
+    P(X_5 = 3 \mid X_2 = 4) = P(X_3 = 3 \mid X_0 = 4) = p_{43}^{(3)}
+\end{equation*}
+
+Aplicamos el Teorema de Chapman-Kolmogorov descomponiendo en 2 pasos iniciales y 1 paso final:
+\begin{equation*}
+    p_{43}^{(3)} = \sum_{h \in S} p_{4h}^{(2)} \cdot p_{h3}
+\end{equation*}
+Revisamos la columna 3 de la matriz $P_A$ para ver qué estados pueden alcanzar el estado 3 en un solo paso:
+\begin{equation*}
+    p_{13} = 0{,}4, \qquad p_{43} = 0{,}3, \qquad p_{63} = 0{,}7
+\end{equation*}
+Para los demás estados, $p_{h3} = 0$. Por lo tanto, la sumatoria se reduce a tres términos:
+\begin{equation*}
+    p_{43}^{(3)} = p_{41}^{(2)} p_{13} + p_{44}^{(2)} p_{43} + p_{46}^{(2)} p_{63}
+\end{equation*}
+
+Calculamos las probabilidades de 2 pasos partiendo desde el estado 4 (notando que en un paso desde 4 solo se puede ir a 1, 3 o 4):
+\begin{itemize}
+    \item Para llegar al estado 1 en 2 pasos:
+    \begin{equation*}
+        p_{41}^{(2)} = p_{44} p_{41} = (0{,}5)(0{,}2) = \mathbf{0{,}10}
+    \end{equation*}
+    \item Para permanecer en el estado 4 en 2 pasos:
+    \begin{equation*}
+        p_{44}^{(2)} = p_{44} p_{44} = (0{,}5)(0{,}5) = \mathbf{0{,}25}
+    \end{equation*}
+    \item Para llegar al estado 6 en 2 pasos:
+    \begin{equation*}
+        p_{46}^{(2)} = p_{43} p_{36} = (0{,}3)(1{,}0) = \mathbf{0{,}30}
+    \end{equation*}
+\end{itemize}
+
+Sustituimos estos valores en la fórmula de Chapman-Kolmogorov:
+\begin{align*}
+    p_{43}^{(3)} &= (0{,}10)(0{,}4) + (0{,}25)(0{,}3) + (0{,}30)(0{,}7) \\
+                 &= 0{,}040 + 0{,}075 + 0{,}210 = \mathbf{0{,}325}
+\end{align*}
+El valor exacto sin redondear es **$0{,}325$** (que equivale a la fracción irreducible $\frac{13}{40}$).
+
+\itemSol{iii}{Vector límite de probabilidad de estado $\boldsymbol{\Pi}$}
+
+El vector límite existe y es único para la **Cadena B** por ser ergódica. De acuerdo con el teorema ergódico, el vector $\boldsymbol{\Pi} = (\pi_0, \pi_1, \pi_2, \pi_3, \pi_4, \pi_5, \pi_6)$ satisface el sistema lineal:
+\begin{equation*}
+    \boldsymbol{\Pi} = \boldsymbol{\Pi} P_B \qquad \text{sujeto a} \qquad \sum_{j=0}^{6} \pi_j = 1
+\end{equation*}
+
+Escribimos las ecuaciones correspondientes a cada columna de $P_B$:
+\begin{align*}
+    \pi_0 &= 0{,}5\pi_4 + 0{,}6\pi_6 \\
+    \pi_1 &= \pi_5 \\
+    \pi_2 &= \pi_0 \\
+    \pi_3 &= 0{,}7\pi_1 + 0{,}1\pi_4 \\
+    \pi_4 &= 0{,}3\pi_1 + 0{,}2\pi_2 + 0{,}4\pi_6 \\
+    \pi_5 &= 0{,}8\pi_2 + 0{,}4\pi_4 \\
+    \pi_6 &= \pi_3
+\end{align*}
+
+Notamos las igualdades inmediatas: $\pi_2 = \pi_0$, $\pi_1 = \pi_5$ y $\pi_6 = \pi_3$.
+Despejamos ordenadamente todas las variables en términos de $\pi_4$:
+\begin{enumerate}
+    \item De $\pi_1 = \pi_5 = 0{,}8\pi_2 + 0{,}4\pi_4 = 0{,}8\pi_0 + 0{,}4\pi_4$:
+    \begin{equation*}
+        \pi_1 = \frac{4}{5}\pi_0 + \frac{2}{5}\pi_4
+    \end{equation*}
+    \item De $\pi_3 = 0{,}7\pi_1 + 0{,}1\pi_4 = \frac{7}{10}\left(\frac{4}{5}\pi_0 + \frac{2}{5}\pi_4\right) + \frac{1}{10}\pi_4 = \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4$.
+    \item Como $\pi_6 = \pi_3$, sustituimos $\pi_6$ en la ecuación de $\pi_0 = 0{,}5\pi_4 + 0{,}6\pi_6$:
+    \begin{align*}
+        \pi_0 &= \frac{1}{2}\pi_4 + \frac{3}{5}\left( \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4 \right) = \frac{1}{2}\pi_4 + \frac{42}{125}\pi_0 + \frac{57}{250}\pi_4 \\
+        \left(1 - \frac{42}{125}\right)\pi_0 &= \left(\frac{1}{2} + \frac{57}{250}\right)\pi_4 \implies \frac{83}{125}\pi_0 = \frac{182}{250}\pi_4 = \frac{91}{125}\pi_4 \\
+        \mathbf{\pi_0} &= \mathbf{\frac{91}{83}\pi_4}
+    \end{align*}
+    \item Con $\pi_0$ en función de $\pi_4$, obtenemos directamente las demás variables:
+    \begin{itemize}
+        \item $\pi_2 = \pi_0 = \frac{91}{83}\pi_4$.
+        \item $\pi_1 = \pi_5 = \frac{4}{5}\left(\frac{91}{83}\pi_4\right) + \frac{2}{5}\pi_4 = \left(\frac{364}{415} + \frac{166}{415}\right)\pi_4 = \frac{530}{415}\pi_4 = \frac{106}{83}\pi_4$.
+        \item $\pi_3 = \pi_6 = \frac{14}{25}\left(\frac{91}{83}\pi_4\right) + \frac{19}{50}\pi_4 = \left(\frac{2548}{4150} + \frac{1577}{4150}\right)\pi_4 = \frac{4125}{4150}\pi_4 = \frac{165}{166}\pi_4 = \frac{165/2}{83}\pi_4$.
+    \end{itemize}
+    \item Aplicamos la condición de normalización $\sum_{j=0}^{6} \pi_j = 1$:
+    \begin{align*}
+        \pi_0 + \pi_1 + \pi_2 + \pi_3 + \pi_4 + \pi_5 + \pi_6 &= 1 \\
+        2\pi_0 + 2\pi_1 + 2\pi_3 + \pi_4 &= 1 \\
+        \left[ 2\left(\frac{91}{83}\right) + 2\left(\frac{106}{83}\right) + 2\left(\frac{165}{166}\right) + 1 \right]\pi_4 &= 1 \\
+        \left[ \frac{182}{83} + \frac{212}{83} + \frac{165}{83} + \frac{83}{83} \right]\pi_4 &= 1 \\
+        \frac{642}{83}\pi_4 = 1 \implies \mathbf{\pi_4 = \frac{83}{642}}
+    \end{align*}
+\end{enumerate}
+
+Calculamos cada componente exacta del vector límite:
+\begin{align*}
+    \pi_0 &= \pi_2 = \frac{91}{83} \cdot \frac{83}{642} = \mathbf{\frac{91}{642}} \approx 0{,}141744548 \\
+    \pi_1 &= \pi_5 = \frac{106}{83} \cdot \frac{83}{642} = \frac{106}{642} = \mathbf{\frac{53}{321}} \approx 0{,}165109034 \\
+    \pi_3 &= \pi_6 = \frac{165}{166} \cdot \frac{83}{642} = \frac{165}{2 \cdot 642} = \frac{55}{2 \cdot 214} = \mathbf{\frac{55}{428}} \approx 0{,}128504673 \\
+    \pi_4 &= \mathbf{\frac{83}{642}} \approx 0{,}129283489
+\end{align*}
+
+Escribimos el vector límite completo:
+\begin{equation*}
+    \boldsymbol{\Pi} = \left( \frac{91}{642} \,;\, \frac{53}{321} \,;\, \frac{91}{642} \,;\, \frac{55}{428} \,;\, \frac{83}{642} \,;\, \frac{53}{321} \,;\, \frac{55}{428} \right)
+\end{equation*}
+Todos y cada uno de los valores calculados pertenecen con absoluta exactitud al banco de valores proporcionado en el examen.
+
+\end{document}

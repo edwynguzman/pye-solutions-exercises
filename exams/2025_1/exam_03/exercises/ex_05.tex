@@ -1,0 +1,161 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 5 del tercer parcial del período 1-2025
+% Ubicación: exams/2025_1/exam_03/exercises/ex_05.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 5}
+
+Un cohete espacial experimental con $4$ motores idénticos e independientes puede seguir volando mientras funcionen $2$ o más de ellos. Explicando y justificando formalmente:
+
+\begin{enumerate}[i)]
+    \item Escriba aquí la correspondiente Función de Estructura del Sistema $\Phi(X)$. Indique además los Vectores de Camino Mínimo y sus Conjuntos de Camino Mínimo.
+    \item Sea $\lambda$ la Tasa de Falla individual de cada motor, obtenga la Función de Confiabilidad del Sistema $R_S(t)$.
+    \item Usando (ii) con $\lambda = 1{,}1\text{ fallas/hora}$ calcule sin redondear:
+    \begin{equation*}
+        P(\text{El cohete vuela durante más de } 30\text{ minutos})
+    \end{equation*}
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Función de estructura, vectores y conjuntos de camino mínimo}
+
+\textbf{1. Definición de las variables indicadoras:}
+Para cada uno de los cuatro motores numerados $i \in \{1, 2, 3, 4\}$, definimos una variable indicadora binaria $x_i$ que describe su estado operativo:
+\begin{equation*}
+    x_i =
+    \begin{cases}
+        1, & \text{si el motor } i \text{ funciona correctamente (está operativo)} \\
+        0, & \text{si el motor } i \text{ falla (está inoperativo)}
+    \end{cases}
+\end{equation*}
+El vector de estado que describe la condición simultánea de los cuatro motores es $X = (x_1, x_2, x_3, x_4)$.
+
+\textbf{2. Función de estructura $\Phi(X)$:}
+La función de estructura $\Phi(X)$ toma el valor 1 cuando el sistema completo logra cumplir su misión (el cohete sigue volando) y 0 cuando el sistema falla (el cohete no puede volar). 
+
+Como el enunciado establece que el cohete vuela si funcionan $2$ o más motores, se trata de una estructura clásica de redundancia parcial conocida como ``$K$ de $n$'' (en este caso particular, ``$2$ de $4$''):
+\begin{equation*}
+    \Phi(X) =
+    \begin{cases}
+        1, & \text{si } \sum_{i=1}^{4} x_i \ge 2 \\
+        0, & \text{si } \sum_{i=1}^{4} x_i < 2
+    \end{cases}
+\end{equation*}
+En términos algebraicos de las variables booleanas, el sistema funciona si funciona al menos un par de motores, lo que se representa como el máximo booleano sobre los productos de cada pareja de motores:
+\begin{equation*}
+    \Phi(X) = \max\left( x_1 x_2, \, x_1 x_3, \, x_1 x_4, \, x_2 x_3, \, x_2 x_4, \, x_3 x_4 \right)
+\end{equation*}
+
+\textbf{3. Vectores de camino mínimo:}
+Por definición teórica, un vector camino $X$ (con $\Phi(X) = 1$) es un vector de camino mínimo si al apagar cualquiera de sus componentes activas el sistema colapsa ($\Phi = 0$). Es decir, no contiene componentes redundantes de sobra. 
+
+Como el cohete necesita como mínimo dos motores para volar, cualquier combinación con exactamente dos motores encendidos constituye un camino mínimo. Existen $\binom{4}{2} = \frac{4 \cdot 3}{2 \cdot 1} = 6$ vectores de camino mínimo:
+\begin{equation*}
+    (1, 1, 0, 0), \quad (1, 0, 1, 0), \quad (1, 0, 0, 1), \quad (0, 1, 1, 0), \quad (0, 1, 0, 1), \quad (0, 0, 1, 1)
+\end{equation*}
+
+\textbf{4. Conjuntos de camino mínimo:}
+Cada conjunto de camino mínimo lista simplemente los números de los motores que están encendidos en los vectores anteriores. Son los grupos mínimos de motores capaces de garantizar el vuelo:
+\begin{equation*}
+    A_1 = \{1, 2\}, \quad A_2 = \{1, 3\}, \quad A_3 = \{1, 4\}, \quad A_4 = \{2, 3\}, \quad A_5 = \{2, 4\}, \quad A_6 = \{3, 4\}
+\end{equation*}
+
+\itemSol{ii}{Función de confiabilidad del sistema $R_S(t)$}
+
+\textbf{1. Confiabilidad de un motor individual:}
+Cada motor tiene una tasa instantánea de falla constante $\rho(t) = \lambda$. Aplicando el teorema fundamental de confiabilidad:
+\begin{equation*}
+    R(t) = e^{-\int_{0}^{t} \lambda\,du} = e^{-\lambda t}
+\end{equation*}
+Llamamos $p = R(t) = e^{-\lambda t}$ a la probabilidad de que un motor individual funcione en el tiempo $t$, y $q = 1 - p = 1 - e^{-\lambda t}$ a la probabilidad de que haya fallado.
+
+\textbf{2. Modelo binomial para el conteo de motores funcionando:}
+Dado que los $4$ motores son idénticos e independientes entre sí, la variable aleatoria $N(t)$ que cuenta cuántos motores siguen funcionando en el instante $t$ se modela mediante una distribución Binomial con $n = 4$ ensayos y probabilidad de éxito $p = e^{-\lambda t}$:
+\begin{equation*}
+    N(t) \sim \text{Binomial}(n = 4, \, p = e^{-\lambda t})
+\end{equation*}
+
+\textbf{3. Deducción de la confiabilidad global $R_S(t)$:}
+El cohete sigue volando si funcionan $2$, $3$ o los $4$ motores:
+\begin{align*}
+    R_S(t) &= P(N(t) \ge 2) = P(N(t) = 2) + P(N(t) = 3) + P(N(t) = 4) \\
+           &= \binom{4}{2} p^2 (1 - p)^2 + \binom{4}{3} p^3 (1 - p) + \binom{4}{4} p^4
+\end{align*}
+Calculamos los coeficientes combinatorios:
+\begin{equation*}
+    \binom{4}{2} = \frac{4 \cdot 3}{2 \cdot 1} = 6, \qquad \binom{4}{3} = 4, \qquad \binom{4}{4} = 1
+\end{equation*}
+Sustituyendo y desarrollando los productos algebraicos paso a paso:
+\begin{align*}
+    R_S(t) &= 6 p^2 (1 - 2p + p^2) + 4 p^3 (1 - p) + p^4 \\
+           &= (6 p^2 - 12 p^3 + 6 p^4) + (4 p^3 - 4 p^4) + p^4 \\
+           &= 6 p^2 + (-12 p^3 + 4 p^3) + (6 p^4 - 4 p^4 + p^4) \\
+           &= 6 p^2 - 8 p^3 + 3 p^4
+\end{align*}
+
+Reemplazando ahora $p = e^{-\lambda t}$, de modo que $p^2 = e^{-2\lambda t}$, $p^3 = e^{-3\lambda t}$ y $p^4 = e^{-4\lambda t}$, obtenemos la función de confiabilidad del sistema:
+\begin{equation*}
+    R_S(t) = 6 e^{-2\lambda t} - 8 e^{-3\lambda t} + 3 e^{-4\lambda t}
+\end{equation*}
+
+\itemSol{iii}{Cálculo de la probabilidad de volar durante más de 30 minutos sin redondear}
+
+\textbf{1. Conversión de unidades de tiempo mediante regla de tres simple:}
+El enunciado nos da la tasa de falla en horas ($\lambda = 1{,}1\text{ fallas/hora}$) y nos pide evaluar el sistema a los $30\text{ minutos}$. Antes de sustituir en la fórmula exponencial, ambas magnitudes deben estar en las mismas unidades (horas).
+
+Planteamos la conversión de $30\text{ minutos}$ a horas mediante una regla de tres simple directa:
+\begin{align*}
+    1\text{ hora} &\longleftrightarrow 60\text{ minutos} \\
+    t\text{ horas} &\longleftrightarrow 30\text{ minutos}
+\end{align*}
+Multiplicamos en cruz y despejamos $t$:
+\begin{equation*}
+    t = \frac{30\text{ minutos} \cdot 1\text{ hora}}{60\text{ minutos}} = \frac{30}{60}\text{ horas} = \frac{1}{2}\text{ hora} = \mathbf{0{,}5\text{ horas}}
+\end{equation*}
+
+\textbf{2. Cálculo del exponente $\lambda t$:}
+Multiplicamos la tasa por el tiempo en horas:
+\begin{equation*}
+    \lambda t = (1{,}1\text{ horas}^{-1}) \cdot (0{,}5\text{ horas}) = \mathbf{0{,}55}
+\end{equation*}
+
+\textbf{3. Evaluación de la probabilidad de volar más de 30 minutos:}
+La probabilidad pedida coincide con el valor de la función de confiabilidad en $t = 0{,}5\text{ horas}$, es decir, $R_S(0{,}5)$:
+\begin{align*}
+    P(\text{vuela más de } 30\text{ min}) &= R_S(0{,}5) = 6 e^{-2(0{,}55)} - 8 e^{-3(0{,}55)} + 3 e^{-4(0{,}55)} \\
+    &= 6 e^{-1{,}1} - 8 e^{-1{,}65} + 3 e^{-2{,}2}
+\end{align*}
+
+Calculamos cada término exponencial por separado:
+\begin{itemize}
+    \item Para el primer término: $e^{-1{,}1} \approx 0{,}33287108 \implies 6 e^{-1{,}1} \approx 6 \cdot (0{,}33287108) = 1{,}99722650$
+    \item Para el segundo término: $e^{-1{,}65} \approx 0{,}19204991 \implies 8 e^{-1{,}65} \approx 8 \cdot (0{,}19204991) = 1{,}53639927$
+    \item Para el tercer término: $e^{-2{,}2} \approx 0{,}11080316 \implies 3 e^{-2{,}2} \approx 3 \cdot (0{,}11080316) = 0{,}33240948$
+\end{itemize}
+
+Efectuamos la suma y resta de los términos:
+\begin{equation*}
+    R_S(0{,}5) = 1{,}99722650 - 1{,}53639927 + 0{,}33240948 = \mathbf{0{,}79323671}
+\end{equation*}
+
+La expresión analítica exacta sin redondear solicitada en la línea de respuesta es:
+\begin{equation*}
+    6 e^{-1{,}1} - 8 e^{-1{,}65} + 3 e^{-2{,}2} \approx \mathbf{0{,}793236708309} \quad (79{,}32\%)
+\end{equation*}
+
+\textbf{Interpretación final:} Un motor individual solo tiene una probabilidad de $p = e^{-0{,}55} \approx 57{,}69\%$ de sobrevivir media hora de vuelo. Sin embargo, gracias al diseño con cuatro motores independientes donde basta que dos sobrevivan, la probabilidad de que el cohete complete su vuelo sin caerse aumenta notablemente hasta un $79{,}32\%$.
+
+\end{document}

@@ -1,0 +1,198 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 5 del tercer parcial del período 2-2024
+% Ubicación: exams/2024_2/exam_03/exercises/ex_05.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 5}
+
+Sea un Sistema con $6$ componentes idénticos e independientes, conectados según el siguiente diagrama de bloques:
+
+\begin{center}
+\begin{tikzpicture}[semithick, scale=0.88, every node/.style={scale=0.88}]
+    % Estilos de bloques
+    \tikzset{block/.style={draw=primary, fill=lightbg, font=\bfseries\small, minimum width=0.75cm, minimum height=0.65cm}}
+    
+    % Terminal izquierdo
+    \draw (-2.5, 0) -- (-1.8, 0);
+    
+    % Componente 3 (en serie a la entrada)
+    \node[block] (b3) at (-1.3, 0) {3};
+    \draw (-0.8, 0) -- (0, 0);
+    
+    % Bifurcación hacia rama superior y rama inferior
+    \draw (0, 0) -- (0, 1.2) -- (0.5, 1.2);
+    \draw (0, 0) -- (0, -1.2) -- (1.5, -1.2);
+    
+    % Rama superior: Componente 5
+    \node[block] (b5) at (1.0, 1.2) {5};
+    \draw (1.5, 1.2) -- (2.0, 1.2);
+    
+    % Paralelo 6 y 4
+    \draw (2.0, 1.2) -- (2.0, 1.8) -- (2.3, 1.8);
+    \draw (2.0, 1.2) -- (2.0, 0.6) -- (2.3, 0.6);
+    \node[block] (b6) at (2.8, 1.8) {6};
+    \node[block] (b4) at (2.8, 0.6) {4};
+    \draw (3.3, 1.8) -- (3.6, 1.8) -- (3.6, 1.2);
+    \draw (3.3, 0.6) -- (3.6, 0.6) -- (3.6, 1.2);
+    
+    % Componente 1
+    \draw (3.6, 1.2) -- (4.1, 1.2);
+    \node[block] (b1) at (4.6, 1.2) {1};
+    \draw (5.1, 1.2) -- (5.6, 1.2) -- (5.6, 0);
+    
+    % Rama inferior: Componente 2
+    \node[block] (b2) at (2.8, -1.2) {2};
+    \draw (4.1, -1.2) -- (5.6, -1.2) -- (5.6, 0);
+    
+    % Terminal derecho
+    \draw (5.6, 0) -- (6.3, 0);
+\end{tikzpicture}
+\end{center}
+
+Explicando y justificando formalmente cada paso:
+\begin{enumerate}[i)]
+    \item Escriba aquí la correspondiente Función de Estructura del Sistema $\Phi(X)$. Indique además los Vectores de Camino Mínimo y sus Conjuntos de Camino Mínimo.
+    \item Sea $\lambda$ la Tasa de Falla individual de cada componente, obtenga la Función de Confiabilidad del Sistema $R_S(t)$.
+    \item Usando (ii) con $\lambda = 1{,}2$ calcule sin redondear:
+    \begin{equation*}
+        P(\text{Sistema Falla después de } 0{,}8\text{ unidades de tiempo})
+    \end{equation*}
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Función de estructura, vectores y conjuntos de camino mínimo}
+
+\textbf{1. Variables indicadoras:}
+Para cada componente $i \in \{1, 2, 3, 4, 5, 6\}$, definimos la variable indicadora binaria:
+\begin{equation*}
+    x_i =
+    \begin{cases}
+        1, & \text{si el componente } i \text{ funciona correctamente} \\
+        0, & \text{si el componente } i \text{ falla}
+    \end{cases}
+\end{equation*}
+El vector de estado que describe el estado global es $X = (x_1, x_2, x_3, x_4, x_5, x_6)$.
+
+\textbf{2. Análisis de caminos y función de estructura $\Phi(X)$:}
+Para que una señal viaje exitosamente desde el terminal izquierdo hasta el terminal derecho:
+\begin{enumerate}
+    \item La señal debe atravesar obligatoriamente el componente 3, que está colocado en serie en la entrada ($x_3 = 1$).
+    \item Luego de salir de 3, la señal tiene dos rutas alternativas en paralelo:
+    \begin{itemize}
+        \item \textbf{Ruta inferior:} pasar únicamente a través del componente 2 ($x_2 = 1$).
+        \item \textbf{Ruta superior:} pasar sucesivamente por el componente 5 ($x_5 = 1$), luego por al menos uno de los componentes en paralelo 6 o 4 ($\max(x_4, x_6) = 1$), y finalmente por el componente 1 ($x_1 = 1$).
+    \end{itemize}
+\end{enumerate}
+
+Combinando las conexiones en serie mediante productos y las conexiones en paralelo mediante máximos booleanos:
+\begin{equation*}
+    \Phi(X) = x_3 \cdot \max\left( x_2, \, x_1 \cdot x_5 \cdot \max(x_4, x_6) \right) = \mathbf{\max\left( x_2 x_3, \, x_1 x_3 x_4 x_5, \, x_1 x_3 x_5 x_6 \right)}
+\end{equation*}
+
+\textbf{3. Conjuntos de camino mínimo:}
+Un conjunto de camino mínimo es un grupo mínimo de componentes que, si funcionan simultáneamente, garantizan el funcionamiento de todo el sistema (sin componentes sobrantes). Inspeccionando las rutas posibles:
+\begin{itemize}
+    \item Ruta por el ramal inferior: componentes 3 y 2 $\implies A_1 = \mathbf{\{2, 3\}}$.
+    \item Ruta superior pasando por el componente 4: componentes 3, 5, 4 y 1 $\implies A_2 = \mathbf{\{1, 3, 4, 5\}}$.
+    \item Ruta superior pasando por el componente 6: componentes 3, 5, 6 y 1 $\implies A_3 = \mathbf{\{1, 3, 5, 6\}}$.
+\end{itemize}
+El sistema cuenta con exactamente $3$ conjuntos de camino mínimo.
+
+\textbf{4. Vectores de camino mínimo:}
+Son los vectores de estado de 6 componentes con unos en las posiciones de cada conjunto $A_k$ y ceros en las demás:
+\begin{align*}
+    \text{Para } A_1 = \{2, 3\} &\implies \mathbf{(0, 1, 1, 0, 0, 0)} \\
+    \text{Para } A_2 = \{1, 3, 4, 5\} &\implies \mathbf{(1, 0, 1, 1, 1, 0)} \\
+    \text{Para } A_3 = \{1, 3, 5, 6\} &\implies \mathbf{(1, 0, 1, 0, 1, 1)}
+\end{align*}
+
+\itemSol{ii}{Función de confiabilidad del sistema $R_S(t)$}
+
+Sea $\lambda$ la tasa de falla constante de cada componente. Por el teorema fundamental de confiabilidad, la probabilidad de que un componente individual sobreviva hasta el tiempo $t$ es:
+\begin{equation*}
+    R(t) = e^{-\int_0^t \lambda\,du} = e^{-\lambda t}
+\end{equation*}
+
+Deducimos la confiabilidad del sistema $R_S(t)$ mediante el principio de inclusión-exclusión aplicado a los eventos asociados a cada camino mínimo:
+\begin{itemize}
+    \item Evento $E_1$: Funcionan los componentes de $A_1 = \{2, 3\} \implies P(E_1) = R^2$.
+    \item Evento $E_2$: Funcionan los componentes de $A_2 = \{1, 3, 4, 5\} \implies P(E_2) = R^4$.
+    \item Evento $E_3$: Funcionan los componentes de $A_3 = \{1, 3, 5, 6\} \implies P(E_3) = R^4$.
+\end{itemize}
+
+Calculamos las probabilidades de las intersecciones entre estos eventos:
+\begin{itemize}
+    \item $E_1 \cap E_2$: Funcionan $\{2, 3\} \cup \{1, 3, 4, 5\} = \{1, 2, 3, 4, 5\} \implies P(E_1 \cap E_2) = R^5$.
+    \item $E_1 \cap E_3$: Funcionan $\{2, 3\} \cup \{1, 3, 5, 6\} = \{1, 2, 3, 5, 6\} \implies P(E_1 \cap E_3) = R^5$.
+    \item $E_2 \cap E_3$: Funcionan $\{1, 3, 4, 5\} \cup \{1, 3, 5, 6\} = \{1, 3, 4, 5, 6\} \implies P(E_2 \cap E_3) = R^5$.
+    \item $E_1 \cap E_2 \cap E_3$: Funcionan los 6 componentes simultáneamente $\implies P(E_1 \cap E_2 \cap E_3) = R^6$.
+\end{itemize}
+
+Por el teorema de adición de probabilidades (inclusión-exclusión):
+\begin{align*}
+    R_S(t) &= P(E_1 \cup E_2 \cup E_3) \\
+           &= P(E_1) + P(E_2) + P(E_3) - \left[ P(E_1 \cap E_2) + P(E_1 \cap E_3) + P(E_2 \cap E_3) \right] + P(E_1 \cap E_2 \cap E_3) \\
+           &= R^2 + R^4 + R^4 - (R^5 + R^5 + R^5) + R^6 \\
+           &= R^2 + 2R^4 - 3R^5 + R^6
+\end{align*}
+
+Reemplazando la confiabilidad individual $R(t) = e^{-\lambda t}$:
+\begin{equation*}
+    R_S(t) = e^{-2\lambda t} + 2e^{-4\lambda t} - 3e^{-5\lambda t} + e^{-6\lambda t}
+\end{equation*}
+
+\itemSol{iii}{Cálculo de la probabilidad de falla después de 0,8 unidades de tiempo}
+
+\textbf{1. Comprensión del evento pedido:}
+Sea la variable continua $T_S$ el instante en el que falla el sistema completo. El evento ``el sistema falla después de $t = 0{,}8$ unidades de tiempo'' significa que en el instante $0{,}8$ el sistema aún no ha fallado (sigue con vida), lo cual coincide exactamente con la definición de la función de confiabilidad evaluada en $t = 0{,}8$:
+\begin{equation*}
+    P(\text{Sistema falla después de } 0{,}8) = P(T_S > 0{,}8) = R_S(0{,}8)
+\end{equation*}
+
+\textbf{2. Verificación de unidades y cálculo del producto $\lambda t$:}
+Tanto la tasa $\lambda = 1{,}2\text{ (u.t.)}^{-1}$ como el tiempo $t = 0{,}8\text{ u.t.}$ están expresados en las mismas unidades de tiempo, por lo que su producto directo es:
+\begin{equation*}
+    \lambda t = 1{,}2 \cdot 0{,}8 = \mathbf{0{,}96}
+\end{equation*}
+
+\textbf{3. Sustitución numérica en la función de confiabilidad:}
+Reemplazamos $\lambda t = 0{,}96$ en la fórmula de $R_S(t)$:
+\begin{align*}
+    R_S(0{,}8) &= e^{-2(0{,}96)} + 2e^{-4(0{,}96)} - 3e^{-5(0{,}96)} + e^{-6(0{,}96)} \\
+               &= e^{-1{,}92} + 2e^{-3{,}84} - 3e^{-4{,}80} + e^{-5{,}76}
+\end{align*}
+
+Evaluamos cada término exponencial por separado:
+\begin{itemize}
+    \item $e^{-1{,}92} \approx 0{,}14660696$
+    \item $e^{-3{,}84} \approx 0{,}02149360 \implies 2 e^{-3{,}84} \approx 2 \cdot (0{,}02149360) = 0{,}04298720$
+    \item $e^{-4{,}80} \approx 0{,}00822975 \implies 3 e^{-4{,}80} \approx 3 \cdot (0{,}00822975) = 0{,}02468924$
+    \item $e^{-5{,}76} \approx 0{,}00315111$
+\end{itemize}
+
+Sumamos y restamos los términos:
+\begin{equation*}
+    R_S(0{,}8) = 0{,}14660696 + 0{,}04298720 - 0{,}02468924 + 0{,}00315111 = \mathbf{0{,}16805604}
+\end{equation*}
+
+La expresión matemática analítica exacta sin redondear solicitada en la prueba es:
+\begin{equation*}
+    e^{-1{,}92} + 2e^{-3{,}84} - 3e^{-4{,}80} + e^{-5{,}76} \approx \mathbf{0{,}168056035272} \quad (16{,}81\%)
+\end{equation*}
+
+\textbf{Interpretación final:} Al transcurrir $0{,}8$ unidades de tiempo, la probabilidad de que el sistema continúe funcionando es del $16{,}81\%$. Esto se debe a que el componente 3 es un punto único de falla (está en serie a la entrada), por lo que si el componente 3 falla (cuya probabilidad de sobrevivir es de apenas $e^{-0{,}96} \approx 38{,}29\%$), todo el sistema colapsa inevitablemente.
+
+\end{document}

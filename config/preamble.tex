@@ -43,6 +43,7 @@
 % ------------------------------------------------------------------------------
 \usepackage{graphicx}                  % Inclusión de imágenes externas
 \usepackage{tikz}                      % Diagramas vectoriales para circuitos y grafos
+\usetikzlibrary{arrows.meta, positioning, automata, babel} % Librerías para grafos, autómatas y compatibilidad con babel
 
 % ------------------------------------------------------------------------------
 % 6. ENLACES Y REFERENCIAS
@@ -217,3 +218,35 @@
 }
 \let\cajaDemostracion\cajaNota
 \let\endcajaDemostracion\endcajaNota
+
+% ------------------------------------------------------------------------------
+% 9. CAJA DE ENUNCIADO Y DELIMITADORES DE ÍTEMS PARA EXÁMENES
+% ------------------------------------------------------------------------------
+% Entorno para encapsular el enunciado del problema de forma visualmente
+% diferenciada de la resolución, sin necesidad de escribir la palabra "Enunciado".
+\newsavebox{\cajaEnunciadoBox}
+\newenvironment{cajaEnunciado}{%
+  \par\vspace{2mm}%
+  \noindent%
+  \begin{lrbox}{\cajaEnunciadoBox}%
+    \begin{minipage}{\dimexpr\linewidth-16pt-1.4pt\relax}%
+      \setlength{\parskip}{1.5mm}%
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \begingroup
+  \setlength{\fboxrule}{0.7pt}%
+  \setlength{\fboxsep}{8pt}%
+  \fcolorbox{bordercolor}{lightbg}{\usebox{\cajaEnunciadoBox}}%
+  \endgroup
+  \par\vspace{3mm}%
+}
+
+% Indicador visual destacado para cada ítem en la resolución
+\newcommand{\itemSol}[2]{%
+  \par\vspace{3mm}%
+  \noindent{\bfseries\color{primary} Ítem #1)\quad}\textbf{#2}\par%
+  \nopagebreak\vspace{1.5mm}%
+  \nopagebreak
+}
+

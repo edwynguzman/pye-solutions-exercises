@@ -1,0 +1,66 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 3 del tercer parcial del período 2-2025
+% Ubicación: exams/2025_2/exam_03/exercises/ex_03.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\newpage
+\h2{Problema 3}
+
+
+Un sistema con $5$ componentes idénticos e independientes tiene la siguiente función de estructura
+\begin{equation*}
+    \Phi(X) = \left[ (x_1 \cdot x_2 + x_2 \cdot x_4 + x_4 \cdot x_5) \div 2 \right]
+\end{equation*}
+Explicando y justificando formalmente cada paso:
+\begin{enumerate}[i)]
+    \item Indique aquí los correspondientes vectores camino mínimo y sus respectivos conjuntos de camino mínimo.
+    \item Sea $\alpha$ la tasa de falla individual de cada componente, obtenga la correspondiente función de confiabilidad del sistema $R_S(t)$.
+    \item Usando (ii) con $\alpha = 1$, calcule (sin redondear): $P(\text{sistema falla antes de } 0{,}2 \text{ unidades de tiempo})$.
+\end{enumerate}
+
+
+\h3{Resolución}
+
+\itemSol{i}{Vectores camino mínimo y conjuntos de camino mínimo}
+
+Cada variable indicadora toma valores $x_i \in \{0, 1\}$. La función aplica división entera $\Phi(X) = \lfloor (x_1 x_2 + x_2 x_4 + x_4 x_5) / 2 \rfloor$. En consecuencia, el sistema funciona si y solo si al menos dos de los tres productos valen 1 simultáneamente:
+\begin{itemize}
+    \item Si $x_1 x_2 = 1$ y $x_2 x_4 = 1$, operan $\{1, 2, 4\}$, dando el vector $(1, 1, 0, 1, 0)$ y conjunto $C_1 = \{1, 2, 4\}$.
+    \item Si $x_2 x_4 = 1$ y $x_4 x_5 = 1$, operan $\{2, 4, 5\}$, dando el vector $(0, 1, 0, 1, 1)$ y conjunto $C_2 = \{2, 4, 5\}$.
+\end{itemize}
+La combinación $x_1 x_2 = 1$ y $x_4 x_5 = 1$ no es minimal por contener a $C_1$ y $C_2$. El componente 3 no interviene en el funcionamiento del sistema. Los caminos mínimos son:
+\begin{equation*}
+    \text{Vectores camino mínimo: } (1, 1, 0, 1, 0) \text{ y } (0, 1, 0, 1, 1), \qquad \text{Conjuntos: } \{1, 2, 4\} \text{ y } \{2, 4, 5\}
+\end{equation*}
+
+\itemSol{ii}{Función de confiabilidad del sistema $R_S(t)$}
+
+El sistema funciona si y solo si opera el primer camino mínimo (evento $A$) o el segundo camino mínimo (evento $B$). Con confiabilidad individual $R_i(t) = e^{-\alpha t}$ y por independencia estadística entre componentes:
+\begin{equation*}
+    P(A) = (e^{-\alpha t})^3 = e^{-3\alpha t}, \qquad P(B) = (e^{-\alpha t})^3 = e^{-3\alpha t}, \qquad P(A \cap B) = (e^{-\alpha t})^4 = e^{-4\alpha t}
+\end{equation*}
+Por la regla de adición de probabilidades, la confiabilidad del sistema es la probabilidad de la unión de ambos eventos:
+\begin{equation*}
+    R_S(t) = P(A \cup B) = P(A) + P(B) - P(A \cap B) = 2e^{-3\alpha t} - e^{-4\alpha t} = e^{-3\alpha t}(2 - e^{-\alpha t})
+\end{equation*}
+
+\itemSol{iii}{Probabilidad de falla antes de $t = 0{,}2$ con $\alpha = 1$}
+
+La probabilidad de que el sistema falle antes de tiempo $t$ es el complemento de la confiabilidad, $1 - R_S(t)$. Evaluando con $\alpha = 1$ en $t = 0{,}2$:
+\begin{equation*}
+    R_S(0{,}2) = 2e^{-0{,}6} - e^{-0{,}8} \approx 0{,}6482943 \implies P(\text{falla antes de } 0{,}2) = 1 - R_S(0{,}2) \approx 0{,}3517057 \quad (35{,}17\%)
+\end{equation*}
+
+\end{document}

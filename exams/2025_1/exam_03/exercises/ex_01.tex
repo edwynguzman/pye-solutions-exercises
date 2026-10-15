@@ -1,0 +1,200 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 1 del tercer parcial del período 1-2025
+% Ubicación: exams/2025_1/exam_03/exercises/ex_01.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 1}
+
+Sea una variable aleatoria bidimensional discreta $(X, Y)$ con la siguiente función de probabilidad conjunta $p(x, y)$ incompleta:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+    \hline
+    $x \setminus y$ & $-2$ & $0$ & $1$ \\
+    \hline
+    $-1$ & & $0{,}15$ & $0{,}10$ \\
+    \hline
+    $0$ & $0{,}10$ & & $0{,}20$ \\
+    \hline
+    $2$ & $0{,}15$ & $0{,}05$ & \\
+    \hline
+\end{tabular}
+\end{center}
+
+Explicando y justificando formalmente cada paso:
+\begin{enumerate}[i)]
+    \item Complete la tabla anterior, sabiendo que $E(X) = 0{,}5 \land E(Y) = -0{,}1$. Obtenga y escriba las respectivas fdp marginales.
+    \item ¿Son $X, Y$ variables aleatorias independientes? (Sí/No) ¿Por qué?
+    \item Calcule: $P(Y = 1 \mid X = 0)$ y la esperanza condicional $E(Y \mid X = 0)$.
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Completación de la tabla y obtención de las probabilidades marginales}
+
+En la tabla tenemos exactamente tres casillas vacías. Para hallarlas algebraicamente, asignamos una letra a cada incógnita:
+\begin{equation*}
+    a = p(-1, -2), \qquad b = p(0, 0), \qquad c = p(2, 1)
+\end{equation*}
+Como tenemos tres incógnitas ($a, b, c$), necesitamos construir un sistema de tres ecuaciones a partir de la información que nos da el problema.
+
+\textbf{Paso 1: Planteamiento de la Ecuación (1) usando la probabilidad total.}
+La suma de todas las probabilidades de la tabla debe ser igual a 1. Sumamos primero las seis probabilidades que ya conocemos:
+\begin{equation*}
+    0{,}15 + 0{,}10 + 0{,}10 + 0{,}20 + 0{,}15 + 0{,}05 = 0{,}75
+\end{equation*}
+Como la suma de las nueve celdas debe dar 1:
+\begin{equation*}
+    a + b + c + 0{,}75 = 1 \implies a + b + c = 1 - 0{,}75
+\end{equation*}
+\begin{equation}
+    a + b + c = 0{,}25
+\end{equation}
+
+\textbf{Paso 2: Planteamiento de la Ecuación (2) usando la media $E(X) = 0{,}5$.}
+Por definición, el valor esperado de $X$ se calcula multiplicando cada valor posible de la fila $x$ por las probabilidades que se encuentran en esa misma fila:
+\begin{equation*}
+    E(X) = (-1)\cdot [a + 0{,}15 + 0{,}10] + (0)\cdot [0{,}10 + b + 0{,}20] + (2)\cdot [0{,}15 + 0{,}05 + c] = 0{,}5
+\end{equation*}
+Notamos que al multiplicar la fila $x = 0$ por cero, la incógnita $b$ se anula por completo:
+\begin{align*}
+    (-1)(a + 0{,}25) + 0 + (2)(c + 0{,}20) &= 0{,}5 \\
+    -a - 0{,}25 + 2c + 0{,}40 &= 0{,}5 \\
+    -a + 2c + 0{,}15 &= 0{,}5
+\end{align*}
+Restando $0{,}15$ a ambos lados de la igualdad obtenemos la segunda ecuación:
+\begin{equation}
+    -a + 2c = 0{,}35
+\end{equation}
+
+\textbf{Paso 3: Planteamiento de la Ecuación (3) usando la media $E(Y) = -0{,}1$.}
+De manera análoga, para la variable $Y$ multiplicamos cada valor de la columna $y$ por las probabilidades contenidas en dicha columna:
+\begin{equation*}
+    E(Y) = (-2)\cdot [a + 0{,}10 + 0{,}15] + (0)\cdot [0{,}15 + b + 0{,}05] + (1)\cdot [0{,}10 + 0{,}20 + c] = -0{,}1
+\end{equation*}
+Nuevamente, al multiplicarse por cero la columna $y = 0$, la incógnita $b$ desaparece:
+\begin{align*}
+    (-2)(a + 0{,}25) + 0 + (1)(c + 0{,}30) &= -0{,}1 \\
+    -2a - 0{,}50 + c + 0{,}30 &= -0{,}1 \\
+    -2a + c - 0{,}20 &= -0{,}1
+\end{align*}
+Sumando $0{,}20$ a ambos lados obtenemos la tercera ecuación:
+\begin{equation}
+    -2a + c = 0{,}10
+\end{equation}
+
+\textbf{Paso 4: Resolución del sistema lineal de ecuaciones.}
+Reunimos las tres ecuaciones obtenidas:
+\begin{equation*}
+    \begin{cases}
+        a + b + c = 0{,}25 & \text{--- Ecuación (1)} \\
+        -a + 2c = 0{,}35   & \text{--- Ecuación (2)} \\
+        -2a + c = 0{,}10   & \text{--- Ecuación (3)}
+    \end{cases}
+\end{equation*}
+Las ecuaciones (2) y (3) forman un subsistema de dos ecuaciones con solo dos incógnitas ($a$ y $c$):
+\begin{enumerate}
+    \item De la Ecuación (3), despejamos $c$ sumando $2a$ a ambos lados:
+    \begin{equation}
+        c = 2a + 0{,}10
+    \end{equation}
+    \item Sustituimos esta expresión (4) en la Ecuación (2):
+    \begin{align*}
+        -a + 2(2a + 0{,}10) &= 0{,}35 \\
+        -a + 4a + 0{,}20 &= 0{,}35 \\
+        3a + 0{,}20 &= 0{,}35 \\
+        3a &= 0{,}35 - 0{,}20 \\
+        3a &= 0{,}15 \implies \mathbf{a = 0{,}05}
+    \end{align*}
+    \item Con el valor $a = 0{,}05$, calculamos $c$ mediante la ecuación (4):
+    \begin{equation*}
+        c = 2(0{,}05) + 0{,}10 = 0{,}10 + 0{,}10 \implies \mathbf{c = 0{,}20}
+    \end{equation*}
+    \item Finalmente, sustituimos $a = 0{,}05$ y $c = 0{,}20$ en la Ecuación (1) para encontrar $b$:
+    \begin{equation*}
+        0{,}05 + b + 0{,}20 = 0{,}25 \implies b + 0{,}25 = 0{,}25 \implies \mathbf{b = 0{,}00}
+    \end{equation*}
+\end{enumerate}
+
+\textbf{Paso 5: Ensamblaje de la tabla completa y cálculo de las marginales.}
+Colocamos los valores hallados en la tabla y sumamos directamente cada fila para hallar $p_X(x)$ y cada columna para hallar $p_Y(y)$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c||c|}
+    \hline
+    $x \setminus y$ & $-2$ & $0$ & $1$ & Suma de fila: $p_X(x)$ \\
+    \hline
+    $-1$ & $\mathbf{0{,}05}$ & $0{,}15$ & $0{,}10$ & $0{,}05 + 0{,}15 + 0{,}10 = \mathbf{0{,}30}$ \\
+    \hline
+    $0$ & $0{,}10$ & $\mathbf{0{,}00}$ & $0{,}20$ & $0{,}10 + 0{,}00 + 0{,}20 = \mathbf{0{,}30}$ \\
+    \hline
+    $2$ & $0{,}15$ & $0{,}05$ & $\mathbf{0{,}20}$ & $0{,}15 + 0{,}05 + 0{,}20 = \mathbf{0{,}40}$ \\
+    \hline\hline
+    Suma de col: $p_Y(y)$ & $\mathbf{0{,}30}$ & $\mathbf{0{,}20}$ & $\mathbf{0{,}50}$ & $\sum = \mathbf{1{,}00}$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+Las funciones de probabilidad marginal son:
+\begin{equation*}
+    p_X(x) =
+    \begin{cases}
+        0{,}30, & \text{si } x = -1 \\
+        0{,}30, & \text{si } x = 0 \\
+        0{,}40, & \text{si } x = 2
+    \end{cases}
+    \qquad
+    p_Y(y) =
+    \begin{cases}
+        0{,}30, & \text{si } y = -2 \\
+        0{,}20, & \text{si } y = 0 \\
+        0{,}50, & \text{si } y = 1
+    \end{cases}
+\end{equation*}
+
+\itemSol{ii}{Estudio de independencia estadística entre $X$ e $Y$}
+
+Por definición teórica, dos variables aleatorias discretas son independientes si y solo si se cumple
+\begin{equation*}
+    p(x, y) = p_X(x) \cdot p_Y(y) \quad \text{para todas las celdas } (x, y)
+\end{equation*}
+Si esta condición falla en una sola celda, las variables no son independientes. Verificamos en la celda $(x = 0, y = 0)$:
+\begin{itemize}
+    \item Probabilidad conjunta en la tabla: $p(0, 0) = 0{,}00$.
+    \item Producto de las marginales correspondientes: $p_X(0) \cdot p_Y(0) = (0{,}30) \cdot (0{,}20) = 0{,}06$.
+\end{itemize}
+Como $0{,}00 \neq 0{,}06$, las probabilidades no coinciden. Por consiguiente, se concluye formalmente que $X$ e $Y$ \textbf{no son variables aleatorias independientes}.
+
+\itemSol{iii}{Cálculo de la probabilidad condicional y de la esperanza condicional}
+
+1. Para la probabilidad condicional $P(Y = 1 \mid X = 0)$, restringimos nuestro análisis a la fila donde $x = 0$, cuya probabilidad total es $p_X(0) = 0{,}30$:
+\begin{equation*}
+    P(Y = 1 \mid X = 0) = \frac{p(0, 1)}{p_X(0)} = \frac{0{,}20}{0{,}30} = \mathbf{\frac{2}{3}} \approx 0{,}6667
+\end{equation*}
+
+2. Para la esperanza condicional $E(Y \mid X = 0)$, calculamos primero la probabilidad condicional de cada posible valor de $y$ sabiendo que $X = 0$:
+\begin{align*}
+    P(Y = -2 \mid X = 0) &= \frac{p(0, -2)}{p_X(0)} = \frac{0{,}10}{0{,}30} = \frac{1}{3} \\
+    P(Y = 0 \mid X = 0)  &= \frac{p(0, 0)}{p_X(0)} = \frac{0{,}00}{0{,}30} = 0 \\
+    P(Y = 1 \mid X = 0)  &= \frac{p(0, 1)}{p_X(0)} = \frac{0{,}20}{0{,}30} = \frac{2}{3}
+\end{align*}
+Multiplicamos cada valor de $y$ por su probabilidad condicional y sumamos:
+\begin{equation*}
+    E(Y \mid X = 0) = (-2)\left(\frac{1}{3}\right) + (0)(0) + (1)\left(\frac{2}{3}\right) = -\frac{2}{3} + 0 + \frac{2}{3} = \mathbf{0}
+\end{equation*}
+
+\end{document}

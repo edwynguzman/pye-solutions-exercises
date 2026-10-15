@@ -1,0 +1,122 @@
+% !TEX root = ../../../../exams.tex
+% ==============================================================================
+% Problema 2 del tercer parcial del período 1-2025
+% Ubicación: exams/2025_1/exam_03/exercises/ex_02.tex
+% ==============================================================================
+\IfFileExists{exams.tex}{%
+    \documentclass[exams.tex]{subfiles}%
+}{%
+    \IfFileExists{../../../exams.tex}{%
+        \documentclass[../../../exams.tex]{subfiles}%
+    }{%
+        \documentclass[../../../../exams.tex]{subfiles}%
+    }%
+}
+
+\begin{document}
+
+\h2{Problema 2}
+
+La producción anual de miel de cada colmena de abejas es una variable aleatoria con distribución normal (con varianza desconocida) cuya media histórica era $52\text{ kg}$, pero un apicultor teme que pueda estar disminuyendo la producción anual de sus colmenas. Se observa la producción anual de una muestra aleatoria de $7$ colmenas, resultando que el promedio muestral es $48{,}3\text{ kg}$, con desviación estándar muestral $15{,}8\text{ kg}$. Explicando y justificando formalmente:
+
+\begin{enumerate}[i)]
+    \item Desarrolle y describa en detalle cada elemento de un procedimiento formal de prueba de hipótesis estadística para determinar si se justifica (o no) el temor del apicultor.
+    \item Usando (i) calcule $P(\text{Justificar erróneamente el temor del apicultor})$.
+    \item Usando (ii) calcule $P(\text{Justificar acertadamente el temor del apicultor, si la media alternativa es } 45\text{ kg})$.
+\end{enumerate}
+
+\h3{Resolución}
+
+\itemSol{i}{Elementos del procedimiento formal de prueba de hipótesis}
+
+El apicultor observa que el promedio de su muestra ($48{,}3\text{ kg}$) es inferior a la media histórica ($52\text{ kg}$). Sin embargo, esa diferencia podría deberse a la simple variabilidad natural del azar. Para determinar si existe suficiente evidencia estadística para respaldar su sospecha, construimos paso a paso los cinco elementos de la prueba:
+
+\begin{enumerate}
+    \item \textbf{Población y variable aleatoria en estudio:}
+    Definimos la variable aleatoria continua $X_i$ como los kilogramos de miel que produce anualmente la colmena $i$. Cada observación proviene de una población normal con varianza poblacional desconocida:
+    \begin{equation*}
+        X_i \sim \mathcal{N}(\mu, \sigma^2), \qquad \text{con } \sigma^2 \text{ desconocida y tamaño muestral } n = 7
+    \end{equation*}
+
+    \item \textbf{Planteamiento de las hipótesis estadísticas:}
+    \begin{itemize}
+        \item \textbf{Hipótesis nula ($H_0$):} Asume la postura conservadora de que nada ha cambiado y la producción anual promedio sigue siendo la histórica:
+        \begin{equation*}
+            H_0: \mu = 52\text{ kg}
+        \end{equation*}
+        \item \textbf{Hipótesis alternativa ($H_1$):} Representa formalmente el temor del apicultor, es decir, que la producción promedio está disminuyendo por debajo de $52\text{ kg}$:
+        \begin{equation*}
+            H_1: \mu < 52\text{ kg}
+        \end{equation*}
+    \end{itemize}
+    Al apuntar la sospecha hacia valores estrictamente menores que $52$, se trata de una prueba unilateral de cola izquierda.
+
+    \item \textbf{Estadístico de prueba y su distribución de probabilidad:}
+    Como la población es normal pero no conocemos la varianza poblacional $\sigma^2$ y la muestra es pequeña ($n = 7$), no podemos emplear la distribución normal estándar $Z$. Por el teorema de Gosset, utilizamos el estadístico $T$ de Student:
+    \begin{equation*}
+        T = \frac{\bar{X} - \mu_0}{\frac{S}{\sqrt{n}}} \sim t_{n-1} = t_6
+    \end{equation*}
+    donde $\bar{X}$ es el promedio muestral, $S$ es la desviación estándar de la muestra y el denominador $\frac{S}{\sqrt{n}}$ representa el error estándar de la media.
+
+    \item \textbf{Cálculo del valor observado del estadístico ($t_{\text{obs}}$):}
+    Sustituimos paso a paso los datos observados de la muestra ($\bar{x} = 48{,}3\text{ kg}$, $s = 15{,}8\text{ kg}$ y $n = 7$):
+    \begin{itemize}
+        \item Error estándar muestral:
+        \begin{equation*}
+            \frac{s}{\sqrt{n}} = \frac{15{,}8}{\sqrt{7}} \approx \frac{15{,}8}{2{,}645751} \approx 5{,}971839\text{ kg}
+        \end{equation*}
+        \item Diferencia entre el promedio observado y la media histórica:
+        \begin{equation*}
+            \bar{x} - \mu_0 = 48{,}3 - 52 = -3{,}7\text{ kg}
+        \end{equation*}
+        \item Valor de $t$ observado:
+        \begin{equation*}
+            t_{\text{obs}} = \frac{-3{,}7}{5{,}971839} \approx \mathbf{-0{,}619575}
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Criterio de decisión (región crítica):}
+    Justificar el temor del apicultor equivale a rechazar la hipótesis nula $H_0$ a favor de $H_1$. Para un nivel de significación prefijado $\alpha$, esto ocurrirá únicamente si el estadístico observado cae profundamente en la cola izquierda:
+    \begin{equation*}
+        \text{Rechazar } H_0 \iff T \le -t_{\alpha;\, 6} \iff \bar{X} \le C
+    \end{equation*}
+    donde $C$ es el valor crítico en kilogramos. Si el estadístico no cae en dicha zona, no se rechaza $H_0$ y se concluye que no hay evidencia para justificar el temor.
+\end{enumerate}
+
+\itemSol{ii}{Probabilidad de justificar erróneamente el temor del apicultor}
+
+¿Qué significa justificar erróneamente el temor?
+Significa darle la razón al apicultor (rechazar $H_0$ y afirmar que la producción disminuyó) cuando en realidad la producción sigue siendo la histórica de $52\text{ kg}$ ($H_0$ es verdadera). Por definición teórica, la probabilidad de cometer este error es el \textbf{Error Tipo I} ($\alpha$).
+
+Si fijamos como umbral de rechazo el promedio que obtuvimos en la muestra ($\bar{X} \le 48{,}3\text{ kg}$, correspondiente a la definición formal de valor descriptivo o $p$-valor de la prueba):
+\begin{align*}
+    P(\text{Justificar erróneamente el temor}) &= P(\text{Rechazar } H_0 \mid H_0 \text{ es verdadera}) \\
+    &= P(T \le t_{\text{obs}} \mid \mu = 52) \\
+    &= P(t_6 \le -0{,}619575) \approx \mathbf{0{,}279158} \quad (27{,}92\%)
+\end{align*}
+*(De forma referencial, si se aproximara mediante la tabla normal estándar, se obtendría $\Phi(-0{,}62) \approx 0{,}2678$ o $26{,}78\%$).*
+
+\textbf{Interpretación:} Si el apicultor justificara su temor con base en esta muestra, asumiría un riesgo de equivocarse del $27{,}92\%$ (casi $3$ de cada $10$ veces cometería un error). Como este riesgo supera ampliamente el límite habitual del $5\%$ ($\alpha = 0{,}05$), \textbf{no existe respaldo estadístico suficiente para justificar su temor}.
+
+\itemSol{iii}{Probabilidad de justificar acertadamente el temor si la media alternativa es $45\text{ kg}$}
+
+¿Qué significa justificar acertadamente el temor?
+Significa rechazar $H_0$ y concluir que la producción disminuyó, en una situación donde efectivamente la producción promedio cayó a un valor específico, que en este caso es $\mu_1 = 45\text{ kg}$. Esta probabilidad de éxito se conoce formalmente como la \textbf{potencia de la prueba} ($1 - \beta$):
+\begin{equation*}
+    \text{Potencia } (1 - \beta) = P(\text{Rechazar } H_0 \mid \mu = 45\text{ kg}) = P(\bar{X} \le 48{,}3 \mid \mu = 45)
+\end{equation*}
+
+Estandarizamos la variable muestral respecto a la nueva media alternativa $\mu_1 = 45\text{ kg}$ utilizando el error estándar estimado con los datos de la muestra ($s/\sqrt{n} \approx 5{,}971839$):
+\begin{equation*}
+    T_1 = \frac{\bar{X} - \mu_1}{\frac{S}{\sqrt{n}}} \le \frac{48{,}3 - 45}{5{,}971839} = \frac{3{,}3}{5{,}971839} \approx \mathbf{0{,}552594}
+\end{equation*}
+
+Calculamos la probabilidad acumulada bajo la distribución $t$ con 6 grados de libertad:
+\begin{equation*}
+    1 - \beta = P(t_6 \le 0{,}552594) \approx \mathbf{0{,}699746} \quad (69{,}97\%)
+\end{equation*}
+*(De forma aproximada con la distribución normal estándar, $\Phi(0{,}5526) \approx 0{,}7097$ o $70{,}97\%$).*
+
+\textbf{Interpretación:} Si la producción de miel realmente hubiese caído a $45\text{ kg}$, nuestro ensayo tendría una probabilidad del $69{,}97\%$ (aproximadamente $7$ de cada $10$ veces) de detectar esa caída y confirmar con éxito el temor del apicultor.
+
+\end{document}

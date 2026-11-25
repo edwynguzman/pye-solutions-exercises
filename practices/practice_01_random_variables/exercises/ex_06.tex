@@ -1,0 +1,51 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 6 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/ex_06.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 6}
+
+Un experimento consta de $n$ ensayos independientes donde la probabilidad de éxito en la $i$-ésima repetición es $p_i = \frac{i+1}{i+2}$.
+
+\h3{Desarrollo y respuesta}
+
+Como la probabilidad cambia en cada intento, anotamos primero las probabilidades de éxito ($p_i$) y de fracaso ($q_i = 1 - p_i = \frac{1}{i+2}$) para los primeros cuatro ensayos,
+\begin{equation*}
+    p_1 = \frac{2}{3},\; q_1 = \frac{1}{3}; \qquad
+    p_2 = \frac{3}{4},\; q_2 = \frac{1}{4}; \qquad
+    p_3 = \frac{4}{5},\; q_3 = \frac{1}{5}; \qquad
+    p_4 = \frac{5}{6},\; q_4 = \frac{1}{6}.
+\end{equation*}
+
+\textbf{(a) Probabilidad de obtener 3 éxitos en 4 intentos}
+
+Obtener 3 éxitos en 4 intentos equivale a tener exactamente un fracaso en alguno de los cuatro lugares posibles. Como los ensayos son independientes, calculamos la probabilidad de cada caso multiplicando las probabilidades individuales y luego las sumamos.
+\begin{itemize}
+    \item Si falla solo el primer intento, la probabilidad es $q_1 p_2 p_3 p_4 = \frac{1}{3} \cdot \frac{3}{4} \cdot \frac{4}{5} \cdot \frac{5}{6} = \frac{1}{6}$.
+    \item Si falla solo el segundo intento, la probabilidad es $p_1 q_2 p_3 p_4 = \frac{2}{3} \cdot \frac{1}{4} \cdot \frac{4}{5} \cdot \frac{5}{6} = \frac{1}{9}$.
+    \item Si falla solo el tercer intento, la probabilidad es $p_1 p_2 q_3 p_4 = \frac{2}{3} \cdot \frac{3}{4} \cdot \frac{1}{5} \cdot \frac{5}{6} = \frac{1}{12}$.
+    \item Si falla solo el cuarto intento, la probabilidad es $p_1 p_2 p_3 q_4 = \frac{2}{3} \cdot \frac{3}{4} \cdot \frac{4}{5} \cdot \frac{1}{6} = \frac{1}{15}$.
+\end{itemize}
+Sumando estas cuatro probabilidades con denominador común $180$ obtenemos
+\begin{equation*}
+    \prob{\text{3 éxitos en 4 intentos}} = \frac{1}{6} + \frac{1}{9} + \frac{1}{12} + \frac{1}{15} = \frac{30 + 20 + 15 + 12}{180} = \frac{77}{180} \approx 0.4278.
+\end{equation*}
+
+\textbf{(b) Probabilidad de que el primer éxito se dé en el 3er intento}
+
+Para que el primer éxito ocurra justamente en el tercer ensayo, deben fallar los dos primeros y acertar el tercero. Multiplicando sus probabilidades resulta
+\begin{equation*}
+    \prob{\text{1er éxito en el 3er intento}} = q_1 \cdot q_2 \cdot p_3 = \frac{1}{3} \cdot \frac{1}{4} \cdot \frac{4}{5} = \frac{1}{15} \approx 0.0667.
+\end{equation*}
+
+\conclusion{La probabilidad de obtener 3 éxitos en 4 intentos es $\frac{77}{180}$, y la probabilidad de conseguir el primer éxito en el tercer intento es $\frac{1}{15}$.}
+
+\end{document}

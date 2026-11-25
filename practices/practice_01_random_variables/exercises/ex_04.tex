@@ -1,0 +1,102 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 4 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/ex_04.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 4}
+
+Un apostador juega a la ruleta apostando Bs. $X$ a los rojos en el primer turno (donde sale rojo con probabilidad $\frac{2}{5}$). Si gana, toma su premio de $2X$ Bs. y se retira. Si pierde, apuesta de nuevo Bs. $X$ en los dos próximos turnos y luego se retira sin importar el resultado. Sea $G$ la ganancia neta de la serie de apuestas.
+
+\h3{Desarrollo y respuesta}
+
+\textbf{(a) Función de probabilidad $\prob{G}$ y su gráfica}
+
+Primero definimos con claridad cómo se calcula la ganancia neta en una serie de apuestas,
+\begin{equation*}
+    G = \text{dinero obtenido en premios} - \text{dinero total apostado}.
+\end{equation*}
+Llamemos $p = \frac{2}{5}$ a la probabilidad de ganar un turno (salir rojo) y $1 - p = \frac{3}{5}$ a la probabilidad de perderlo. Analizamos todas las formas en que puede terminar el juego.
+
+Si el jugador gana en el primer turno, apostó $X$ y recibió $2X$, así que su ganancia neta es $G = 2X - X = X$. Esto ocurre con probabilidad $\frac{2}{5} = \frac{50}{125}$.
+
+Si pierde en el primer turno, debe jugar dos turnos más, acumulando una apuesta total de $3X$. En este caso pueden pasar tres cosas.
+\begin{enumerate}
+    \item Si gana tanto el segundo como el tercer turno, recibe $4X$, por lo que $G = 4X - 3X = X$. La probabilidad de este camino es $\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{2}{5} = \frac{12}{125}$.
+    \item Si gana exactamente uno de esos dos turnos (gana el segundo y pierde el tercero, o pierde el segundo y gana el tercero), recibe $2X$, así que $G = 2X - 3X = -X$. Como son dos casos iguales y disjuntos, la probabilidad es $2 \cdot \left(\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{3}{5}\right) = \frac{36}{125}$.
+    \item Si pierde los dos turnos siguientes (pierde los tres en total), no recibe nada, así que $G = 0 - 3X = -3X$. Su probabilidad es $\left(\frac{3}{5}\right)^3 = \frac{27}{125}$.
+\end{enumerate}
+
+Agrupando los resultados que producen la misma ganancia $G = X$ ($50/125 + 12/125 = 62/125$), resumimos la función de probabilidad discreta de $G$ en la siguiente tabla.
+
+\begin{center}
+    \setlength{\tabcolsep}{16pt}
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{cccc}
+        \hline
+        $g$ & $-3X$ & $-X$ & $X$ \\
+        \hline
+        $\prob{G = g}$ & $\dfrac{27}{125}$ & $\dfrac{36}{125}$ & $\dfrac{62}{125}$ \\[6pt]
+        \hline
+    \end{tabular}
+\end{center}
+Verificamos que es una función de probabilidad válida sumando sus valores,
+\begin{equation*}
+    \frac{27}{125} + \frac{36}{125} + \frac{62}{125} = \frac{125}{125} = 1.
+\end{equation*}
+
+% Gráfica de bastones para la fdp de G con eje Y definido y sin solapamientos
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Ejes coordenados
+    \draw[-{Stealth}] (-4.6, 0) -- (2.6, 0) node[right] {$g$};
+    \draw[-{Stealth}] (0, 0) -- (0, 5.6) node[above] {$\prob{G = g}$};
+    % Marcas en el eje horizontal
+    \draw (-3.6, 0.08) -- (-3.6, -0.08) node[below] {$-3X$};
+    \draw (-1.8, 0.08) -- (-1.8, -0.08) node[below] {$-X$};
+    \draw (1.8, 0.08) -- (1.8, -0.08) node[below] {$X$};
+    % Marcas y etiquetas en el eje vertical en una sola línea para evitar solapamientos
+    \draw (0.08, 2.16) -- (-0.08, 2.16) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $27/125$};
+    \draw (0.08, 2.88) -- (-0.08, 2.88) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $36/125$};
+    \draw (0.08, 4.96) -- (-0.08, 4.96) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $62/125$};
+    % Líneas guía desde el eje Y hasta cada punto
+    \draw[dashed, gray!60] (0, 2.16) -- (-3.6, 2.16);
+    \draw[dashed, gray!60] (0, 2.88) -- (-1.8, 2.88);
+    \draw[dashed, gray!60] (0, 4.96) -- (1.8, 4.96);
+    % Bastones y puntos
+    \draw[thick, primary] (-3.6, 0) -- (-3.6, 2.16);
+    \fill[primary] (-3.6, 2.16) circle (2.5pt);
+    \draw[thick, primary] (-1.8, 0) -- (-1.8, 2.88);
+    \fill[primary] (-1.8, 2.88) circle (2.5pt);
+    \draw[thick, primary] (1.8, 0) -- (1.8, 4.96);
+    \fill[primary] (1.8, 4.96) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Probabilidad de tener ganancia positiva}
+
+El único valor positivo que puede tomar $G$ es $X$ (suponiendo $X > 0$), por lo que:
+\begin{equation*}
+    \prob{G > 0} = \prob{G = X} = \frac{62}{125} = 0.496.
+\end{equation*}
+
+\textbf{(c) Esperanza de $G$ y rentabilidad para el casino}
+
+Calculamos la esperanza multiplicando cada ganancia por su probabilidad:
+\begin{align*}
+    \esp{G}
+    &= (-3X)\left(\frac{27}{125}\right) + (-X)\left(\frac{36}{125}\right) + (X)\left(\frac{62}{125}\right) \\
+    &= \frac{-81 - 36 + 62}{125}X = -\frac{55}{125}X = -\frac{11}{25}X = -0.44X.
+\end{align*}
+Como $X > 0$, la ganancia esperada del jugador es negativa ($\esp{G} = -0.44X < 0$). Esto quiere decir que, a la larga, el jugador pierde en promedio $0.44X$ Bs. cada vez que aplica esta estrategia, dinero que queda a favor del casino. Por lo tanto, el juego sí es rentable para el casino.
+
+\conclusion{Aunque el jugador gana dinero el $49.6\%$ de las veces, su esperanza matemática es $-0.44X$, de modo que el juego resulta rentable para el casino.}
+
+\end{document}

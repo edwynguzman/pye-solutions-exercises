@@ -1,0 +1,59 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 10 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/ex_10.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 10}
+
+La duración en horas de cierto tubo de radio es una variable aleatoria continua $X$ con función de densidad:
+\begin{equation*}
+    f(x) =
+    \begin{cases}
+        \frac{100}{x^2} & \text{si } x > 100, \\
+        0 & \text{en caso contrario.}
+    \end{cases}
+\end{equation*}
+
+\h3{Desarrollo y respuesta}
+
+Para trabajar con comodidad en ambos apartados, hallamos primero la función de distribución acumulada $F(x) = \prob{X \le x}$. Para $x \le 100$ vale $0$, y para $x > 100$ integramos desde $100$ hasta $x$,
+\begin{equation*}
+    F(x) = \int_{100}^{x} \frac{100}{t^2}\,dt = 100\left[-\frac{1}{t}\right]_{100}^{x} = 100\left(\frac{1}{100} - \frac{1}{x}\right) = 1 - \frac{100}{x}.
+\end{equation*}
+De aquí también obtenemos directamente que $\prob{X > x} = 1 - F(x) = \frac{100}{x}$ para todo $x > 100$.
+
+\textbf{(a) Probabilidad de durar menos de 200 horas si ya superó las 150 horas}
+
+Aplicamos la definición de probabilidad condicional. Que dure menos de 200 horas y más de 150 horas corresponde al intervalo $(150, 200)$, de modo que
+\begin{align*}
+    \probcond{X < 200}{X > 150}
+    &= \frac{\prob{150 < X < 200}}{\prob{X > 150}} \\
+    &= \frac{F(200) - F(150)}{1 - F(150)} \\
+    &= \frac{\left(1 - \frac{100}{200}\right) - \left(1 - \frac{100}{150}\right)}{\frac{100}{150}} \\
+    &= \frac{\frac{100}{150} - \frac{100}{200}}{\frac{100}{150}} = \frac{\frac{2}{3} - \frac{1}{2}}{\frac{2}{3}} = \frac{1/6}{2/3} = \frac{3}{12} = \frac{1}{4} = 0.25.
+\end{align*}
+
+\textbf{(b) Probabilidad de sustituir exactamente 1 de 3 tubos tras 150 horas}
+
+Que un tubo deba ser sustituido después de 150 horas de servicio significa que falló antes o al cumplirse ese tiempo, es decir, $X \le 150$. La probabilidad de que esto ocurra para un tubo individual es
+\begin{equation*}
+    p = \prob{X \le 150} = F(150) = 1 - \frac{100}{150} = 1 - \frac{2}{3} = \frac{1}{3},
+\end{equation*}
+mientras que la probabilidad de que sobreviva más de 150 horas es $1 - p = \frac{2}{3}$.
+
+Si se instalan 3 tubos que funcionan de manera independiente, existen exactamente tres casos posibles en los que solo uno de ellos falla antes de las 150 horas, que son cuando falla únicamente el primero, únicamente el segundo o únicamente el tercero. Como los tres casos tienen la misma probabilidad y son mutuamente excluyentes, sumamos sus probabilidades y obtenemos
+\begin{equation*}
+    \prob{\text{exactamente 1 sustituido}} = 3 \cdot \left(\frac{1}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}\right) = 3 \cdot \frac{4}{27} = \frac{4}{9} \approx 0.4444.
+\end{equation*}
+
+\conclusion{Dado que el tubo superó las 150 horas, la probabilidad de que falle antes de las 200 horas es $0.25$; al instalar 3 tubos, la probabilidad de tener que sustituir exactamente uno tras 150 horas es $\frac{4}{9}$.}
+
+\end{document}

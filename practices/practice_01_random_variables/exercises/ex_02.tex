@@ -1,0 +1,124 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 2 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/ex_02.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 2}
+
+Se tiene un servidor donde la probabilidad de recibir un paquete con errores es $p$. Suponga además que se reciben $n$ paquetes. Se definen las variables aleatorias $X$ como el número de paquetes recibidos con errores y $Z$ como el número de paquetes recibidos sin errores antes del primer paquete con errores.
+
+\h3{Desarrollo y respuesta}
+
+\textbf{(a) Funciones de probabilidad y verificación de validez}
+
+Cada paquete que llega al servidor puede resultar con error (lo denotamos $E$, con probabilidad $p$) o sin error (lo denotamos $B$, con probabilidad $1-p$), de manera independiente entre paquetes. Para ver claramente cómo se construye cada fórmula, analicemos primero el caso particular en que se reciben $n = 4$ paquetes, evaluando todos los valores de $0$ a $4$, y luego generalicemos a $n$.
+
+\vspace{2mm}
+Definimos la primera variable aleatoria como
+\begin{equation*}
+    X = \text{``Número de paquetes recibidos con errores''}.
+\end{equation*}
+Analizamos qué ocurre con $X$ para el caso particular $n = 4$.
+\begin{itemize}
+    \item \textbf{Cuando $X = 0$}, todos los $4$ paquetes llegan sin errores, es decir, solo puede ocurrir la secuencia $(B, B, B, B)$. Por independencia multiplicamos sus probabilidades y obtenemos
+    \begin{equation*}
+        \prob{X = 0} = (1-p)(1-p)(1-p)(1-p) = (1-p)^4 = \binom{4}{0} p^0 (1-p)^4.
+    \end{equation*}
+
+    \item \textbf{Cuando $X = 1$}, hay exactamente $1$ paquete con error y $3$ sin errores. Ese único error puede ocurrir en cualquiera de los $4$ envíos, dando lugar a las secuencias $(E,B,B,B)$, $(B,E,B,B)$, $(B,B,E,B)$ o $(B,B,B,E)$. Cada secuencia tiene probabilidad $p(1-p)^3$ y hay $\binom{4}{1} = 4$ secuencias disjuntas, así que sumamos sus probabilidades
+    \begin{equation*}
+        \prob{X = 1} = 4\,p(1-p)^3 = \binom{4}{1} p^1 (1-p)^3.
+    \end{equation*}
+
+    \item \textbf{Cuando $X = 2$}, hay $2$ errores y $2$ paquetes buenos. Las secuencias posibles son $(E,E,B,B)$, $(E,B,E,B)$, $(E,B,B,E)$, $(B,E,E,B)$, $(B,E,B,E)$ y $(B,B,E,E)$, lo que equivale a $\binom{4}{2} = 6$ formas de elegir los $2$ lugares con error. Cada una tiene probabilidad $p^2(1-p)^2$, por lo que
+    \begin{equation*}
+        \prob{X = 2} = 6\,p^2(1-p)^2 = \binom{4}{2} p^2 (1-p)^2.
+    \end{equation*}
+
+    \item \textbf{Cuando $X = 3$}, hay $3$ errores y $1$ paquete bueno. Las secuencias posibles son $(E,E,E,B)$, $(E,E,B,E)$, $(E,B,E,E)$ y $(B,E,E,E)$, que corresponden a $\binom{4}{3} = 4$ casos, cada uno con probabilidad $p^3(1-p)$, de modo que
+    \begin{equation*}
+        \prob{X = 3} = 4\,p^3(1-p)^1 = \binom{4}{3} p^3 (1-p)^1.
+    \end{equation*}
+
+    \item \textbf{Cuando $X = 4$}, los $4$ paquetes llegan con errores, formando la única secuencia $(E,E,E,E)$, cuya probabilidad es
+    \begin{equation*}
+        \prob{X = 4} = p^4 = \binom{4}{4} p^4 (1-p)^0.
+    \end{equation*}
+\end{itemize}
+
+Al pasar de $n = 4$ a un número cualquiera $n$ de paquetes, para tener $k$ errores debemos elegir $\binom{n}{k}$ posiciones entre las $n$ disponibles, y cada secuencia particular tiene probabilidad $p^k(1-p)^{n-k}$. Así, la función de probabilidad de $X$ resulta
+\begin{equation*}
+    \prob{X = k} = \binom{n}{k} p^k (1-p)^{n-k}, \quad k \in \{0, 1, \dots, n\}.
+\end{equation*}
+Para verificar que es válida, notamos que $0 \le p \le 1$, de modo que $\prob{X = k} \ge 0$ para todo $k$. Además, al sumar sobre todo el rango y aplicar el teorema del binomio obtenemos
+\begin{equation*}
+    \sum_{k=0}^{n} \prob{X = k} = \sum_{k=0}^{n} \binom{n}{k} p^k (1-p)^{n-k} = \big(p + (1-p)\big)^n = 1^n = 1.
+\end{equation*}
+
+\vspace{2mm}
+Ahora definimos la segunda variable aleatoria como
+\begin{equation*}
+    Z = \text{``Número de paquetes recibidos sin errores antes del primer paquete con errores''}.
+\end{equation*}
+En este caso, el conteo continúa indefinidamente hasta que aparece el primer paquete con error, por lo que $Z$ puede tomar cualquier valor entero no negativo $\{0, 1, 2, \dots\}$. Veamos los primeros valores desde $0$ hasta $4$ para identificar el patrón.
+\begin{itemize}
+    \item \textbf{Cuando $Z = 0$}, no hubo paquetes buenos antes del primer error, lo que significa que el primer paquete ya llegó con error, es decir, $(E, \dots)$. Por tanto,
+    \begin{equation*}
+        \prob{Z = 0} = p = (1-p)^0 p.
+    \end{equation*}
+
+    \item \textbf{Cuando $Z = 1$}, el primer paquete llega bien y el segundo falla, formando $(B, E, \dots)$. Por independencia multiplicamos ambas probabilidades y resulta
+    \begin{equation*}
+        \prob{Z = 1} = (1-p) \cdot p = (1-p)^1 p.
+    \end{equation*}
+
+    \item \textbf{Cuando $Z = 2$}, los dos primeros paquetes llegan bien y el tercero falla, formando $(B, B, E, \dots)$, con probabilidad
+    \begin{equation*}
+        \prob{Z = 2} = (1-p)(1-p)p = (1-p)^2 p.
+    \end{equation*}
+
+    \item \textbf{Cuando $Z = 3$}, los primeros tres paquetes llegan sin errores y el cuarto falla, es decir, $(B, B, B, E, \dots)$, con probabilidad
+    \begin{equation*}
+        \prob{Z = 3} = (1-p)(1-p)(1-p)p = (1-p)^3 p.
+    \end{equation*}
+
+    \item \textbf{Cuando $Z = 4$}, los primeros cuatro paquetes llegan sin errores y el quinto llega con error, formando $(B, B, B, B, E, \dots)$, cuya probabilidad es
+    \begin{equation*}
+        \prob{Z = 4} = (1-p)^4 p.
+    \end{equation*}
+\end{itemize}
+
+Observando este comportamiento, para cualquier entero $k \ge 0$ se necesitan $k$ paquetes seguidos sin errores seguidos de un paquete con error. Así, la función de probabilidad de $Z$ es
+\begin{equation*}
+    \prob{Z = k} = (1-p)^k p, \quad k \in \{0, 1, 2, \dots\}.
+\end{equation*}
+Todas estas probabilidades son mayores o iguales que cero porque $0 < p \le 1$. Para comprobar que suman $1$, aplicamos la fórmula de la serie geométrica infinita $\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}$ (válida pues $|1-p| < 1$ cuando $p > 0$),
+\begin{equation*}
+    \sum_{k=0}^{\infty} \prob{Z = k} = \sum_{k=0}^{\infty} (1-p)^k p = p \sum_{k=0}^{\infty} (1-p)^k = p \cdot \frac{1}{1 - (1-p)} = \frac{p}{p} = 1.
+\end{equation*}
+
+\vspace{2mm}
+\textbf{(b) Esperanza y varianza de cada variable aleatoria}
+
+Aplicando las definiciones $\esp{Y} = \sum_{k} k\,\prob{Y = k}$ y $\var{Y} = \esp{Y^2} - (\esp{Y})^2$, los valores de esperanza y varianza para la variable $X$ resultan
+\begin{equation*}
+    \esp{X} = np, \qquad \var{X} = np(1-p).
+\end{equation*}
+Por su parte, para la variable $Z$ se obtiene
+\begin{equation*}
+    \esp{Z} = \frac{1-p}{p}, \qquad \var{Z} = \frac{1-p}{p^2}.
+\end{equation*}
+
+\textit{Nota (tarea propuesta).} Como práctica adicional de sumatorias, queda como ejercicio para el estudiante verificar estas expresiones partiendo de la definición. Para $X$ se sugiere aplicar la identidad $k\binom{n}{k} = n\binom{n-1}{k-1}$ junto con el teorema del binomio, mientras que para $Z$ resulta útil derivar la serie geométrica infinita $\sum_{k=0}^{\infty} q^k = \frac{1}{1-q}$ respecto a $q = 1 - p$.
+
+\conclusion{Se dedujeron las funciones de probabilidad válidas de $X$ (en $n$ envíos) y de $Z$ (en un rango infinito $\{0, 1, 2, \dots\}$) a partir de los primeros casos de $0$ a $4$, y se presentaron sus expresiones de esperanza y varianza.}
+
+\end{document}

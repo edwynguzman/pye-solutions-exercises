@@ -12,6 +12,7 @@
 #       * make parcial S=2025-1 E=1  | make parcial1_2025_1
 #   - Ejercicios y problemas individuales (forma básica y forma reducida):
 #       * make exercise P=1 E=2          | make p1_e2
+#       * make prop P=1 E=1              | make p1_prop1
 #       * make exam S=2025-1 E=1 P=1     | make exam1_e1_2025_1 | make parc1_e1_2025_1
 #       * make parcial S=2025-1 E=1 P=1  | make parcial1_e1_2025_1
 #   - Limpieza:
@@ -22,7 +23,7 @@
 # Todos los archivos pdf generados se organizan dentro de la carpeta 'build/'.
 # ==============================================================================
 
-.PHONY: all practices main exams parciales practice exercise exam parcial clean clean-all help
+.PHONY: all practices main exams parciales practice exercise prop exam parcial clean clean-all help
 
 # Por defecto, compila los documentos principales de prácticas y exámenes
 all: practices exams
@@ -66,6 +67,9 @@ practice:
 
 exercise:
 	@bash compile.sh exercise $(P) $(E)
+
+prop:
+	@bash compile.sh prop $(P) $(E)
 
 exam:
 	@bash compile.sh exam $(S) $(E) $(P)

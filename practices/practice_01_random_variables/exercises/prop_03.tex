@@ -1,0 +1,82 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO PROPUESTO 3 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/prop_03.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 3}
+
+En un biombo hay $N$ bolitas (idénticas, numeradas de $1$ a $N$) que se extraen sucesivamente al azar (una bolita cada vez) hasta encontrar la bolita $\#N$. Se definen dos v.a. diferentes como sigue:
+\begin{align*}
+    X &= \text{``Cantidad de bolitas extraídas, sin reposición''} \\
+    Y &= \text{``Cantidad de bolitas extraídas, con reposición''}
+\end{align*}
+Desarrolle las correspondientes \textit{fdp} para cada una, explicando y justificando formalmente.
+
+\h3{Desarrollo y respuesta}
+
+Comenzamos analizando la variable $X = \text{``Cantidad de bolitas extraídas, sin reposición''}$. En el biombo hay $N$ bolitas en total, de las cuales solo $1$ es la bolita $\#N$ y las otras $N - 1$ son distintas de $\#N$. Como no se devuelven las bolitas que van saliendo, la bolita $\#N$ aparecerá a más tardar en la extracción número $N$, por lo que el rango de $X$ es $\{1, 2, \dots, N\}$.
+
+Evaluamos los primeros casos para ver cómo se construye $\prob{X = k}$.
+\begin{itemize}
+    \item \textbf{Cuando $X = 1$}, significa sacar la bolita $\#N$ en el primer intento. Como hay $N$ bolitas equiprobables y solo una es $\#N$, tenemos
+    \begin{equation*}
+        \prob{X = 1} = \frac{1}{N}.
+    \end{equation*}
+    \item \textbf{Cuando $X = 2$}, significa no sacar $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento hay $N$ bolitas y $N - 1$ no son $\#N$, por lo que no sacarla tiene probabilidad $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Como no hay reposición, al sacar esa bolita se resta un elemento del conjunto muestral y quedan $N - 1$ bolitas en el biombo, entre las cuales sigue estando la única $\#N$, dando probabilidad $\frac{1}{N-1}$ en el segundo intento. Multiplicando ambos intentos resulta
+    \begin{equation*}
+        \prob{X = 2} = \frac{N-1}{N} \cdot \frac{1}{N-1} = \frac{1}{N}.
+    \end{equation*}
+    \item \textbf{Cuando $X = 3$}, significa no sacar $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla recién en el tercer intento. En el primer intento la probabilidad de no sacarla es $\frac{N-1}{N}$. Como no hay reposición, vamos restando del conjunto muestral la bolita que ya salió en cada paso, de modo que en el segundo intento quedan $N - 1$ bolitas en total y $N - 2$ que no son $\#N$, dando $\frac{N-2}{N-1}$, y en el tercer intento quedan $N - 2$ bolitas en total con una sola $\#N$, dando $\frac{1}{N-2}$. Multiplicando cada intento obtenemos
+    \begin{equation*}
+        \prob{X = 3} = \frac{N-1}{N} \cdot \frac{N-2}{N-1} \cdot \frac{1}{N-2} = \frac{1}{N}.
+    \end{equation*}
+\end{itemize}
+En general, para cualquier $k \in \{1, 2, \dots, N\}$, que $X = k$ significa no sacar $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Al ir restando del conjunto muestral una bolita en cada extracción sin reposición, todos los factores intermedios se cancelan en cadena al multiplicar,
+\begin{equation*}
+    \prob{X = k} = \frac{N-1}{N} \cdot \frac{N-2}{N-1} \cdots \frac{N-(k-1)}{N-(k-2)} \cdot \frac{1}{N-(k-1)} = \frac{1}{N}.
+\end{equation*}
+Por tanto, la fdp de $X$ es $\prob{X = k} = \frac{1}{N}$ para $k \in \{1, 2, \dots, N\}$ y $0$ en otro caso. Todas las probabilidades son positivas y suman $\sum_{k=1}^{N} \frac{1}{N} = N \cdot \frac{1}{N} = 1$.
+
+\vspace{2mm}
+Ahora analizamos la variable $Y = \text{``Cantidad de bolitas extraídas, con reposición''}$. Como cada bolita extraída se devuelve al biombo antes del siguiente intento, el conjunto muestral nunca se reduce y en cada extracción vuelven a estar disponibles las $N$ bolitas originales, de las cuales $1$ es $\#N$ y $N - 1$ no lo son. Por eso, en cada intento independiente la probabilidad de sacar $\#N$ es $\frac{1}{N}$ y la de no sacarla es $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Además, teóricamente el proceso podría requerir cualquier número entero positivo de extracciones, por lo que el rango de $Y$ es $\{1, 2, 3, \dots\}$.
+
+Evaluamos los primeros casos para ver cómo se construye $\prob{Y = k}$.
+\begin{itemize}
+    \item \textbf{Cuando $Y = 1$}, significa sacar la bolita $\#N$ en el primer intento. Como hay $N$ bolitas disponibles y solo una es $\#N$, tenemos
+    \begin{equation*}
+        \prob{Y = 1} = \frac{1}{N}.
+    \end{equation*}
+    \item \textbf{Cuando $Y = 2$}, significa no sacar $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento la probabilidad de no sacarla es $\frac{N-1}{N}$. Como hay reposición, la bolita se devuelve al biombo y en el segundo intento siguen habiendo $N$ bolitas en total con una sola $\#N$, dando probabilidad $\frac{1}{N}$. Como los intentos son independientes, multiplicamos ambos pasos,
+    \begin{equation*}
+        \prob{Y = 2} = \frac{N-1}{N} \cdot \frac{1}{N} = \left(\frac{N-1}{N}\right)^{1}\frac{1}{N}.
+    \end{equation*}
+    \item \textbf{Cuando $Y = 3$}, significa no sacar $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla en el tercer intento. Como en cada extracción se devuelve la bolita al biombo, los tres intentos mantienen exactamente las mismas $N$ bolitas disponibles, así que la probabilidad de no sacarla en cada uno de los dos primeros intentos es $\frac{N-1}{N}$ y la de sacarla en el tercero es $\frac{1}{N}$. Multiplicando cada intento resulta
+    \begin{equation*}
+        \prob{Y = 3} = \frac{N-1}{N} \cdot \frac{N-1}{N} \cdot \frac{1}{N} = \left(\frac{N-1}{N}\right)^{2}\frac{1}{N}.
+    \end{equation*}
+\end{itemize}
+En general, para cualquier entero $k \ge 1$, que $Y = k$ significa no sacar $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Como los intentos son independientes y con reposición, multiplicamos $k - 1$ veces el factor $\frac{N-1}{N}$ por $\frac{1}{N}$, de modo que la fdp de $Y$ es
+\begin{equation*}
+    \prob{Y = k} = \left(\frac{N-1}{N}\right)^{k-1} \frac{1}{N}, \quad k \in \{1, 2, 3, \dots\},
+\end{equation*}
+y $0$ en otro caso. Para $N \ge 2$, todas las probabilidades son positivas y verificamos que suman $1$ mediante la serie geométrica infinita de razón $r = \frac{N-1}{N} < 1$,
+\begin{equation*}
+    \sum_{k=1}^{\infty} \prob{Y = k} = \frac{1}{N} \sum_{k=1}^{\infty} \left(\frac{N-1}{N}\right)^{k-1} = \frac{1}{N} \cdot \frac{1}{1 - \frac{N-1}{N}} = \frac{1}{N} \cdot \frac{1}{\frac{1}{N}} = 1.
+\end{equation*}
+Si $N = 1$, entonces $\prob{Y = 1} = 1$ y la suma también es $1$.
+
+\begin{cajaNota}
+\textbf{Nota sobre las distribuciones.} La variable $X$ sigue una \textbf{distribución Uniforme Discreta} sobre $\{1, 2, \dots, N\}$, ya que la bolita $\#N$ tiene exactamente la misma probabilidad $\frac{1}{N}$ de aparecer en cualquier posición. Por su parte, la variable $Y$ sigue una \textbf{distribución Geométrica} de parámetro $p = \frac{1}{N}$ en la versión que cuenta el número total de ensayos hasta obtener el primer éxito.
+\end{cajaNota}
+
+\conclusion{Sin reposición, la cantidad de extracciones $X$ tiene probabilidad constante $\frac{1}{N}$ para cada $k \in \{1, \dots, N\}$; con reposición, la cantidad $Y$ sigue la expresión $\left(\frac{N-1}{N}\right)^{k-1}\frac{1}{N}$ para todo $k \ge 1$.}
+
+\end{document}

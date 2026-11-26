@@ -1,0 +1,214 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO PROPUESTO 1 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/prop_01.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 1}
+
+Considere una v.a. continua $X$ con una fdp $f$ cuya gráfica tiene forma de un semi-círculo centrado en el orígen con radio $r$, de modo tal que $f(-r)=f(r)=0$, $f(0)=r$. Determinar el valor de $r$, obtener la expresión matemática de dicha fdp, así como la de su correspondiente FDA $F$ y dibujar ambas gráficas usando una hoja de cálculo. Indicar los valores de su Media $E(X)$, Moda y Mediana. Calcular $\text{Var}(X)$ y $P(|X|>r/2)=?$
+
+\h3{Desarrollo y respuesta}
+
+Para comenzar, representamos el bosquejo inicial de la función de densidad de probabilidad $f(x)$ con los datos conocidos del enunciado, donde la curva forma un semicírculo superior de radio $r$ centrado en el origen y el área total bajo la curva debe valer $1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    % Área sombreada del semicírculo
+    \fill[primary!10] (1.8, 0) arc (0:180:1.8) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-2.5, 0) -- (2.6, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.3) -- (0, 2.5) node[above] {$f(x)$};
+    % Semicírculo
+    \draw[very thick, primary] (1.8, 0) arc (0:180:1.8);
+    % Puntos clave
+    \fill[primary] (-1.8, 0) circle (2pt);
+    \fill[primary] (1.8, 0) circle (2pt);
+    \fill[primary] (0, 1.8) circle (2pt);
+    % Etiquetas
+    \node[below] at (-1.8, -0.08) {$-r$};
+    \node[below] at (1.8, -0.08) {$r$};
+    \node[below left] at (0, 0) {$0$};
+    \node[above right=2pt] at (0, 1.8) {$f(0) = r$};
+    \node[primary] at (0, 0.75) {\small $\text{Área} = 1$};
+\end{tikzpicture}
+\end{center}
+
+Para determinar el valor de $r$, recordamos que el área de un círculo completo de radio $r$ es $\pi r^2$, de modo que el área del semicírculo es $\frac{1}{2}\pi r^2$. Como el área total bajo toda función de densidad de probabilidad válida debe ser igual a $1$, igualamos dicha área a $1$ y despejamos $r$, sabiendo que $r > 0$,
+\begin{equation*}
+    \frac{1}{2}\pi r^2 = 1 \implies r^2 = \frac{2}{\pi} \implies r = \sqrt{\frac{2}{\pi}} \approx 0{,}7979.
+\end{equation*}
+
+Ahora obtenemos la expresión matemática de la fdp. Sabemos que la ecuación general de una circunferencia centrada en el origen $(0, 0)$ y de radio $r$ es
+\begin{equation*}
+    x^2 + y^2 = r^2.
+\end{equation*}
+Como buscamos expresar la altura $y = f(x)$ en función de $x$, despejamos $y$ restando $x^2$ a ambos lados y luego aplicando raíz cuadrada,
+\begin{equation*}
+    y^2 = r^2 - x^2 \implies y = \pm\sqrt{r^2 - x^2}.
+\end{equation*}
+De los dos signos posibles, elegimos únicamente la raíz positiva porque toda función de densidad de probabilidad debe cumplir $f(x) \ge 0$ para todo $x$, y además el enunciado señala que $f(0) = r > 0$, lo que corresponde al semicírculo superior. Para que la raíz cuadrada sea un número real, la cantidad subradical debe ser mayor o igual a cero,
+\begin{equation*}
+    r^2 - x^2 \ge 0 \implies x^2 \le r^2 \implies \sqrt{x^2} \le \sqrt{r^2} \implies |x| \le r \implies -r \le x \le r,
+\end{equation*}
+donde la última equivalencia es válida porque $r > 0$, y fuera de ese intervalo la función vale $0$. Sustituyendo $r^2 = \frac{2}{\pi}$, resulta
+\begin{equation*}
+    f(x) =
+    \begin{cases}
+        \sqrt{\dfrac{2}{\pi} - x^2} & \text{si } -\sqrt{\dfrac{2}{\pi}} \le x \le \sqrt{\dfrac{2}{\pi}}, \\[10pt]
+        0 & \text{en otro caso.}
+    \end{cases}
+\end{equation*}
+
+Para hallar la función de distribución acumulada $F(x) = \prob{X \le x}$, observamos primero que para $x < -r$ aún no se acumula área, por lo que $F(x) = 0$, y para $x > r$ ya se acumuló todo el semicírculo, por lo que $F(x) = 1$. En el tramo $-r \le x \le r$, nos paramos en un punto cualquiera $x$ y calculamos directamente el área acumulada desde $-r$ hasta $x$, como se muestra en la figura.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    % Sector circular completo desde -r hasta el radio OP (55 grados desde +x -> theta = 125 grados desde -x)
+    \fill[secondary!16] (0, 0) -- (-1.8, 0) arc (180:55:1.8) -- cycle;
+    % Triángulo rectángulo entre O, (x,0) y P
+    \fill[primary!20] (0, 0) -- (1.032, 0) -- (1.032, 1.474) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-2.3, 0) -- (2.6, 0) node[right] {$t$};
+    \draw[-{Stealth}] (0, -0.3) -- (0, 2.35) node[above] {$f(t)$};
+    % Semicírculo completo
+    \draw[very thick, primary] (1.8, 0) arc (0:180:1.8);
+    % Radio OP de longitud r y altura f(x)
+    \draw[thick, secondary] (0, 0) -- (1.032, 1.474) node[midway, left=1pt] {\scriptsize $r$};
+    \draw[dashed, primary] (1.032, 0) -- (1.032, 1.474);
+    \fill[primary] (1.032, 1.474) circle (1.8pt);
+    % Arco del ángulo theta desde -x hasta el radio OP, y ángulo phi desde +y
+    \draw[secondary] (-0.45, 0) arc (180:55:0.45);
+    \node[secondary] at (-0.28, 0.52) {\scriptsize $\theta$};
+    \draw[primary] (0, 0.78) arc (90:55:0.78);
+    \node[primary] at (0.24, 0.92) {\scriptsize $\phi$};
+    % Etiquetas en el eje horizontal
+    \node[below] at (-1.8, -0.06) {$-r$};
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.032, -0.06) {$x$};
+    \node[below] at (1.8, -0.06) {$r$};
+    % Etiquetas de las figuras
+    \node[secondary, align=left] (sec) at (-1.45, 1.85) {\footnotesize \textbf{Sector} $\frac{1}{2}r^2\theta$};
+    \draw[-{Stealth}, secondary] (sec) -- (-0.65, 1.25);
+    \node[primary, align=left] (tri) at (2.45, 0.75) {\footnotesize \textbf{Triángulo} $\frac{x f(x)}{2}$};
+    \draw[-{Stealth}, primary] (tri) -- (0.78, 0.48);
+\end{tikzpicture}
+\end{center}
+
+Al trazar el radio desde el origen hasta el punto $(x, f(x))$, el área acumulada desde $-r$ hasta $x$ queda formada por dos piezas: un sector circular que barre un ángulo $\theta$ desde $-r$ hasta dicho radio, de área $\frac{1}{2}r^2\theta$, y el triángulo rectángulo de base $x$ y altura $f(x) = \sqrt{r^2 - x^2}$, cuya área es $\frac{x\sqrt{r^2 - x^2}}{2}$. Cuando $x > 0$ el triángulo se suma al sector, y cuando $x < 0$ el propio signo negativo de $x$ lo resta automáticamente al estar contenido dentro del sector.
+
+Para hallar el ángulo $\theta$, notamos que se compone del ángulo recto $\frac{\pi}{2}$ que va desde el semieje negativo hasta el eje vertical, más el ángulo $\phi$ que forma el radio con el eje vertical dentro del triángulo rectángulo. En dicho triángulo, el cateto opuesto a $\phi$ es $x$ y la hipotenusa es el radio $r$, por lo que $\sin\phi = \frac{x}{r}$ y al despejar resulta $\phi = \arcsin\left(\frac{x}{r}\right)$. Así, $\theta = \frac{\pi}{2} + \arcsin\left(\frac{x}{r}\right)$. Sustituyendo $\theta$ y recordando que $\pi r^2 = 2$, obtenemos
+\begin{equation*}
+    F(x) = \frac{r^2}{2}\left[\frac{\pi}{2} + \arcsin\left(\frac{x}{r}\right)\right] + \frac{x}{2}\sqrt{r^2 - x^2} = \frac{1}{2} + \frac{r^2}{2}\arcsin\left(\frac{x}{r}\right) + \frac{x}{2}\sqrt{r^2 - x^2}.
+\end{equation*}
+Reemplazando $r^2 = \frac{2}{\pi}$ y $r = \sqrt{\frac{2}{\pi}}$, la FDA queda definida como
+\begin{equation*}
+    F(x) =
+    \begin{cases}
+        0 & \text{si } x < -\sqrt{\frac{2}{\pi}}, \\[8pt]
+        \dfrac{x}{2}\sqrt{\dfrac{2}{\pi} - x^2} + \dfrac{1}{\pi}\arcsin\left(\sqrt{\dfrac{\pi}{2}}\,x\right) + \dfrac{1}{2} & \text{si } -\sqrt{\frac{2}{\pi}} \le x \le \sqrt{\frac{2}{\pi}}, \\[10pt]
+        1 & \text{si } x > \sqrt{\frac{2}{\pi}}.
+    \end{cases}
+\end{equation*}
+
+A continuación se muestran las gráficas de la fdp $f(x)$ ya determinada y de la FDA $F(x)$ en el intervalo $[-r, r]$.
+
+\begin{center}
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+{\small\bfseries Gráfica de la fdp $f(x)$}\par\vspace{1.5mm}
+\begin{tikzpicture}[scale=1.05]
+    \draw[-{Stealth}] (-2.0, 0) -- (2.1, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.25) -- (0, 2.1) node[above] {$f(x)$};
+    \draw[very thick, primary] (1.4, 0) arc (0:180:1.4);
+    \draw[thick, primary] (-1.9, 0) -- (-1.4, 0);
+    \draw[thick, primary] (1.4, 0) -- (1.9, 0);
+    \fill[primary] (0, 1.4) circle (1.8pt);
+    \node[below] at (-1.4, -0.05) {\footnotesize $-\sqrt{2/\pi}$};
+    \node[below] at (1.4, -0.05) {\footnotesize $\sqrt{2/\pi}$};
+    \node[above right=2pt] at (0, 1.42) {\footnotesize $\sqrt{2/\pi}$};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+{\small\bfseries Gráfica de la FDA $F(x)$}\par\vspace{1.5mm}
+\begin{tikzpicture}[scale=1.05]
+    \draw[-{Stealth}] (-2.0, 0) -- (2.1, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.25) -- (0, 2.1) node[above] {$F(x)$};
+    \draw[thick, secondary] (-1.9, 0) -- (-1.4, 0);
+    \draw[very thick, secondary, smooth] plot coordinates {(-1.4, 0) (-1.0, 0.14) (-0.5, 0.42) (0, 0.78) (0.5, 1.14) (1.0, 1.42) (1.4, 1.56)};
+    \draw[thick, secondary] (1.4, 1.56) -- (1.9, 1.56);
+    \draw[dashed, gray!60] (0, 1.56) -- (1.4, 1.56);
+    \fill[secondary] (0, 0.78) circle (1.8pt);
+    \node[right=3pt] at (0, 0.72) {\footnotesize $0{,}5$};
+    \node[left=3pt] at (0, 1.56) {\footnotesize $1$};
+    \node[below] at (-1.4, -0.05) {\footnotesize $-r$};
+    \node[below] at (1.4, -0.05) {\footnotesize $r$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+Pasamos a indicar la media, la moda y la mediana. Como $f(x)$ es una función par definida sobre el intervalo simétrico $[-r, r]$, el producto $x f(x)$ es una función impar cuya integral sobre $[-r, r]$ se anula, por lo que la media es $\esp{X} = \mathbf{0}$. La moda es el punto donde $f(x)$ alcanza su valor máximo; dado que $\sqrt{r^2 - x^2}$ es máximo cuando $x = 0$, la moda es $\mathbf{0}$. La mediana es el valor $m$ que acumula la mitad de la probabilidad, $F(m) = \frac{1}{2}$; evaluando en $x = 0$ obtenemos $F(0) = 0 + 0 + \frac{1}{2} = \frac{1}{2}$, de modo que la mediana también es $\mathbf{0}$.
+
+Para calcular la varianza $\var{X} = \esp{X^2} - (\esp{X})^2$, como $\esp{X} = 0$, basta hallar el segundo momento $\esp{X^2}$,
+\begin{equation*}
+    \var{X} = \esp{X^2} = \int_{-r}^{r} x^2 \sqrt{r^2 - x^2}\,dx = 2\int_{0}^{r} x^2 \sqrt{r^2 - x^2}\,dx.
+\end{equation*}
+Haciendo el cambio $x = r\sin\theta$, con $dx = r\cos\theta\,d\theta$ y $\theta \in [0, \pi/2]$, sustituimos $\sqrt{r^2 - x^2} = r\cos\theta$ y usamos las identidades trigonométricas $\sin\theta\cos\theta = \frac{\sin(2\theta)}{2}$ y $\sin^2(2\theta) = \frac{1 - \cos(4\theta)}{2}$,
+\begin{align*}
+    \var{X}
+    &= 2 \int_{0}^{\pi/2} r^2 \sin^2\theta \cdot r\cos\theta \cdot r\cos\theta\,d\theta \\
+    &= 2 r^4 \int_{0}^{\pi/2} \frac{\sin^2(2\theta)}{4}\,d\theta = \frac{r^4}{4} \int_{0}^{\pi/2} \big(1 - \cos(4\theta)\big)\,d\theta \\
+    &= \frac{r^4}{4}\left[\theta - \frac{\sin(4\theta)}{4}\right]_{0}^{\pi/2} = \frac{r^4}{4} \cdot \frac{\pi}{2} = \frac{\pi r^4}{8}.
+\end{align*}
+Como $\pi r^2 = 2$, sustituimos $\pi r^4 = (\pi r^2)r^2 = 2r^2$ y luego $r^2 = \frac{2}{\pi}$, obteniendo
+\begin{equation*}
+    \var{X} = \frac{2r^2}{8} = \frac{r^2}{4} = \frac{1}{2\pi} \approx 0{,}1592.
+\end{equation*}
+
+Finalmente, calculamos $\prob{|X| > r/2}$, que representa el área de las dos colas simétricas mostradas en la siguiente gráfica, es decir, $X < -r/2$ o $X > r/2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Colas sombreadas |x| > r/2
+    \fill[secondary!25] (0.9, 0) -- (0.9, 1.5588) arc (60:0:1.8) -- cycle;
+    \fill[secondary!25] (-0.9, 0) -- (-1.8, 0) arc (180:120:1.8) -- cycle;
+    % Ejes y curva
+    \draw[-{Stealth}] (-2.5, 0) -- (2.6, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.3) -- (0, 2.3) node[above] {$f(x)$};
+    \draw[very thick, primary] (1.8, 0) arc (0:180:1.8);
+    \draw[dashed, secondary] (-0.9, 0) -- (-0.9, 1.5588);
+    \draw[dashed, secondary] (0.9, 0) -- (0.9, 1.5588);
+    \node[below] at (-1.8, -0.08) {$-r$};
+    \node[below] at (-0.9, -0.08) {$-r/2$};
+    \node[below] at (0.9, -0.08) {$r/2$};
+    \node[below] at (1.8, -0.08) {$r$};
+\end{tikzpicture}
+\end{center}
+
+Por simetría de la función respecto al eje vertical, el área de ambas colas es el doble del área de la cola derecha $\prob{X > r/2} = 1 - F(r/2)$. Evaluamos $F(r/2)$ usando la fórmula de la FDA encontrada,
+\begin{align*}
+    F\left(\frac{r}{2}\right)
+    &= \frac{r/2}{2}\sqrt{r^2 - \frac{r^2}{4}} + \frac{r^2}{2}\arcsin\left(\frac{1}{2}\right) + \frac{1}{2} \\
+    &= \frac{r^2\sqrt{3}}{8} + \frac{r^2}{2}\left(\frac{\pi}{6}\right) + \frac{1}{2}.
+\end{align*}
+Reemplazando $r^2 = \frac{2}{\pi}$, resulta $F\left(\frac{r}{2}\right) = \frac{2\sqrt{3}}{8\pi} + \frac{2}{2\pi}\cdot\frac{\pi}{6} + \frac{1}{2} = \frac{\sqrt{3}}{4\pi} + \frac{1}{6} + \frac{1}{2} = \frac{\sqrt{3}}{4\pi} + \frac{2}{3}$. Por lo tanto,
+\begin{equation*}
+    \prob{|X| > \frac{r}{2}} = 2\left(1 - F\left(\frac{r}{2}\right)\right) = 2\left(1 - \frac{2}{3} - \frac{\sqrt{3}}{4\pi}\right) = \frac{2}{3} - \frac{\sqrt{3}}{2\pi} \approx 0{,}3910.
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Nota sobre la distribución.} Esta variable sigue la llamada \textbf{distribución semicircular de Wigner} con radio $r = \sqrt{2/\pi}$, aunque no forma parte del conjunto de distribuciones notables estándar que se ven posteriormente en el curso.
+\end{cajaNota}
+
+\conclusion{El radio es $r = \sqrt{2/\pi}$, la media, la moda y la mediana valen todas $0$, la varianza es $\frac{1}{2\pi}$ y $\prob{|X| > r/2} = \frac{2}{3} - \frac{\sqrt{3}}{2\pi} \approx 0{,}3910$.}
+
+\end{document}

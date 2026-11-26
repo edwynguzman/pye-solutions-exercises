@@ -55,6 +55,8 @@ mostrar_ayuda() {
     echo "   ./compile.sh p8                       -> Atajo rápido para práctica 8"
     echo "   ./compile.sh exercise 8 1             -> Compila build/exercises/practice_08_ex_01.pdf"
     echo "   ./compile.sh p8_e1                    -> Atajo rápido para ejercicio 1 de práctica 8"
+    echo "   ./compile.sh prop 1 1                 -> Compila build/exercises/practice_01_prop_01.pdf"
+    echo "   ./compile.sh p1_prop1                 -> Atajo rápido para propuesto 1 de práctica 1"
     echo ""
     echo "3. Exámenes organizados por período o semestre como 1-2025 o 2-2025:"
     echo "   ./compile.sh exam 2025-1 1            -> Compila examen 1 del período 1-2025"
@@ -228,6 +230,7 @@ compilar_practica() {
 compilar_ejercicio() {
     local raw_p="$1"
     local raw_e="$2"
+    local prefix="${3:-ex}"
     local p_dec=$((10#$raw_p))
     local e_dec=$((10#$raw_e))
 
@@ -241,23 +244,24 @@ compilar_ejercicio() {
         exit 1
     fi
 
-    local archivo="$carpeta/exercises/ex_${enum}.tex"
+    local archivo="$carpeta/exercises/${prefix}_${enum}.tex"
     if [ ! -f "$archivo" ]; then
-        echo -e "${ROJO}Error: No se encontró el ejercicio $enum en: $archivo.${RESET}"
+        echo -e "${ROJO}Error: No se encontró el archivo ${prefix}_${enum}.tex en: $archivo.${RESET}"
         exit 1
     fi
 
-    echo -e "${AZUL}Compilando ejercicio ${enum} de la práctica ${pnum}...${RESET}"
+    local job_name="practice_${pnum}_${prefix}_${enum}"
+    echo -e "${AZUL}Compilando ${prefix}_${enum} de la práctica ${pnum}...${RESET}"
     mkdir -p "$BUILD_EXERCISES"
     cd "$carpeta/exercises"
 
-    if ! pdflatex -interaction=nonstopmode -output-directory="$BUILD_EXERCISES" -jobname="practice_${pnum}_ex_${enum}" "ex_${enum}.tex" > /tmp/pdflatex_ex.log 2>&1; then
-        echo -e "${ROJO}Error al compilar el ejercicio ${enum}. Detalle del log:${RESET}"
+    if ! pdflatex -interaction=nonstopmode -output-directory="$BUILD_EXERCISES" -jobname="$job_name" "${prefix}_${enum}.tex" > /tmp/pdflatex_ex.log 2>&1; then
+        echo -e "${ROJO}Error al compilar ${prefix}_${enum}. Detalle del log:${RESET}"
         tail -n 25 /tmp/pdflatex_ex.log
         exit 1
     fi
     find "$BUILD_DIR" -mindepth 1 -type d -empty -delete 2>/dev/null || true
-    echo -e "${VERDE}✓ Ejercicio generado:${RESET} $BUILD_EXERCISES/practice_${pnum}_ex_${enum}.pdf"
+    echo -e "${VERDE}✓ Archivo generado:${RESET} $BUILD_EXERCISES/${job_name}.pdf"
 }
 
 # ------------------------------------------------------------------------------
@@ -437,7 +441,15 @@ if [[ "$1" =~ ^(exam|parc|parcial)([0-9]+)$ ]]; then
     exit 0
 fi
 
-# Caso E: Atajo con práctica y ejercicio (ej: p8_e1, p8_ex01)
+# Caso E: Atajo con práctica y ejercicio propuesto (ej: p1_prop1, p1_prop01)
+if [[ "$1" =~ ^p([0-9]+)[_]?prop([0-9]+)$ ]]; then
+    P="${BASH_REMATCH[1]}"
+    E="${BASH_REMATCH[2]}"
+    compilar_ejercicio "$P" "$E" "prop"
+    exit 0
+fi
+
+# Caso F: Atajo con práctica y ejercicio (ej: p8_e1, p8_ex01)
 if [[ "$1" =~ ^p([0-9]+)[_]?[eExX]+([0-9]+)$ ]]; then
     P="${BASH_REMATCH[1]}"
     E="${BASH_REMATCH[2]}"
@@ -501,7 +513,14 @@ case "$1" in
             echo -e "${ROJO}Faltan parámetros. Ejemplo: ./compile.sh exercise 8 1${RESET}"
             exit 1
         fi
-        compilar_ejercicio "$2" "$3"
+        compilar_ejercicio "$2" "$3" "ex"
+        ;;
+    "prop"|"proposed"|"propuesto")
+        if [ -z "$2" ] || [ -z "$3" ]; then
+            echo -e "${ROJO}Faltan parámetros. Ejemplo: ./compile.sh prop 1 1${RESET}"
+            exit 1
+        fi
+        compilar_ejercicio "$2" "$3" "prop"
         ;;
     "clean")
         limpiar_auxiliares

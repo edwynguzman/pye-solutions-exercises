@@ -1,0 +1,76 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO PROPUESTO 2 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/prop_02.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 2}
+
+En la final de un torneo de \textit{base-ball} profesional, dos equipos rivales muy parejos ($E$ y $F$) se enfrentan varias veces (no más de 5) hasta que uno de ellos gana 3 juegos. Cada vez que juegan ambos equipos tienen la misma probabilidad de ganar (no hay empates) Sea la v.a. $X =$ ``\textit{Cant. de veces que juegan}''. Desarrolle la correspondiente \textit{fdp}, explicando y justificando formalmente cada paso.
+
+\h3{Desarrollo y respuesta}
+
+Como ambos equipos son muy parejos y no existen empates, en cada partido el equipo $E$ gana con probabilidad $\frac{1}{2}$ y el equipo $F$ gana con probabilidad $\frac{1}{2}$, siendo los resultados de cada juego independientes entre sí. El torneo se detiene en el momento en que alguno de los dos equipos alcanza $3$ victorias. Por lo tanto, deben jugarse como mínimo $3$ partidos, y como máximo $5$ partidos porque en $5$ encuentros sin empates uno de los dos equipos habrá ganado necesariamente al menos $3$ veces. Así, el rango de la variable aleatoria es $\{3, 4, 5\}$.
+
+Analizamos cada valor posible de $X$ escribiendo las secuencias de resultados y expresando sus probabilidades antes de simplificar.
+
+\begin{itemize}
+    \item \textbf{Cuando $X = 3$}, el torneo termina en tres juegos porque uno de los dos equipos gana los tres partidos seguidos. Si gana $E$, ocurre la secuencia $(E, E, E)$; si gana $F$, ocurre la secuencia $(F, F, F)$. Como son eventos mutuamente excluyentes y cada partido es independiente, sumamos ambas probabilidades,
+    \begin{align*}
+        \prob{X = 3}
+        &= \prob{(E,E,E)} + \prob{(F,F,F)} \\
+        &= \left(\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}\right) + \left(\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}\right) \\
+        &= \frac{1}{8} + \frac{1}{8} = \frac{2}{8} = \frac{1}{4}.
+    \end{align*}
+
+    \item \textbf{Cuando $X = 4$}, la serie se define en el cuarto partido. Para que el equipo $E$ gane el torneo en el cuarto juego, debe ganar ese cuarto partido y haber ganado exactamente dos de los tres primeros juegos, perdiendo el restante ante $F$. Las secuencias posibles para que gane $E$ son $(E,E,F,E)$, $(E,F,E,E)$ y $(F,E,E,E)$. De manera análoga, si quien gana en el cuarto juego es $F$, las secuencias posibles son $(F,F,E,F)$, $(F,E,F,F)$ y $(E,F,F,F)$. Sumando las probabilidades de estas seis secuencias disjuntas obtenemos
+    \begin{align*}
+        \prob{X = 4}
+        &= \prob{(E,E,F,E)} + \prob{(E,F,E,E)} + \prob{(F,E,E,E)} \\
+        &\quad + \prob{(F,F,E,F)} + \prob{(F,E,F,F)} + \prob{(E,F,F,F)} \\
+        &= \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 \\
+        &= \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} = \frac{6}{16} = \frac{3}{8}.
+    \end{align*}
+
+    \item \textbf{Cuando $X = 5$}, el torneo llega al quinto y último juego porque tras los primeros cuatro partidos los equipos quedaron empatados $2$ a $2$. Para que $E$ gane el torneo en el quinto juego, en los cuatro primeros debe obtener $2$ victorias y $2$ derrotas, dando las seis secuencias $(E,E,F,F,E)$, $(E,F,E,F,E)$, $(E,F,F,E,E)$, $(F,E,E,F,E)$, $(F,E,F,E,E)$ y $(F,F,E,E,E)$. Por simetría, para que $F$ gane el quinto juego existen las seis secuencias opuestas $(F,F,E,E,F)$, $(F,E,F,E,F)$, $(F,E,E,F,F)$, $(E,F,F,E,F)$, $(E,F,E,F,F)$ y $(E,E,F,F,F)$. Sumando las probabilidades de estas doce secuencias disjuntas, donde cada una tiene probabilidad $\left(\frac{1}{2}\right)^5 = \frac{1}{32}$, obtenemos
+    \begin{align*}
+        \prob{X = 5}
+        &= \prob{(E,E,F,F,E)} + \prob{(E,F,E,F,E)} + \prob{(E,F,F,E,E)} \\
+        &\quad + \prob{(F,E,E,F,E)} + \prob{(F,E,F,E,E)} + \prob{(F,F,E,E,E)} \\
+        &\quad + \prob{(F,F,E,E,F)} + \prob{(F,E,F,E,F)} + \prob{(F,E,E,F,F)} \\
+        &\quad + \prob{(E,F,F,E,F)} + \prob{(E,F,E,F,F)} + \prob{(E,E,F,F,F)} \\
+        &= \underbrace{\left(\frac{1}{2}\right)^5 + \left(\frac{1}{2}\right)^5 + \dots + \left(\frac{1}{2}\right)^5}_{12\text{ términos iguales}} \\
+        &= \frac{1}{32} + \frac{1}{32} + \dots + \frac{1}{32} = \frac{12}{32} = \frac{3}{8}.
+    \end{align*}
+\end{itemize}
+
+Resumimos la función de probabilidad discreta de $X$ en la siguiente tabla,
+\begin{center}
+    \setlength{\tabcolsep}{18pt}
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{cc}
+        \hline
+        $x$ & $\prob{X = x}$ \\
+        \hline
+        $3$ & $\dfrac{1}{4}$ \\[6pt]
+        $4$ & $\dfrac{3}{8}$ \\[6pt]
+        $5$ & $\dfrac{3}{8}$ \\[6pt]
+        \hline
+    \end{tabular}
+\end{center}
+y comprobamos que es una fdp válida verificando que todas sus probabilidades son positivas y suman $\frac{1}{4} + \frac{3}{8} + \frac{3}{8} = \frac{2 + 3 + 3}{8} = \frac{8}{8} = 1$.
+
+\begin{cajaNota}
+\textbf{Nota sobre la distribución.} Aunque $X$ en conjunto no es una única distribución elemental porque cualquiera de los dos equipos puede completar las $3$ victorias, cada una de las dos ramas simétricas, ya sea que $E$ logre su tercer triunfo en el juego $x$ o que lo logre $F$, sigue el esquema de una \textbf{distribución Binomial Negativa} con $k = 3$ éxitos y probabilidad $p = \frac{1}{2}$, de modo que $\prob{X = x} = 2\binom{x-1}{2}\left(\frac{1}{2}\right)^x$ para $x \in \{3, 4, 5\}$.
+\end{cajaNota}
+
+\conclusion{La serie tiene una probabilidad de $\frac{1}{4}$ de definirse en $3$ juegos, $\frac{3}{8}$ de definirse en $4$ juegos y $\frac{3}{8}$ de llegar al quinto partido.}
+
+\end{document}

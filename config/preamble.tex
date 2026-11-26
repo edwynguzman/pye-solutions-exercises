@@ -112,7 +112,42 @@
 }
 \newcommand{\tituloSemestre}[1]{\separadorSemestre{#1}}
 
+% --- Separador de sección interna en prácticas (ej. Ejercicios propuestos) ---
+% Se indexa en el índice como subsección dentro de la práctica actual y ajusta
+% \hTwoTocLevel a subsubsection para anidar los ejercicios propuestos debajo.
+\newcommand{\seccionPropuestos}[1][Ejercicios propuestos]{%
+  \clearpage
+  \phantomsection%
+  \addcontentsline{toc}{subsection}{#1}%
+  \noindent%
+  \begin{minipage}{\linewidth}
+    \centering
+    \setlength{\parskip}{0pt}%
+    {\Large\bfseries\color{primary} #1}\par
+    \nointerlineskip\vspace{2.5mm}%
+    {\color{bordercolor}\rule{0.45\textwidth}{0.6pt}}\par
+  \end{minipage}\par
+  \vspace{3mm}%
+  \renewcommand{\hTwoTocLevel}{subsubsection}%
+}
+
 % --- Configuración h2 (Título de ejercicio) ---
+\newlength{\espacioRequerido}
+\newlength{\espacioDisponible}
+\newcommand{\necesitarEspacio}[1]{%
+  % Si queda menos espacio del indicado en la página actual, salta a la siguiente
+  \par\penalty-100%
+  \setlength{\espacioRequerido}{#1}%
+  \setlength{\espacioDisponible}{\pagegoal}%
+  \addtolength{\espacioDisponible}{-\pagetotal}%
+  \ifdim\espacioRequerido>\espacioDisponible
+    \ifdim\espacioDisponible>0pt
+      \vfil
+    \fi
+    \clearpage
+  \fi
+}
+
 \newcommand{\hTwoSize}{\Large}
 \newcommand{\hTwoColor}{secondary}
 \newif\ifhTwoAddToToc
@@ -120,6 +155,7 @@
 \newcommand{\hTwoTocLevel}{subsection} % En las prácticas se indexa como subsección con su número
 
 \newcommand{\hTwo}[1]{%
+  \necesitarEspacio{10\baselineskip}%
   \par\vspace{3.5mm}%
   \phantomsection%
   \ifhTwoAddToToc

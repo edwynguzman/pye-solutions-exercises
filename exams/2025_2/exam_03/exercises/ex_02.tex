@@ -33,35 +33,40 @@ Un científico social que investiga el impacto de la IA (inteligencia artificial
 
 \itemSol{i}{Elementos de la prueba de hipótesis estadística}
 
-Sea $X_1, X_2, \dots, X_n$ variables aleatorias independientes e idénticamente distribuidas con $X_i \sim \text{Bernoulli}(p)$ donde $X_i = 1$ si la persona usa IA en su trabajo y $0$ en caso contrario, con media $E(X_i) = p$ y varianza $\text{VAR}(X_i) = p(1 - p)$.
-
-Para someter a prueba la sospecha de que menos de dos tercios de las personas usan IA, planteamos las hipótesis y el estimador de la proporción muestral:
+Sean $X_1, X_2, \dots, X_{900}$ variables aleatorias independientes e idénticamente distribuidas con $X_i \sim \text{Bernoulli}(p)$, donde $X_i = 1$ si la persona usa IA en su trabajo y $0$ en caso contrario, con $E(X_i) = p$ y $\text{VAR}(X_i) = p(1 - p)$. Se quiere someter a prueba la sospecha del científico de que la proporción de trabajadores que usan IA es menor a dos tercios, planteando las hipótesis
 \begin{equation*}
     \begin{cases}
-        H_0: p = \frac{2}{3} \\
-        H_1: p < \frac{2}{3}
+        H_0: p = \frac{2}{3}, \\
+        H_1: p < \frac{2}{3}.
     \end{cases}
-    \qquad
-    \hat{p} = \frac{1}{n} \sum_{i=1}^{n} X_i = \frac{X}{n}, \quad E(\hat{p}) = p, \quad \text{VAR}(\hat{p}) = \frac{p(1 - p)}{n}
 \end{equation*}
-Por el Teorema Central del Límite, con $n = 900$, la distribución de muestreo es $\hat{p} \sim N\left(p, \, \frac{p(1 - p)}{n}\right)$. Bajo $H_0$ con $p_0 = \frac{2}{3}$, la desviación típica es $\sigma_0 = \sqrt{\frac{(2/3)(1/3)}{900}} = \frac{\sqrt{2}}{90}$. El estadístico y el criterio de rechazo unilateral a la izquierda son:
+
+Como el problema trata sobre la proporción poblacional, usamos el estadístico $\hat{p} = \frac{1}{n}\sum_{i=1}^{n} X_i$, donde $E(\hat{p}) = p$ y $\text{VAR}(\hat{p}) = \frac{p(1 - p)}{n}$. Por el teorema central del límite con $n = 900$, su distribución de muestreo es $\hat{p} \sim N\left(p, \, \frac{p(1 - p)}{n}\right)$. Bajo $H_0$ con $p_0 = \frac{2}{3}$, la desviación típica vale $\sigma_0 = \sqrt{\frac{(2/3)(1/3)}{900}} = \frac{\sqrt{2}}{90}$, y al estandarizar obtenemos $Z = \frac{\hat{p} - p_0}{\sigma_0} \sim N(0, 1)$.
+
+Como la hipótesis alternativa apunta hacia valores menores que $\frac{2}{3}$, el test es unilateral a la izquierda, y su criterio de rechazo queda definido mediante
 \begin{equation*}
-    Z = \frac{\hat{p} - p_0}{\sigma_0} = \frac{\hat{p} - \frac{2}{3}}{\frac{\sqrt{2}}{90}} \sim N(0, 1), \qquad \text{Rechazar } H_0 \text{ si } Z_{\text{calc}} \le -z_\alpha \iff \hat{p} < C
+    \begin{cases}
+        \hat{p} \le C & \text{rechaza } H_0, \\
+        \hat{p} > C & \text{no rechaza } H_0,
+    \end{cases}
 \end{equation*}
+o equivalentemente $Z_{\text{calc}} \le -z_\alpha$ para rechazar $H_0$, donde $C$ es el valor crítico en proporción.
 
 \itemSol{ii}{Cálculo del valor descriptivo de la prueba $p$ sin redondear}
 
-Con $X = 575$ y $n = 900$, la proporción observada es $\hat{p} = \frac{575}{900}$. Calculamos el estadístico y el valor $p$:
+Con $X = 575$ y $n = 900$, la proporción observada es $\hat{p} = \frac{575}{900}$. Calculamos el estadístico y el valor $p$,
 \begin{equation*}
-    Z_{\text{calc}} = \frac{\frac{575}{900} - \frac{600}{900}}{\frac{\sqrt{2}}{90}} = -\frac{5\sqrt{2}}{4} \approx -1{,}767767 \implies p = \Phi(-1{,}767767) \approx 0{,}0385499 \quad (\text{en tabla } 0{,}0384)
+    Z_{\text{calc}} = \frac{\frac{575}{900} - \frac{600}{900}}{\frac{\sqrt{2}}{90}} = -\frac{5\sqrt{2}}{4} \approx -1{,}767767 \implies p = \Phi(-1{,}767767) \approx 0{,}0385499,
 \end{equation*}
+cuyo valor en tabla es $0{,}0384$.
 
 \itemSol{iii}{Potencia de la prueba $1 - \beta$ con proporción alternativa $p_1 = 3/5 = 0{,}60$}
 
-Fijando la región de rechazo con $\hat{p} \le \frac{575}{900}$, bajo $p_1 = 0{,}60$ con desviación $\sigma_1 = \sqrt{\frac{0{,}6 \cdot 0{,}4}{900}} = \frac{\sqrt{6}}{150}$, calculamos la potencia:
+Fijando la región de rechazo con $\hat{p} \le \frac{575}{900}$, bajo $p_1 = 0{,}60$ con desviación $\sigma_1 = \sqrt{\frac{0{,}6 \cdot 0{,}4}{900}} = \frac{\sqrt{6}}{150}$, calculamos la potencia,
 \begin{equation*}
-    Z_1 = \frac{\frac{575}{900} - 0{,}60}{\frac{\sqrt{6}}{150}} = \frac{35}{6\sqrt{6}} \approx 2{,}381448 \implies 1 - \beta = \Phi(2{,}381448) \approx 0{,}991378 \quad (99{,}14\%)
+    Z_1 = \frac{\frac{575}{900} - 0{,}60}{\frac{\sqrt{6}}{150}} = \frac{35}{6\sqrt{6}} \approx 2{,}381448 \implies 1 - \beta = \Phi(2{,}381448) \approx 0{,}991378,
 \end{equation*}
+lo que equivale a un $99{,}14\%$.
 
 \itemSol{iv}{Decisión y justificación formal sobre la sospecha del científico}
 

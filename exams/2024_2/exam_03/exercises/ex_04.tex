@@ -131,142 +131,90 @@ Presentamos los diagramas de transición de ambas cadenas respetando fielmente l
 \end{minipage}
 
 \vspace{2mm}
-\textbf{Clasificación de estados y análisis de ergodicidad:}
+\textbf{Clasificación de estados y análisis de ergodicidad}
 \begin{itemize}
-    \item \textbf{Cadena A:}
-    Analizamos la matriz $P_A$ por columnas:
-    \begin{itemize}
-        \item Las columnas $0$, $4$ y $5$ no reciben transiciones de ningún otro estado del sistema. En la columna 5 todas las entradas son cero; en la columna 0 solo existe el auto-retorno $p_{00} = 0{,}8$; en la columna 4 solo existe el auto-retorno $p_{44} = 0{,}5$.
-        \item Por tanto, una vez que el sistema sale de $\{0, 4, 5\}$, la probabilidad de retornar a ellos es estrictamente cero. Esto clasifica a los \textbf{estados 0, 4 y 5 como transitorios}.
-        \item Por el contrario, los estados restantes $\{1, 2, 3, 6\}$ forman una clase cerrada donde todos comunican entre sí: $1 \leftrightarrow 2$, $1 \to 3 \to 6 \to 2 \to 1$. Al ser una clase finita y cerrada, los \textbf{estados 1, 2, 3 y 6 son recurrentes}.
-    \end{itemize}
-    \textbf{¿Es ergódica la Cadena A?} \textbf{No.} Para ser ergódica, una cadena finita debe ser irreducible (todos los estados deben pertenecer a una única clase comunicante). Al tener estados transitorios, no es irreducible y por ende \textbf{no es ergódica}.
+    \item En la \textbf{Cadena A}, analizamos la matriz $P_A$ por columnas. Las columnas $0$, $4$ y $5$ no reciben transiciones de ningún otro estado del sistema. En la columna $5$ todas las entradas son cero, en la columna $0$ solo existe el auto-retorno $p_{00} = 0{,}8$ y en la columna $4$ solo existe el auto-retorno $p_{44} = 0{,}5$. Por tanto, una vez que el sistema sale de $\{0, 4, 5\}$, la probabilidad de retornar a ellos es estrictamente cero, lo que clasifica a los \textbf{estados 0, 4 y 5 como transitorios}. Por el contrario, los estados restantes $\{1, 2, 3, 6\}$ forman una clase cerrada donde todos comunican entre sí mediante $1 \leftrightarrow 2$ y $1 \to 3 \to 6 \to 2 \to 1$. Al ser una clase finita y cerrada, los \textbf{estados 1, 2, 3 y 6 son recurrentes}.
 
-    \item \textbf{Cadena B:}
-    Observamos la trayectoria cerrada en la periferia que conecta secuencialmente a casi todos los estados:
+    \textbf{¿Es ergódica la Cadena A?} \textbf{No.} Para ser ergódica, una cadena finita debe ser irreducible, es decir, todos los estados deben pertenecer a una única clase comunicante. Al tener estados transitorios, no es irreducible y por ende no es ergódica.
+
+    \item En la \textbf{Cadena B}, observamos la trayectoria cerrada en la periferia que conecta secuencialmente a casi todos los estados,
     \begin{equation*}
-        0 \xrightarrow{1{,}0} 2 \xrightarrow{0{,}8} 5 \xrightarrow{1{,}0} 1 \xrightarrow{0{,}7} 3 \xrightarrow{1{,}0} 6 \xrightarrow{0{,}6} 0
+        0 \xrightarrow{1{,}0} 2 \xrightarrow{0{,}8} 5 \xrightarrow{1{,}0} 1 \xrightarrow{0{,}7} 3 \xrightarrow{1{,}0} 6 \xrightarrow{0{,}6} 0.
     \end{equation*}
-    Además, el estado 4 situado en el centro recibe transiciones directas desde $1, 2$ y $6$, y a su vez puede enviar transiciones directas hacia $0, 3$ y $5$.
-    
-    Esto demuestra que **todos los estados comunican entre sí**, perteneciendo a una única clase de comunicación. Por consiguiente, la Cadena B es \textbf{irreducible}.
-    
-    Al ser una cadena finita e irreducible, todos sus estados son forzosamente \textbf{recurrentes}.
-    
-    Evaluamos el período del estado 0 encontrando ciclos de retorno de distintas longitudes:
-    \begin{itemize}
-        \item Ciclo corto: $0 \to 2 \to 4 \to 0$ (longitud: $1 + 1 + 1 = 3$ pasos).
-        \item Ciclo medio: $0 \to 2 \to 5 \to 1 \to 4 \to 0$ (longitud: $1 + 1 + 1 + 1 + 1 = 5$ pasos).
-        \item Ciclo largo: $0 \to 2 \to 5 \to 1 \to 3 \to 6 \to 0$ (longitud: $1 + 1 + 1 + 1 + 1 + 1 = 6$ pasos).
-    \end{itemize}
-    Como $\text{mcd}(3, 5, 6) = 1$, los estados son \textbf{aperiódicos}.
-    
-    \textbf{¿Es ergódica la Cadena B?} \textbf{Sí.} Porque es una cadena finita, irreducible, recurrente y aperiódica.
+    Además, el estado $4$ situado en el centro recibe transiciones directas desde $1, 2$ y $6$, y a su vez puede enviar transiciones directas hacia $0, 3$ y $5$. Esto demuestra que \textbf{todos los estados comunican entre sí}, perteneciendo a una única clase de comunicación. Por consiguiente, la Cadena B es \textbf{irreducible}. Al ser una cadena finita e irreducible, todos sus estados son forzosamente \textbf{recurrentes}.
+
+    Evaluamos el período del estado $0$ encontrando ciclos de retorno de distintas longitudes. Un ciclo corto es $0 \to 2 \to 4 \to 0$ de longitud $3$ pasos, un ciclo medio es $0 \to 2 \to 5 \to 1 \to 4 \to 0$ de longitud $5$ pasos, y un ciclo largo es $0 \to 2 \to 5 \to 1 \to 3 \to 6 \to 0$ de longitud $6$ pasos. Como $\text{mcd}(3, 5, 6) = 1$, los estados son \textbf{aperiódicos}.
+
+    \textbf{¿Es ergódica la Cadena B?} \textbf{Sí}, porque es una cadena finita, irreducible, recurrente y aperiódica.
 \end{itemize}
 
 \itemSol{ii}{Cálculo de $P(X_5 = 3 \mid X_2 = 4)$ usando $P_A$ y Chapman-Kolmogorov}
 
-Por la homogeneidad temporal de la cadena, la probabilidad de pasar del estado $4$ en el instante $2$ al estado $3$ en el instante $5$ equivale a la probabilidad de transición en $5 - 2 = 3$ pasos:
+Por la homogeneidad temporal de la cadena, la probabilidad de pasar del estado $4$ en el instante $2$ al estado $3$ en el instante $5$ equivale a la probabilidad de transición en $5 - 2 = 3$ pasos,
 \begin{equation*}
-    P(X_5 = 3 \mid X_2 = 4) = P(X_3 = 3 \mid X_0 = 4) = p_{43}^{(3)}
+    P(X_5 = 3 \mid X_2 = 4) = P(X_3 = 3 \mid X_0 = 4) = p_{43}^{(3)}.
 \end{equation*}
 
-Aplicamos el Teorema de Chapman-Kolmogorov descomponiendo en 2 pasos iniciales y 1 paso final:
+Aplicamos el teorema de Chapman-Kolmogorov descomponiendo en $2$ pasos iniciales y $1$ paso final,
 \begin{equation*}
-    p_{43}^{(3)} = \sum_{h \in S} p_{4h}^{(2)} \cdot p_{h3}
+    p_{43}^{(3)} = \sum_{h \in S} p_{4h}^{(2)} \cdot p_{h3}.
 \end{equation*}
-Revisamos la columna 3 de la matriz $P_A$ para ver qué estados pueden alcanzar el estado 3 en un solo paso:
+Revisamos la columna $3$ de la matriz $P_A$ para ver qué estados pueden alcanzar el estado $3$ en un solo paso, obteniendo $p_{13} = 0{,}4$, $p_{43} = 0{,}3$ y $p_{63} = 0{,}7$. Para los demás estados, $p_{h3} = 0$. Por lo tanto, la sumatoria se reduce a tres términos,
 \begin{equation*}
-    p_{13} = 0{,}4, \qquad p_{43} = 0{,}3, \qquad p_{63} = 0{,}7
-\end{equation*}
-Para los demás estados, $p_{h3} = 0$. Por lo tanto, la sumatoria se reduce a tres términos:
-\begin{equation*}
-    p_{43}^{(3)} = p_{41}^{(2)} p_{13} + p_{44}^{(2)} p_{43} + p_{46}^{(2)} p_{63}
+    p_{43}^{(3)} = p_{41}^{(2)} p_{13} + p_{44}^{(2)} p_{43} + p_{46}^{(2)} p_{63}.
 \end{equation*}
 
-Calculamos las probabilidades de 2 pasos partiendo desde el estado 4 (notando que en un paso desde 4 solo se puede ir a 1, 3 o 4):
-\begin{itemize}
-    \item Para llegar al estado 1 en 2 pasos:
-    \begin{equation*}
-        p_{41}^{(2)} = p_{44} p_{41} = (0{,}5)(0{,}2) = \mathbf{0{,}10}
-    \end{equation*}
-    \item Para permanecer en el estado 4 en 2 pasos:
-    \begin{equation*}
-        p_{44}^{(2)} = p_{44} p_{44} = (0{,}5)(0{,}5) = \mathbf{0{,}25}
-    \end{equation*}
-    \item Para llegar al estado 6 en 2 pasos:
-    \begin{equation*}
-        p_{46}^{(2)} = p_{43} p_{36} = (0{,}3)(1{,}0) = \mathbf{0{,}30}
-    \end{equation*}
-\end{itemize}
+Calculamos las probabilidades de $2$ pasos partiendo desde el estado $4$, notando que en un paso desde $4$ solo se puede ir a $1$, $3$ o $4$. Para llegar al estado $1$ en $2$ pasos tenemos $p_{41}^{(2)} = p_{44} p_{41} = (0{,}5)(0{,}2) = \mathbf{0{,}10}$. Para permanecer en el estado $4$ en $2$ pasos tenemos $p_{44}^{(2)} = p_{44} p_{44} = (0{,}5)(0{,}5) = \mathbf{0{,}25}$. Para llegar al estado $6$ en $2$ pasos tenemos $p_{46}^{(2)} = p_{43} p_{36} = (0{,}3)(1{,}0) = \mathbf{0{,}30}$.
 
-Sustituimos estos valores en la fórmula de Chapman-Kolmogorov:
+Sustituimos estos valores en la fórmula de Chapman-Kolmogorov,
 \begin{align*}
     p_{43}^{(3)} &= (0{,}10)(0{,}4) + (0{,}25)(0{,}3) + (0{,}30)(0{,}7) \\
-                 &= 0{,}040 + 0{,}075 + 0{,}210 = \mathbf{0{,}325}
+                 &= 0{,}040 + 0{,}075 + 0{,}210 = \mathbf{0{,}325}.
 \end{align*}
-El valor exacto sin redondear es **$0{,}325$** (que equivale a la fracción irreducible $\frac{13}{40}$).
+El valor exacto sin redondear es $\mathbf{0{,}325}$, que equivale a la fracción irreducible $\frac{13}{40}$.
 
 \itemSol{iii}{Vector límite de probabilidad de estado $\boldsymbol{\Pi}$}
 
-El vector límite existe y es único para la **Cadena B** por ser ergódica. De acuerdo con el teorema ergódico, el vector $\boldsymbol{\Pi} = (\pi_0, \pi_1, \pi_2, \pi_3, \pi_4, \pi_5, \pi_6)$ satisface el sistema lineal:
+El vector límite existe y es único para la \textbf{Cadena B} por ser ergódica. De acuerdo con el teorema ergódico, el vector $\boldsymbol{\Pi} = (\pi_0, \pi_1, \pi_2, \pi_3, \pi_4, \pi_5, \pi_6)$ satisface el sistema lineal
 \begin{equation*}
-    \boldsymbol{\Pi} = \boldsymbol{\Pi} P_B \qquad \text{sujeto a} \qquad \sum_{j=0}^{6} \pi_j = 1
+    \boldsymbol{\Pi} = \boldsymbol{\Pi} P_B \qquad \text{sujeto a} \qquad \sum_{j=0}^{6} \pi_j = 1.
 \end{equation*}
 
-Escribimos las ecuaciones correspondientes a cada columna de $P_B$:
+Escribimos las ecuaciones correspondientes a cada columna de $P_B$,
 \begin{align*}
-    \pi_0 &= 0{,}5\pi_4 + 0{,}6\pi_6 \\
-    \pi_1 &= \pi_5 \\
-    \pi_2 &= \pi_0 \\
-    \pi_3 &= 0{,}7\pi_1 + 0{,}1\pi_4 \\
-    \pi_4 &= 0{,}3\pi_1 + 0{,}2\pi_2 + 0{,}4\pi_6 \\
-    \pi_5 &= 0{,}8\pi_2 + 0{,}4\pi_4 \\
-    \pi_6 &= \pi_3
+    \pi_0 &= 0{,}5\pi_4 + 0{,}6\pi_6, \\
+    \pi_1 &= \pi_5, \\
+    \pi_2 &= \pi_0, \\
+    \pi_3 &= 0{,}7\pi_1 + 0{,}1\pi_4, \\
+    \pi_4 &= 0{,}3\pi_1 + 0{,}2\pi_2 + 0{,}4\pi_6, \\
+    \pi_5 &= 0{,}8\pi_2 + 0{,}4\pi_4, \\
+    \pi_6 &= \pi_3.
 \end{align*}
 
-Notamos las igualdades inmediatas: $\pi_2 = \pi_0$, $\pi_1 = \pi_5$ y $\pi_6 = \pi_3$.
-Despejamos ordenadamente todas las variables en términos de $\pi_4$:
-\begin{enumerate}
-    \item De $\pi_1 = \pi_5 = 0{,}8\pi_2 + 0{,}4\pi_4 = 0{,}8\pi_0 + 0{,}4\pi_4$:
-    \begin{equation*}
-        \pi_1 = \frac{4}{5}\pi_0 + \frac{2}{5}\pi_4
-    \end{equation*}
-    \item De $\pi_3 = 0{,}7\pi_1 + 0{,}1\pi_4 = \frac{7}{10}\left(\frac{4}{5}\pi_0 + \frac{2}{5}\pi_4\right) + \frac{1}{10}\pi_4 = \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4$.
-    \item Como $\pi_6 = \pi_3$, sustituimos $\pi_6$ en la ecuación de $\pi_0 = 0{,}5\pi_4 + 0{,}6\pi_6$:
-    \begin{align*}
-        \pi_0 &= \frac{1}{2}\pi_4 + \frac{3}{5}\left( \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4 \right) = \frac{1}{2}\pi_4 + \frac{42}{125}\pi_0 + \frac{57}{250}\pi_4 \\
-        \left(1 - \frac{42}{125}\right)\pi_0 &= \left(\frac{1}{2} + \frac{57}{250}\right)\pi_4 \implies \frac{83}{125}\pi_0 = \frac{182}{250}\pi_4 = \frac{91}{125}\pi_4 \\
-        \mathbf{\pi_0} &= \mathbf{\frac{91}{83}\pi_4}
-    \end{align*}
-    \item Con $\pi_0$ en función de $\pi_4$, obtenemos directamente las demás variables:
-    \begin{itemize}
-        \item $\pi_2 = \pi_0 = \frac{91}{83}\pi_4$.
-        \item $\pi_1 = \pi_5 = \frac{4}{5}\left(\frac{91}{83}\pi_4\right) + \frac{2}{5}\pi_4 = \left(\frac{364}{415} + \frac{166}{415}\right)\pi_4 = \frac{530}{415}\pi_4 = \frac{106}{83}\pi_4$.
-        \item $\pi_3 = \pi_6 = \frac{14}{25}\left(\frac{91}{83}\pi_4\right) + \frac{19}{50}\pi_4 = \left(\frac{2548}{4150} + \frac{1577}{4150}\right)\pi_4 = \frac{4125}{4150}\pi_4 = \frac{165}{166}\pi_4 = \frac{165/2}{83}\pi_4$.
-    \end{itemize}
-    \item Aplicamos la condición de normalización $\sum_{j=0}^{6} \pi_j = 1$:
-    \begin{align*}
-        \pi_0 + \pi_1 + \pi_2 + \pi_3 + \pi_4 + \pi_5 + \pi_6 &= 1 \\
-        2\pi_0 + 2\pi_1 + 2\pi_3 + \pi_4 &= 1 \\
-        \left[ 2\left(\frac{91}{83}\right) + 2\left(\frac{106}{83}\right) + 2\left(\frac{165}{166}\right) + 1 \right]\pi_4 &= 1 \\
-        \left[ \frac{182}{83} + \frac{212}{83} + \frac{165}{83} + \frac{83}{83} \right]\pi_4 &= 1 \\
-        \frac{642}{83}\pi_4 = 1 \implies \mathbf{\pi_4 = \frac{83}{642}}
-    \end{align*}
-\end{enumerate}
-
-Calculamos cada componente exacta del vector límite:
+Notamos las igualdades inmediatas $\pi_2 = \pi_0$, $\pi_1 = \pi_5$ y $\pi_6 = \pi_3$, y procedemos a expresar todas las variables en términos de $\pi_4$. De $\pi_1 = \pi_5 = 0{,}8\pi_2 + 0{,}4\pi_4 = 0{,}8\pi_0 + 0{,}4\pi_4$ tenemos $\pi_1 = \frac{4}{5}\pi_0 + \frac{2}{5}\pi_4$. Sustituyendo esto en $\pi_3 = 0{,}7\pi_1 + 0{,}1\pi_4$ resulta $\pi_3 = \frac{7}{10}\left(\frac{4}{5}\pi_0 + \frac{2}{5}\pi_4\right) + \frac{1}{10}\pi_4 = \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4$. Como $\pi_6 = \pi_3$, reemplazamos en $\pi_0 = 0{,}5\pi_4 + 0{,}6\pi_6$ para despejar $\pi_0$,
 \begin{align*}
-    \pi_0 &= \pi_2 = \frac{91}{83} \cdot \frac{83}{642} = \mathbf{\frac{91}{642}} \approx 0{,}141744548 \\
-    \pi_1 &= \pi_5 = \frac{106}{83} \cdot \frac{83}{642} = \frac{106}{642} = \mathbf{\frac{53}{321}} \approx 0{,}165109034 \\
-    \pi_3 &= \pi_6 = \frac{165}{166} \cdot \frac{83}{642} = \frac{165}{2 \cdot 642} = \frac{55}{2 \cdot 214} = \mathbf{\frac{55}{428}} \approx 0{,}128504673 \\
-    \pi_4 &= \mathbf{\frac{83}{642}} \approx 0{,}129283489
+    \pi_0 &= \frac{1}{2}\pi_4 + \frac{3}{5}\left( \frac{14}{25}\pi_0 + \frac{19}{50}\pi_4 \right) = \frac{1}{2}\pi_4 + \frac{42}{125}\pi_0 + \frac{57}{250}\pi_4, \\
+    \left(1 - \frac{42}{125}\right)\pi_0 &= \left(\frac{1}{2} + \frac{57}{250}\right)\pi_4 \implies \frac{83}{125}\pi_0 = \frac{182}{250}\pi_4 = \frac{91}{125}\pi_4 \implies \mathbf{\pi_0 = \frac{91}{83}\pi_4}.
+\end{align*}
+Con $\pi_0$ en función de $\pi_4$, obtenemos $\pi_2 = \pi_0 = \frac{91}{83}\pi_4$, luego $\pi_1 = \pi_5 = \frac{4}{5}\left(\frac{91}{83}\pi_4\right) + \frac{2}{5}\pi_4 = \frac{530}{415}\pi_4 = \frac{106}{83}\pi_4$, y $\pi_3 = \pi_6 = \frac{14}{25}\left(\frac{91}{83}\pi_4\right) + \frac{19}{50}\pi_4 = \frac{4125}{4150}\pi_4 = \frac{165}{166}\pi_4$. Aplicamos ahora la condición de normalización $\sum_{j=0}^{6} \pi_j = 1$,
+\begin{align*}
+    2\pi_0 + 2\pi_1 + 2\pi_3 + \pi_4 &= 1, \\
+    \left[ 2\left(\frac{91}{83}\right) + 2\left(\frac{106}{83}\right) + 2\left(\frac{165}{166}\right) + 1 \right]\pi_4 &= 1, \\
+    \left[ \frac{182 + 212 + 165 + 83}{83} \right]\pi_4 = \frac{642}{83}\pi_4 &= 1 \implies \mathbf{\pi_4 = \frac{83}{642}}.
 \end{align*}
 
-Escribimos el vector límite completo:
+Calculamos cada componente exacta del vector límite,
+\begin{align*}
+    \pi_0 &= \pi_2 = \frac{91}{83} \cdot \frac{83}{642} = \mathbf{\frac{91}{642}} \approx 0{,}141744548, \\
+    \pi_1 &= \pi_5 = \frac{106}{83} \cdot \frac{83}{642} = \frac{106}{642} = \mathbf{\frac{53}{321}} \approx 0{,}165109034, \\
+    \pi_3 &= \pi_6 = \frac{165}{166} \cdot \frac{83}{642} = \frac{165}{2 \cdot 642} = \frac{55}{2 \cdot 214} = \mathbf{\frac{55}{428}} \approx 0{,}128504673, \\
+    \pi_4 &= \mathbf{\frac{83}{642}} \approx 0{,}129283489.
+\end{align*}
+
+Escribimos el vector límite completo,
 \begin{equation*}
-    \boldsymbol{\Pi} = \left( \frac{91}{642} \,;\, \frac{53}{321} \,;\, \frac{91}{642} \,;\, \frac{55}{428} \,;\, \frac{83}{642} \,;\, \frac{53}{321} \,;\, \frac{55}{428} \right)
+    \boldsymbol{\Pi} = \left( \frac{91}{642} \,;\, \frac{53}{321} \,;\, \frac{91}{642} \,;\, \frac{55}{428} \,;\, \frac{83}{642} \,;\, \frac{53}{321} \,;\, \frac{55}{428} \right).
 \end{equation*}
-Todos y cada uno de los valores calculados pertenecen con absoluta exactitud al banco de valores proporcionado en el examen.
+Todos los valores calculados pertenecen con exactitud al banco de valores proporcionado en el examen.
 
 \end{document}

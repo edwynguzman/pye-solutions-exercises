@@ -135,149 +135,103 @@ A continuación presentamos los diagramas de transición de ambas cadenas respet
 \end{minipage}
 
 \vspace{2mm}
-\textbf{Clasificación de estados y análisis de ergodicidad:}
+\textbf{Clasificación de estados y análisis de ergodicidad}
 \begin{itemize}
-    \item \textbf{Cadena A:}
-    Observemos la columna 2 en la matriz $P_A$: todas sus entradas son $0$, excepto la probabilidad de auto-retorno $p_{22} = 0{,}2$. Esto significa que ningún otro estado de la cadena tiene flechas que entren al estado 2. 
-    
-    Por lo tanto, si el sistema inicia en el estado 2 y salta hacia $\{0, 1, 5, 6\}$, la probabilidad de regresar a 2 es estrictamente cero. Esto clasifica al \textbf{estado 2 como transitorio}.
-    
-    Por el contrario, los estados restantes $\{0, 1, 3, 4, 5, 6\}$ forman un anillo cerrado que se comunican mutuamente:
+    \item En la \textbf{Cadena A}, observemos la columna $2$ de la matriz $P_A$, donde todas sus entradas son $0$ excepto la probabilidad de auto-retorno $p_{22} = 0{,}2$. Esto significa que ningún otro estado de la cadena tiene flechas que entren al estado $2$. Por lo tanto, si el sistema inicia en el estado $2$ y salta hacia $\{0, 1, 5, 6\}$, la probabilidad de regresar a $2$ es estrictamente cero, clasificando al \textbf{estado 2 como transitorio}. Por el contrario, los estados restantes $\{0, 1, 3, 4, 5, 6\}$ forman un anillo cerrado que comunica mutuamente mediante
     \begin{equation*}
-        0 \xrightarrow{0{,}5} 1 \xrightarrow{0{,}1} 4 \xrightarrow{0{,}8} 6 \xrightarrow{0{,}3} 5 \xrightarrow{0{,}6} 3 \xrightarrow{0{,}5} 0
+        0 \xrightarrow{0{,}5} 1 \xrightarrow{0{,}1} 4 \xrightarrow{0{,}8} 6 \xrightarrow{0{,}3} 5 \xrightarrow{0{,}6} 3 \xrightarrow{0{,}5} 0.
     \end{equation*}
-    Al ser una clase cerrada finita, estos seis estados son \textbf{recurrentes}. Además, como cada uno posee un bucle propio de transición a sí mismo ($p_{ii} > 0$), su período es $d_i = \text{mcd}\{1, \dots\} = 1$, siendo \textbf{aperiódicos}.
-    
-    \textbf{¿Es ergódica la Cadena A?} \textbf{No.} Para que una cadena finita sea ergódica debe ser irreducible (todos los estados deben comunicarse entre sí). Como el estado 2 no es accesible desde los demás, la cadena no es irreducible y por ende \textbf{no es ergódica}.
+    Al ser una clase cerrada finita, estos seis estados son \textbf{recurrentes}. Además, como cada uno posee un bucle propio de transición a sí mismo con $p_{ii} > 0$, su período es $d_i = \text{mcd}\{1, \dots\} = 1$, siendo \textbf{aperiódicos}.
 
-    \item \textbf{Cadena B:}
-    Existe un circuito cerrado que recorre secuencialmente todos los estados de la periferia:
+    \textbf{¿Es ergódica la Cadena A?} \textbf{No.} Para que una cadena finita sea ergódica debe ser irreducible, es decir, todos los estados deben comunicarse entre sí. Como el estado $2$ no es accesible desde los demás, la cadena no es irreducible y por ende no es ergódica.
+
+    \item En la \textbf{Cadena B}, existe un circuito cerrado que recorre secuencialmente todos los estados de la periferia,
     \begin{equation*}
-        0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0
+        0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0,
     \end{equation*}
-    y el estado 6 comunica en ambos sentidos con dicho circuito (es alcanzable directamente desde $0, 2$ y $4$, y a su vez permite ir directamente a $1, 3$ y $5$). En consecuencia, todos los estados comunican entre sí formando una única clase de equivalencia, por lo que la cadena es \textbf{irreducible}.
-    
-    Toda cadena de Markov finita e irreducible tiene únicamente estados \textbf{recurrentes}. 
-    
-    Para determinar el período, analizamos las posibles longitudes de retorno al estado 0:
-    - Retorno corto: $0 \to 6 \to 5 \to 0$ (toma 3 pasos).
-    - Retorno medio: $0 \to 1 \to 2 \to 6 \to 5 \to 0$ (toma 5 pasos).
-    - Retorno largo: $0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0$ (toma 6 pasos).
-    Como $\text{mcd}(3, 5, 6) = 1$, los estados son \textbf{aperiódicos}.
-    
-    \textbf{¿Es ergódica la Cadena B?} \textbf{Sí.} Porque es una cadena finita, irreducible, con todos sus estados recurrentes y aperiódicos.
+    y el estado $6$ comunica en ambos sentidos con dicho circuito, pues es alcanzable directamente desde $0, 2$ y $4$, y a su vez permite ir directamente a $1, 3$ y $5$. En consecuencia, todos los estados comunican entre sí formando una única clase de equivalencia, por lo que la cadena es \textbf{irreducible}. Toda cadena de Markov finita e irreducible tiene únicamente estados \textbf{recurrentes}.
+
+    Para determinar el período, analizamos las posibles longitudes de retorno al estado $0$. Un retorno corto es $0 \to 6 \to 5 \to 0$ de $3$ pasos, un retorno medio es $0 \to 1 \to 2 \to 6 \to 5 \to 0$ de $5$ pasos, y un retorno largo es $0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 0$ de $6$ pasos. Como $\text{mcd}(3, 5, 6) = 1$, los estados son \textbf{aperiódicos}.
+
+    \textbf{¿Es ergódica la Cadena B?} \textbf{Sí}, porque es una cadena finita, irreducible, con todos sus estados recurrentes y aperiódicos.
 \end{itemize}
 
 \itemSol{ii}{Cálculo de $P(X_6 = 1 \mid X_3 = 2)$ usando $P_A$ y Chapman-Kolmogorov}
 
-Por la homogeneidad en el tiempo de la cadena, avanzar desde el instante $3$ hasta el instante $6$ equivale a calcular la probabilidad de pasar del estado $2$ al estado $1$ en $6 - 3 = 3$ pasos:
+Por la homogeneidad en el tiempo de la cadena, avanzar desde el instante $3$ hasta el instante $6$ equivale a calcular la probabilidad de pasar del estado $2$ al estado $1$ en $6 - 3 = 3$ pasos,
 \begin{equation*}
-    P(X_6 = 1 \mid X_3 = 2) = P(X_3 = 1 \mid X_0 = 2) = p_{21}^{(3)}
+    P(X_6 = 1 \mid X_3 = 2) = P(X_3 = 1 \mid X_0 = 2) = p_{21}^{(3)}.
 \end{equation*}
 
-Aplicamos el Teorema de Chapman-Kolmogorov descomponiendo el recorrido en 2 pasos iniciales y 1 paso final:
+Aplicamos el teorema de Chapman-Kolmogorov descomponiendo el recorrido en $2$ pasos iniciales y $1$ paso final,
 \begin{equation*}
-    p_{21}^{(3)} = \sum_{h \in S} p_{2h}^{(2)} \cdot p_{h1}
+    p_{21}^{(3)} = \sum_{h \in S} p_{2h}^{(2)} \cdot p_{h1}.
+\end{equation*}
+Mirando la columna $1$ de la matriz $P_A$, notamos que solo tres estados pueden saltar al estado $1$ en un paso, con $p_{01} = 0{,}5$, $p_{11} = 0{,}9$ y $p_{21} = 0{,}2$. Los demás estados tienen $p_{h1} = 0$. Por lo tanto, la sumatoria se reduce a tres sumandos,
+\begin{equation*}
+    p_{21}^{(3)} = p_{20}^{(2)} p_{01} + p_{21}^{(2)} p_{11} + p_{22}^{(2)} p_{21}.
 \end{equation*}
 
-Mirando la columna 1 de la matriz $P_A$, notamos que solo tres estados pueden saltar al estado 1 en un paso:
-\begin{equation*}
-    p_{01} = 0{,}5, \qquad p_{11} = 0{,}9, \qquad p_{21} = 0{,}2
-\end{equation*}
-Los demás estados tienen $p_{h1} = 0$. Por lo tanto, la sumatoria se reduce a tres sumandos:
-\begin{equation*}
-    p_{21}^{(3)} = p_{20}^{(2)} p_{01} + p_{21}^{(2)} p_{11} + p_{22}^{(2)} p_{21}
-\end{equation*}
+Calculamos ahora las probabilidades de $2$ pasos partiendo desde el estado $2$. Para llegar al estado $0$ en $2$ pasos tenemos $p_{20}^{(2)} = p_{20} p_{00} + p_{22} p_{20} = (0{,}2)(0{,}5) + (0{,}2)(0{,}2) = 0{,}10 + 0{,}04 = 0{,}14$. Para llegar al estado $1$ en $2$ pasos tenemos $p_{21}^{(2)} = p_{20} p_{01} + p_{21} p_{11} + p_{22} p_{21} = (0{,}2)(0{,}5) + (0{,}2)(0{,}9) + (0{,}2)(0{,}2) = 0{,}10 + 0{,}18 + 0{,}04 = 0{,}32$. Para quedarse en el estado $2$ en $2$ pasos, como nadie entra a $2$, solo es posible $2 \to 2 \to 2$, así que $p_{22}^{(2)} = p_{22} p_{22} = (0{,}2)(0{,}2) = 0{,}04$.
 
-Calculamos ahora las probabilidades de 2 pasos partiendo desde el estado 2:
-\begin{itemize}
-    \item Para llegar al estado 0 en 2 pasos:
-    \begin{equation*}
-        p_{20}^{(2)} = p_{20} p_{00} + p_{22} p_{20} = (0{,}2)(0{,}5) + (0{,}2)(0{,}2) = 0{,}10 + 0{,}04 = 0{,}14
-    \end{equation*}
-    \item Para llegar al estado 1 en 2 pasos:
-    \begin{equation*}
-        p_{21}^{(2)} = p_{20} p_{01} + p_{21} p_{11} + p_{22} p_{21} = (0{,}2)(0{,}5) + (0{,}2)(0{,}9) + (0{,}2)(0{,}2) = 0{,}10 + 0{,}18 + 0{,}04 = 0{,}32
-    \end{equation*}
-    \item Para quedarse en el estado 2 en 2 pasos (como nadie entra a 2, solo puede ser $2 \to 2 \to 2$):
-    \begin{equation*}
-        p_{22}^{(2)} = p_{22} p_{22} = (0{,}2)(0{,}2) = 0{,}04
-    \end{equation*}
-\end{itemize}
-
-Sustituimos estos tres valores numéricos en la expresión de Chapman-Kolmogorov:
+Sustituimos estos tres valores numéricos en la expresión de Chapman-Kolmogorov,
 \begin{align*}
     p_{21}^{(3)} &= (0{,}14)(0{,}5) + (0{,}32)(0{,}9) + (0{,}04)(0{,}2) \\
-                 &= 0{,}070 + 0{,}288 + 0{,}008 = \mathbf{0{,}366}
+                 &= 0{,}070 + 0{,}288 + 0{,}008 = \mathbf{0{,}366}.
 \end{align*}
-El valor exacto sin redondear es **$0{,}366$** (equivalente a la fracción irreducible $\frac{183}{500}$).
+El valor exacto sin redondear es $\mathbf{0{,}366}$, equivalente a la fracción irreducible $\frac{183}{500}$.
 
 \itemSol{iii}{Vector límite de probabilidad de estado $\boldsymbol{\Pi}$}
 
-El teorema ergódico garantiza que existe un único vector límite de probabilidades de estado $\boldsymbol{\Pi} = (\pi_0, \pi_1, \pi_2, \pi_3, \pi_4, \pi_5, \pi_6)$ para la **Cadena B** (por ser la única ergódica). Dicho vector es la solución del sistema lineal:
+El teorema ergódico garantiza que existe un único vector límite de probabilidades de estado $\boldsymbol{\Pi} = (\pi_0, \pi_1, \pi_2, \pi_3, \pi_4, \pi_5, \pi_6)$ para la \textbf{Cadena B}, por ser la única ergódica. Dicho vector es la solución del sistema lineal
 \begin{equation*}
-    \boldsymbol{\Pi} = \boldsymbol{\Pi} P_B \qquad \text{sujeto a} \qquad \sum_{j \in S} \pi_j = 1
+    \boldsymbol{\Pi} = \boldsymbol{\Pi} P_B \qquad \text{sujeto a} \qquad \sum_{j \in S} \pi_j = 1.
 \end{equation*}
 
-Escribimos las ecuaciones correspondientes a cada columna de la matriz $P_B$:
+Escribimos las ecuaciones correspondientes a cada columna de la matriz $P_B$,
 \begin{align*}
-    \pi_0 &= \pi_5 \\
-    \pi_1 &= 0{,}1\pi_0 + 0{,}5\pi_6 \\
-    \pi_2 &= \pi_1 \\
-    \pi_3 &= 0{,}2\pi_2 + 0{,}4\pi_6 = 0{,}2\pi_1 + 0{,}4\pi_6 \\
-    \pi_4 &= \pi_3 \\
-    \pi_5 &= 0{,}7\pi_4 + 0{,}1\pi_6 = 0{,}7\pi_3 + 0{,}1\pi_6 \\
-    \pi_6 &= 0{,}9\pi_0 + 0{,}8\pi_2 + 0{,}3\pi_4 = 0{,}9\pi_0 + 0{,}8\pi_1 + 0{,}3\pi_3
+    \pi_0 &= \pi_5, \\
+    \pi_1 &= 0{,}1\pi_0 + 0{,}5\pi_6, \\
+    \pi_2 &= \pi_1, \\
+    \pi_3 &= 0{,}2\pi_2 + 0{,}4\pi_6 = 0{,}2\pi_1 + 0{,}4\pi_6, \\
+    \pi_4 &= \pi_3, \\
+    \pi_5 &= 0{,}7\pi_4 + 0{,}1\pi_6 = 0{,}7\pi_3 + 0{,}1\pi_6, \\
+    \pi_6 &= 0{,}9\pi_0 + 0{,}8\pi_2 + 0{,}3\pi_4 = 0{,}9\pi_0 + 0{,}8\pi_1 + 0{,}3\pi_3.
 \end{align*}
 
-Notamos inmediatamente las tres igualdades directas:
+Notamos inmediatamente las tres igualdades directas $\pi_5 = \pi_0$, $\pi_2 = \pi_1$ y $\pi_4 = \pi_3$, y despejamos cada variable en términos de $\pi_6$. De la ecuación $\pi_1 = \frac{1}{10}\pi_0 + \frac{1}{2}\pi_6$, sustituimos en $\pi_3 = \frac{1}{5}\pi_1 + \frac{2}{5}\pi_6$ para obtener
 \begin{equation*}
-    \pi_5 = \pi_0, \qquad \pi_2 = \pi_1, \qquad \pi_4 = \pi_3
+    \pi_3 = \frac{1}{5}\left( \frac{1}{10}\pi_0 + \frac{1}{2}\pi_6 \right) + \frac{2}{5}\pi_6 = \frac{1}{50}\pi_0 + \frac{1}{10}\pi_6 + \frac{4}{10}\pi_6 = \frac{1}{50}\pi_0 + \frac{1}{2}\pi_6.
 \end{equation*}
-
-Despejamos paso a paso cada variable en términos de $\pi_6$:
-\begin{enumerate}
-    \item De la ecuación de $\pi_1$:
-    \begin{equation*}
-        \pi_1 = \frac{1}{10}\pi_0 + \frac{1}{2}\pi_6
-    \end{equation*}
-    \item De la ecuación de $\pi_3$, sustituimos $\pi_1$:
-    \begin{equation*}
-        \pi_3 = \frac{1}{5}\left( \frac{1}{10}\pi_0 + \frac{1}{2}\pi_6 \right) + \frac{2}{5}\pi_6 = \frac{1}{50}\pi_0 + \frac{1}{10}\pi_6 + \frac{4}{10}\pi_6 = \frac{1}{50}\pi_0 + \frac{1}{2}\pi_6
-    \end{equation*}
-    \item De la ecuación $\pi_0 = \pi_5 = 0{,}7\pi_3 + 0{,}1\pi_6$, sustituimos $\pi_3$:
-    \begin{equation*}
-        \pi_0 = \frac{7}{10}\left( \frac{1}{50}\pi_0 + \frac{1}{2}\pi_6 \right) + \frac{1}{10}\pi_6 = \frac{7}{500}\pi_0 + \frac{7}{20}\pi_6 + \frac{2}{20}\pi_6 = \frac{7}{500}\pi_0 + \frac{9}{20}\pi_6
-    \end{equation*}
-    Agrupamos los términos con $\pi_0$ a la izquierda:
-    \begin{equation*}
-        \left(1 - \frac{7}{500}\right)\pi_0 = \frac{9}{20}\pi_6 \implies \frac{493}{500}\pi_0 = \frac{9}{20}\pi_6 \implies \pi_0 = \frac{9}{20}\cdot\frac{500}{493}\pi_6 = \frac{225}{493}\pi_6
-    \end{equation*}
-    \item Con $\pi_0$ en función de $\pi_6$, calculamos $\pi_1$ y $\pi_3$:
-    \begin{align*}
-        \pi_1 &= \frac{1}{10}\left(\frac{225}{493}\pi_6\right) + \frac{1}{2}\pi_6 = \left(\frac{45}{986} + \frac{493}{986}\right)\pi_6 = \frac{538}{986}\pi_6 = \frac{269}{493}\pi_6 \\
-        \pi_3 &= \frac{1}{50}\left(\frac{225}{493}\pi_6\right) + \frac{1}{2}\pi_6 = \left(\frac{9}{986} + \frac{493}{986}\right)\pi_6 = \frac{502}{986}\pi_6 = \frac{251}{493}\pi_6
-    \end{align*}
-    \item Exigimos la condición de que todas las probabilidades sumen 1:
-    \begin{align*}
-        \sum_{j=0}^{6} \pi_j &= 2\pi_0 + 2\pi_1 + 2\pi_3 + \pi_6 = 1 \\
-        &\left[ 2\left(\frac{225}{493}\right) + 2\left(\frac{269}{493}\right) + 2\left(\frac{251}{493}\right) + 1 \right]\pi_6 = 1 \\
-        &\left[ \frac{450 + 538 + 502 + 493}{493} \right]\pi_6 = \frac{1983}{493}\pi_6 = 1 \implies \mathbf{\pi_6 = \frac{493}{1983}}
-    \end{align*}
-\end{enumerate}
-
-Obtenemos los valores exactos en forma fraccionaria y sus respectivas expresiones decimales:
+Reemplazando esta expresión en $\pi_0 = \pi_5 = 0{,}7\pi_3 + 0{,}1\pi_6$, agrupamos los términos con $\pi_0$ a la izquierda,
 \begin{align*}
-    \pi_0 &= \pi_5 = \frac{225}{1983} = \frac{75}{661} \approx \mathbf{0{,}113464448} \\
-    \pi_1 &= \pi_2 = \frac{269}{1983} \approx \mathbf{0{,}135653051} \\
-    \pi_3 &= \pi_4 = \frac{251}{1983} \approx \mathbf{0{,}126575895} \\
-    \pi_6 &= \frac{493}{1983} \approx \mathbf{0{,}248613212}
+    \pi_0 &= \frac{7}{10}\left( \frac{1}{50}\pi_0 + \frac{1}{2}\pi_6 \right) + \frac{1}{10}\pi_6 = \frac{7}{500}\pi_0 + \frac{9}{20}\pi_6, \\
+    \left(1 - \frac{7}{500}\right)\pi_0 &= \frac{9}{20}\pi_6 \implies \frac{493}{500}\pi_0 = \frac{9}{20}\pi_6 \implies \pi_0 = \frac{9}{20}\cdot\frac{500}{493}\pi_6 = \frac{225}{493}\pi_6.
+\end{align*}
+Con $\pi_0$ en función de $\pi_6$, calculamos $\pi_1$ y $\pi_3$,
+\begin{align*}
+    \pi_1 &= \frac{1}{10}\left(\frac{225}{493}\pi_6\right) + \frac{1}{2}\pi_6 = \left(\frac{45}{986} + \frac{493}{986}\right)\pi_6 = \frac{538}{986}\pi_6 = \frac{269}{493}\pi_6, \\
+    \pi_3 &= \frac{1}{50}\left(\frac{225}{493}\pi_6\right) + \frac{1}{2}\pi_6 = \left(\frac{9}{986} + \frac{493}{986}\right)\pi_6 = \frac{502}{986}\pi_6 = \frac{251}{493}\pi_6.
+\end{align*}
+Exigiendo la condición de normalización $\sum_{j=0}^{6} \pi_j = 1$ obtenemos
+\begin{align*}
+    2\pi_0 + 2\pi_1 + 2\pi_3 + \pi_6 &= 1, \\
+    \left[ 2\left(\frac{225}{493}\right) + 2\left(\frac{269}{493}\right) + 2\left(\frac{251}{493}\right) + 1 \right]\pi_6 &= 1, \\
+    \frac{450 + 538 + 502 + 493}{493}\pi_6 = \frac{1983}{493}\pi_6 &= 1 \implies \mathbf{\pi_6 = \frac{493}{1983}}.
 \end{align*}
 
-Escribimos el vector límite completo:
+Obtenemos los valores exactos en forma fraccionaria y sus respectivas expresiones decimales,
+\begin{align*}
+    \pi_0 &= \pi_5 = \frac{225}{1983} = \frac{75}{661} \approx \mathbf{0{,}113464448}, \\
+    \pi_1 &= \pi_2 = \frac{269}{1983} \approx \mathbf{0{,}135653051}, \\
+    \pi_3 &= \pi_4 = \frac{251}{1983} \approx \mathbf{0{,}126575895}, \\
+    \pi_6 &= \frac{493}{1983} \approx \mathbf{0{,}248613212}.
+\end{align*}
+
+Escribimos el vector límite completo,
 \begin{equation*}
-    \boldsymbol{\Pi} = (0{,}113464448 \,;\, 0{,}135653051 \,;\, 0{,}135653051 \,;\, 0{,}126575895 \,;\, 0{,}126575895 \,;\, 0{,}113464448 \,;\, 0{,}248613212)
+    \boldsymbol{\Pi} = (0{,}113464448 \,;\, 0{,}135653051 \,;\, 0{,}135653051 \,;\, 0{,}126575895 \,;\, 0{,}126575895 \,;\, 0{,}113464448 \,;\, 0{,}248613212).
 \end{equation*}
-Todos y cada uno de estos valores coinciden de forma exacta con los números propuestos en el banco del examen sin redondear.
+Todos estos valores coinciden de forma exacta con los números propuestos en el banco del examen sin redondear.
 
 \end{document}

@@ -108,10 +108,11 @@
 \tableofcontents
 \clearpage
 
-% Los títulos de exámenes en este manual se registran como subsecciones bajo el semestre
+% Los títulos de exámenes se registran como subsecciones bajo el semestre,
+% y cada problema como subsubsección con enlace directo en el índice
 \renewcommand{\hOneTocLevel}{subsection}
-% En el manual de exámenes los problemas no se agregan al índice para mantenerlo conciso
-\hTwoAddToTocfalse
+\renewcommand{\hTwoTocLevel}{subsubsection}
+\hTwoAddToToctrue
 
 % ==============================================================================
 % Período lectivo 2-2024

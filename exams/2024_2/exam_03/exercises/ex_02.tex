@@ -34,127 +34,58 @@ Un fabricante de satélites de telecomunicaciones afirma que la media del tiempo
 
 \itemSol{i}{Elementos del procedimiento formal de prueba de hipótesis}
 
-El fabricante afirma que sus satélites duran en promedio $8\text{ años}$, pero el comprador sospecha que esa cifra es exagerada y que la duración real es menor. Al probar tres satélites, estos duraron en promedio $5{,}6\text{ años}$. Para comprobar si esa muestra justifica rechazar la afirmación del fabricante, construimos los cinco elementos de la prueba:
+Sean $X_1, X_2, X_3$ variables aleatorias independientes e idénticamente distribuidas con $X_i \sim \text{Exp}(\lambda)$, donde $E(X_i) = \frac{1}{\lambda}$ y $\text{VAR}(X_i) = \frac{1}{\lambda^2}$. Se quiere someter a prueba la afirmación del fabricante sobre el promedio de vida de sus satélites para saber si es exageradamente optimista, planteando las hipótesis
+\begin{equation*}
+    \begin{cases}
+        H_0: \mu = 8\text{ años}, \\
+        H_1: \mu < 8\text{ años}.
+    \end{cases}
+\end{equation*}
 
-\begin{enumerate}
-    \item \textbf{Población y modelo de la variable aleatoria:}
-    Sea $X_i$ el tiempo de vida útil (en años) del satélite $i$. Cada observación proviene de una distribución exponencial independiente con parámetro de tasa $\lambda$:
-    \begin{equation*}
-        X_i \sim \text{Exp}(\lambda), \qquad \text{con media poblacional } E(X_i) = \frac{1}{\lambda}
-    \end{equation*}
-    Se dispone de una muestra de tamaño $n = 3$ satélites idénticos e independientes.
+Como el problema trata sobre el promedio de vida, usamos el estadístico del promedio muestral $\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i$, donde $E(\bar{X}) = \frac{1}{\lambda}$ y $\text{VAR}(\bar{X}) = \frac{1}{n\lambda^2}$, cuya distribución de muestreo es $\bar{X} \sim \text{Gamma}(k, \lambda_*)$ con $k = n = 3$. Notemos aquí una aparente inconsistencia entre las medias, pues por propiedad de la esperanza tenemos $E(\bar{X}) = \frac{1}{\lambda}$, pero la definición de la distribución Gamma indica $E(\bar{X}) = \frac{k}{\lambda_*}$. Para que ambas coincidan, igualamos las esperanzas y despejamos el parámetro $\lambda_*$ que necesitamos,
+\begin{equation*}
+    \frac{1}{\lambda} = \frac{k}{\lambda_*} \implies \lambda_* = k\lambda = 3\lambda.
+\end{equation*}
 
-    \item \textbf{Planteamiento de las hipótesis estadísticas:}
-    \begin{itemize}
-        \item \textbf{Hipótesis nula ($H_0$):} Defiende la afirmación del fabricante de que la media es de 8 años:
-        \begin{equation*}
-            H_0: E(X) = 8\text{ años} \iff \lambda_0 = \frac{1}{8} = 0{,}125\text{ año}^{-1}
-        \end{equation*}
-        \item \textbf{Hipótesis alternativa ($H_1$):} Representa formalmente la sospecha del comprador de que la media es menor a 8 años (la tasa de fallas es mayor):
-        \begin{equation*}
-            H_1: E(X) < 8\text{ años} \iff \lambda > \frac{1}{8}
-        \end{equation*}
-    \end{itemize}
-    Se trata de un ensayo unilateral de cola izquierda para la media (o cola izquierda para la suma muestral).
-
-    \item \textbf{Estadístico de prueba y su distribución muestral:}
-    Por la teoría de sumas de variables aleatorias exponenciales independientes e idénticamente distribuidas, la suma de $n = 3$ variables $\text{Exp}(\lambda)$ sigue una distribución Gamma con parámetro de forma $k = 3$ y tasa $\lambda$:
-    \begin{equation*}
-        Y = \sum_{i=1}^{3} X_i \sim \text{Gamma}(k = 3, \, \lambda)
-    \end{equation*}
-    Bajo la hipótesis nula $H_0$ (cuando la afirmación del fabricante es cierta), el estadístico sigue:
-    \begin{equation*}
-        Y \sim \text{Gamma}\left(k = 3, \, \lambda_0 = \frac{1}{8}\right)
-    \end{equation*}
-
-    \item \textbf{Valor observado del estadístico ($y_{\text{obs}}$):}
-    Como el promedio de los 3 satélites fue $\bar{x} = 5{,}6\text{ años}$, la suma acumulada de los tiempos de vida observados es:
-    \begin{equation*}
-        y_{\text{obs}} = n \cdot \bar{x} = 3 \cdot 5{,}6 = \mathbf{16{,}8\text{ años}}
-    \end{equation*}
-
-    \item \textbf{Criterio de decisión (región crítica):}
-    Rechazar la afirmación del fabricante equivale a rechazar $H_0$ en favor de $H_1$. Esto se decide si la suma de vida de los satélites resulta excesivamente corta, es decir, si cae en la región crítica de cola izquierda:
-    \begin{equation*}
-        \text{Rechazar } H_0 \iff Y \le C \iff \bar{X} \le \frac{C}{3}
-    \end{equation*}
-    donde $C$ es el valor crítico en años.
-\end{enumerate}
+Como la hipótesis alternativa apunta hacia valores menores que $8\text{ años}$, el test es unilateral a la izquierda, y su criterio de rechazo queda definido mediante
+\begin{equation*}
+    \begin{cases}
+        \bar{X} \le C & \text{rechaza } H_0, \\
+        \bar{X} > C & \text{no rechaza } H_0,
+    \end{cases}
+\end{equation*}
+donde $C$ es el valor crítico en años.
 
 \itemSol{ii}{Probabilidad de rechazar erradamente la afirmación del fabricante}
 
-¿Qué significa que el comprador rechace erradamente la afirmación del fabricante?
-Significa que el comprador concluye que el satélite dura menos de 8 años (rechaza $H_0$), cuando en realidad el fabricante decía la verdad y la media sí era de 8 años ($H_0$ es verdadera). Esta probabilidad corresponde por definición al \textbf{Error Tipo I} ($\alpha$).
-
-Fijando la región de rechazo con base en la evidencia que arrojó la muestra ($Y \le 16{,}8\text{ años}$, correspondiente al valor descriptivo o $p$-valor de la prueba):
-\begin{align*}
-    P(\text{Rechazar erradamente}) &= P(\text{Rechazar } H_0 \mid H_0 \text{ es verdadera}) \\
-    &= P\left( Y \le 16{,}8 \;\middle|\; \lambda_0 = \frac{1}{8} \right) = F_{\text{Gamma}(3;\, 1/8)}(16{,}8)
-\end{align*}
-
-Aplicamos la fórmula analítica de la FDA Gamma dada en la ayuda del examen con $k = 3$, $y = 16{,}8$ y $\lambda_0 = 1/8$:
-\begin{itemize}
-    \item Multiplicamos la tasa por el valor de $y$:
-    \begin{equation*}
-        \lambda_0 y = \frac{1}{8} \cdot 16{,}8 = \frac{16{,}8}{8} = \mathbf{2{,}1}
-    \end{equation*}
-    \item Evaluamos la sumatoria para $k = 3$ (desde $j = 0$ hasta $j = 3 - 1 = 2$):
-    \begin{equation*}
-        \sum_{j=0}^{2} \frac{(\lambda_0 y)^j}{j!} = 1 + \lambda_0 y + \frac{(\lambda_0 y)^2}{2!} = 1 + 2{,}1 + \frac{(2{,}1)^2}{2} = 1 + 2{,}1 + \frac{4{,}41}{2} = 1 + 2{,}1 + 2{,}205 = \mathbf{5{,}305}
-    \end{equation*}
-    \item Sustituimos en la función acumulada:
-    \begin{equation*}
-        F(16{,}8) = 1 - e^{-2{,}1} \cdot (5{,}305) = 1 - 5{,}305 \, e^{-2{,}1}
-    \end{equation*}
-\end{itemize}
-
-Calculamos numéricamente:
+Rechazar erradamente la afirmación del fabricante corresponde al error tipo I, es decir, rechazar $H_0$ cuando en realidad es verdadera con $\mu = 8\text{ años}$. Fijando el umbral en el promedio observado $\bar{x} = 5{,}6\text{ años}$, tenemos $\mu = 8 \implies \lambda = \frac{1}{8} \implies \lambda_* = 3 \cdot \frac{1}{8} = \frac{3}{8}$. Así, calculamos
 \begin{equation*}
-    e^{-2{,}1} \approx 0{,}12245643 \implies 5{,}305 \cdot e^{-2{,}1} \approx 5{,}305 \cdot (0{,}12245643) \approx 0{,}64963135
+    \alpha = P(\bar{X} \le 5{,}6 \mid \mu = 8) = F_{\text{Gamma}(3;\, 3/8)}(5{,}6).
 \end{equation*}
+Aplicamos la fórmula de la FDA Gamma dada en la ayuda con $k = 3$, $\bar{x} = 5{,}6$ y $\lambda_* = \frac{3}{8}$. Primero calculamos $\lambda_* \bar{x} = \frac{3}{8} \cdot 5{,}6 = \frac{16{,}8}{8} = \mathbf{2{,}1}$, y luego evaluamos la sumatoria hasta $k - 1 = 2$,
 \begin{equation*}
-    P(\text{Rechazar erradamente}) = 1 - 0{,}64963135 \approx \mathbf{0{,}35036865} \quad (35{,}04\%)
+    \sum_{j=0}^{2} \frac{(\lambda_* \bar{x})^j}{j!} = 1 + 2{,}1 + \frac{(2{,}1)^2}{2} = 1 + 2{,}1 + 2{,}205 = \mathbf{5{,}305}.
 \end{equation*}
-
-\textbf{Interpretación:} Si el comprador decidiera rechazar la afirmación del fabricante tomando como umbral estos datos, tendría una probabilidad del $35{,}04\%$ de equivocarse (más de 1 de cada 3 veces rechazaría a un fabricante que dice la verdad). Como este riesgo es sumamente alto (muy por encima del $5\%$ usual), la muestra no aporta evidencia suficiente para desmentir al fabricante.
+Sustituyendo en la función acumulada y evaluando numéricamente con $e^{-2{,}1} \approx 0{,}12245643$ obtenemos
+\begin{equation*}
+    \alpha = 1 - 5{,}305 \, e^{-2{,}1} \approx 1 - 0{,}64963135 = \mathbf{0{,}35036865},
+\end{equation*}
+lo que representa un $35{,}04\%$. Al ser este riesgo muy superior al $5\%$ habitual, la muestra no aporta evidencia estadística suficiente para rechazar la afirmación del fabricante.
 
 \itemSol{iii}{Probabilidad de acertar rechazando la afirmación si la media alternativa es 6 años}
 
-¿Qué significa que el comprador acierte rechazando la afirmación?
-Significa rechazar $H_0$ cuando efectivamente el fabricante exageró y la vida útil real de los satélites ha caído a una media alternativa específica de $\mu_1 = 6\text{ años}$. Esta probabilidad corresponde a la \textbf{potencia de la prueba} ($1 - \beta$):
+Acertar rechazando la afirmación cuando la vida media real ha caído a $\mu = 6\text{ años}$ corresponde a la potencia de la prueba $1 - \beta$. Con $\mu = 6$ se tiene $\lambda = \frac{1}{6}$, por lo que el parámetro escalado de la Gamma es $\lambda_* = 3 \cdot \frac{1}{6} = \frac{1}{2} = 0{,}5$. Manteniendo el mismo umbral $\bar{X} \le 5{,}6\text{ años}$, planteamos
 \begin{equation*}
-    \text{Potencia } (1 - \beta) = P(\text{Rechazar } H_0 \mid \mu_1 = 6\text{ años})
+    1 - \beta = P(\bar{X} \le 5{,}6 \mid \mu = 6) = F_{\text{Gamma}(3;\, 0{,}5)}(5{,}6).
 \end{equation*}
-
-Bajo la media alternativa de $6\text{ años}$, la tasa de fallas es $\lambda_1 = \frac{1}{6}\text{ año}^{-1}$. Manteniendo la misma región de rechazo ($Y \le 16{,}8\text{ años}$):
+Calculamos el producto $\lambda_* \bar{x} = 0{,}5 \cdot 5{,}6 = \mathbf{2{,}8}$ y evaluamos la sumatoria hasta $j = 2$,
 \begin{equation*}
-    1 - \beta = P\left( Y \le 16{,}8 \;\middle|\; \lambda_1 = \frac{1}{6} \right) = F_{\text{Gamma}(3;\, 1/6)}(16{,}8)
+    \sum_{j=0}^{2} \frac{(\lambda_* \bar{x})^j}{j!} = 1 + 2{,}8 + \frac{(2{,}8)^2}{2} = 1 + 2{,}8 + 3{,}92 = \mathbf{7{,}72}.
 \end{equation*}
-
-Evaluamos la FDA Gamma bajo el nuevo parámetro $\lambda_1 = 1/6$:
-\begin{itemize}
-    \item Multiplicamos la nueva tasa por $y = 16{,}8$:
-    \begin{equation*}
-        \lambda_1 y = \frac{1}{6} \cdot 16{,}8 = \frac{16{,}8}{6} = \mathbf{2{,}8}
-    \end{equation*}
-    \item Evaluamos la sumatoria para $k = 3$:
-    \begin{equation*}
-        \sum_{j=0}^{2} \frac{(\lambda_1 y)^j}{j!} = 1 + 2{,}8 + \frac{(2{,}8)^2}{2} = 1 + 2{,}8 + \frac{7{,}84}{2} = 1 + 2{,}8 + 3{,}92 = \mathbf{7{,}72}
-    \end{equation*}
-    \item Sustituimos en la función acumulada:
-    \begin{equation*}
-        F(16{,}8) = 1 - e^{-2{,}8} \cdot (7{,}72) = 1 - 7{,}72 \, e^{-2{,}8}
-    \end{equation*}
-\end{itemize}
-
-Calculamos numéricamente:
+Sustituyendo en la FDA Gamma con $e^{-2{,}8} \approx 0{,}06081006$ obtenemos
 \begin{equation*}
-    e^{-2{,}8} \approx 0{,}06081006 \implies 7{,}72 \cdot e^{-2{,}8} \approx 7{,}72 \cdot (0{,}06081006) \approx 0{,}46945368
+    1 - \beta = 1 - 7{,}72 \, e^{-2{,}8} \approx 1 - 0{,}46945368 = \mathbf{0{,}53054632},
 \end{equation*}
-\begin{equation*}
-    1 - \beta = 1 - 0{,}46945368 \approx \mathbf{0{,}53054632} \quad (53{,}05\%)
-\end{equation*}
-
-\textbf{Interpretación:} Si la vida media real de los satélites fuese efectivamente de 6 años en lugar de 8, la prueba tendría un $53{,}05\%$ de probabilidad de detectarlo con una muestra de solo 3 satélites (un poco mejor que lanzar una moneda al aire). Para mejorar esta capacidad de detección sin cometer tantos errores, el comprador tendría que evaluar una muestra mayor de satélites.
+es decir, un $53{,}05\%$. Con una muestra de solo $3$ satélites la prueba detectaría esa caída apenas algo más de la mitad de las veces, por lo que convendría tomar una muestra mayor.
 
 \end{document}

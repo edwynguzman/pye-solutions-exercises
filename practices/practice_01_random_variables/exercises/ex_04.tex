@@ -69,14 +69,17 @@ Verificamos que es una función de probabilidad válida sumando sus valores,
     \draw (-3.6, 0.08) -- (-3.6, -0.08) node[below] {$-3X$};
     \draw (-1.8, 0.08) -- (-1.8, -0.08) node[below] {$-X$};
     \draw (1.8, 0.08) -- (1.8, -0.08) node[below] {$X$};
-    % Marcas y etiquetas en el eje vertical en una sola línea para evitar solapamientos
-    \draw (0.08, 2.16) -- (-0.08, 2.16) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $27/125$};
-    \draw (0.08, 2.88) -- (-0.08, 2.88) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $36/125$};
-    \draw (0.08, 4.96) -- (-0.08, 4.96) node[left=3pt, fill=white, inner sep=1pt] {\footnotesize $62/125$};
-    % Líneas guía desde el eje Y hasta cada punto
-    \draw[dashed, gray!60] (0, 2.16) -- (-3.6, 2.16);
-    \draw[dashed, gray!60] (0, 2.88) -- (-1.8, 2.88);
-    \draw[dashed, gray!60] (0, 4.96) -- (1.8, 4.96);
+    % Marcas y etiquetas en el eje vertical ubicadas en el lado opuesto a cada línea guía
+    \draw (0.08, 2.16) -- (-0.08, 2.16);
+    \node[right=3pt] at (0, 2.16) {\footnotesize $27/125$};
+    \draw (0.08, 2.88) -- (-0.08, 2.88);
+    \node[right=3pt] at (0, 2.88) {\footnotesize $36/125$};
+    \draw (0.08, 4.96) -- (-0.08, 4.96);
+    \node[left=3pt] at (0, 4.96) {\footnotesize $62/125$};
+    % Líneas guía punteadas desde el eje Y hasta cada punto
+    \draw[dashed, gray!55] (0, 2.16) -- (-3.6, 2.16);
+    \draw[dashed, gray!55] (0, 2.88) -- (-1.8, 2.88);
+    \draw[dashed, gray!55] (0, 4.96) -- (1.8, 4.96);
     % Bastones y puntos
     \draw[thick, primary] (-3.6, 0) -- (-3.6, 2.16);
     \fill[primary] (-3.6, 2.16) circle (2.5pt);

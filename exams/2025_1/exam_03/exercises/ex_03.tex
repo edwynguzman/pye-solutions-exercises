@@ -27,81 +27,22 @@ Enuncie formalmente y explique brevemente cada uno de los siguientes teoremas:
 
 \itemSol{i}{Ecuaciones de Chapman-Kolmogorov}
 
-\textbf{1. Intuición y concepto cotidiano:}
-Imagina que vas a realizar un viaje largo en dos etapas: primero viajas $n$ días y luego $m$ días más. Para llegar desde una ciudad inicial $i$ hasta una ciudad final $j$ en un total de $n + m$ días, forzosamente al término de los primeros $n$ días debes haber hecho escala en algún punto intermedio $h$. 
+Para comprender intuitivamente este teorema, pensemos en ir desde un estado inicial $i$ hasta un estado final $j$ en $n + m$ pasos. Al cumplirse los primeros $n$ pasos, el sistema debe encontrarse necesariamente en algún estado intermedio $h$, por lo que la probabilidad total de transición se obtiene sumando sobre todos los estados intermedios posibles.
 
-Las Ecuaciones de Chapman-Kolmogorov formalizan esta idea: para hallar la probabilidad de ir de $i$ a $j$ en $n+m$ pasos, sumamos las probabilidades de todos los caminos posibles pasando por cada estado intermedio $h$.
-
-\textbf{2. Enunciado formal:}
-Para toda Cadena de Markov a tiempo discreto, homogénea y con espacio de estados discreto $S$, sean $P^{(n)}$ y $P^{(m)}$ las matrices de probabilidades de transición en $n$ y $m$ pasos respectivamente (con $n, m \ge 0$). La matriz de probabilidad de transición en $n + m$ pasos satisface el producto matricial:
+Formalmente, para toda cadena de Markov a tiempo discreto, homogénea y con espacio de estados discreto $S$, sean $P^{(n)}$ y $P^{(m)}$ las matrices de probabilidades de transición en $n$ y $m$ pasos respectivamente, con $n, m \ge 0$. La matriz de transición en $n + m$ pasos satisface el producto matricial $P^{(n+m)} = P^{(n)} \cdot P^{(m)}$, o en términos de sus entradas individuales para todo $i, j \in S$,
 \begin{equation*}
-    P^{(n+m)} = P^{(n)} \cdot P^{(m)}
+    p_{ij}^{(n+m)} = \sum_{h \in S} p_{ih}^{(n)} \cdot p_{hj}^{(m)},
 \end{equation*}
-En términos de las probabilidades individuales entre cada par de estados $i, j \in S$:
-\begin{equation*}
-    p_{ij}^{(n+m)} = \sum_{h \in S} p_{ih}^{(n)} \cdot p_{hj}^{(m)}
-\end{equation*}
-donde $p_{ij}^{(k)} = P(X_{t+k} = j \mid X_t = i)$ representa la probabilidad de transición en $k$ pasos.
-
-\textbf{3. Demostración y justificación breve:}
-Por la ley de probabilidad total, descomponemos el evento en función del estado intermedio $h$ que ocupa el sistema en el instante intermedio $n$:
-\begin{align*}
-    p_{ij}^{(n+m)} &= P(X_{n+m} = j \mid X_0 = i) \\
-    &= \sum_{h \in S} P(X_{n+m} = j, \, X_n = h \mid X_0 = i) \\
-    &= \sum_{h \in S} P(X_{n+m} = j \mid X_n = h, \, X_0 = i) \cdot P(X_n = h \mid X_0 = i)
-\end{align*}
-Por la \textbf{propiedad markoviana} (ausencia de memoria), el comportamiento futuro del sistema en el instante $n+m$ depende únicamente de su estado presente en el instante $n$ y no de los estados pasados en $X_0 = i$. En consecuencia:
-\begin{equation*}
-    P(X_{n+m} = j \mid X_n = h, \, X_0 = i) = P(X_{n+m} = j \mid X_n = h) = p_{hj}^{(m)}
-\end{equation*}
-Sustituyendo y conmutando los factores:
-\begin{equation*}
-    p_{ij}^{(n+m)} = \sum_{h \in S} p_{hj}^{(m)} \cdot p_{ih}^{(n)} = \sum_{h \in S} p_{ih}^{(n)} \cdot p_{hj}^{(m)}
-\end{equation*}
-lo cual demuestra que cada entrada de $P^{(n+m)}$ es el producto escalar de la fila $i$ de $P^{(n)}$ por la columna $j$ de $P^{(m)}$.
+donde $p_{ij}^{(k)} = P(X_{t+k} = j \mid X_t = i)$ representa la probabilidad de transición en $k$ pasos. En esencia, esta ecuación descompone una transición larga en dos tramos consecutivos aprovechando la propiedad markoviana de ausencia de memoria.
 
 \itemSol{ii}{Relaciones fundamentales entre $R(t)$, $\rho(t)$ y $f(t)$}
 
-\textbf{1. Intuición y definiciones previas:}
-Sea la variable aleatoria continua $X$ el tiempo de vida (o tiempo transcurrido hasta que se produce la falla) de un equipo:
-\begin{itemize}
-    \item \textbf{Función de confiabilidad $R(t)$:} es la probabilidad de que el equipo sobreviva y funcione sin fallar más allá del instante $t$:
-    \begin{equation*}
-        R(t) = P(X > t) = 1 - F(t) = 1 - \int_{0}^{t} f(u)\,du
-    \end{equation*}
-    \item \textbf{Función de densidad de probabilidad $f(t)$:} describe cómo se distribuye la probabilidad de fallar en cada instante. Por cálculo fundamental, es la derivada de la probabilidad acumulada: $f(t) = F'(t) = -R'(t)$.
-    \item \textbf{Tasa de falla instantánea (o tasa de riesgo) $\rho(t)$:} mide qué tan peligroso es el momento actual para un equipo que ha sobrevivido hasta el tiempo $t$. Se define formalmente como:
-    \begin{equation*}
-        \rho(t) = \lim_{\Delta t \to 0} \frac{P(t \le X \le t + \Delta t \mid X \ge t)}{\Delta t} = \frac{f(t)}{R(t)}
-    \end{equation*}
-\end{itemize}
+Sea la variable aleatoria continua $X$ el tiempo de vida hasta que se produce la falla de un equipo. La función de confiabilidad $R(t) = P(X > t) = 1 - F(t)$ mide la probabilidad de que el equipo sobreviva más allá del instante $t$, la función de densidad de probabilidad $f(t) = F'(t) = -R'(t)$ describe cómo se distribuye la falla en el tiempo, y la tasa de falla instantánea se define como $\rho(t) = \frac{f(t)}{R(t)}$, midiendo el riesgo de falla inmediato dado que el equipo sobrevivió hasta $t$.
 
-\textbf{2. Enunciado formal del teorema:}
-Para todo instante de tiempo $t \in \mathbb{R}^+$, la confiabilidad $R(t)$ y la función de densidad $f(t)$ se determinan completamente a partir de la tasa de falla $\rho(t)$ mediante las relaciones:
+El teorema establece que, para todo instante $t \in \mathbb{R}^+$, la confiabilidad $R(t)$ y la función de densidad de probabilidad $f(t)$ se determinan completamente a partir de la tasa de falla $\rho(t)$ mediante las relaciones
 \begin{equation*}
-    R(t) = \exp\left( -\int_{0}^{t} \rho(u)\,du \right) \qquad \land \qquad f(t) = \rho(t) \cdot R(t)
+    R(t) = \exp\left( -\int_{0}^{t} \rho(u)\,du \right) \qquad \land \qquad f(t) = \rho(t) \cdot R(t).
 \end{equation*}
-
-\textbf{3. Deducción y justificación breve:}
-A partir de la definición de tasa de falla y recordando que $f(t) = -R'(t)$:
-\begin{equation*}
-    \rho(t) = \frac{-R'(t)}{R(t)} = -\frac{d}{dt}\left[ \ln R(t) \right]
-\end{equation*}
-Integramos ambos miembros respecto al tiempo desde $0$ hasta $t$:
-\begin{equation*}
-    \int_{0}^{t} \rho(u)\,du = -\int_{0}^{t} \frac{d}{du}\left[ \ln R(u) \right] du = -\left( \ln R(t) - \ln R(0) \right)
-\end{equation*}
-Como el equipo es nuevo en el instante inicial $t = 0$, está en perfecto estado, por lo que $R(0) = 1 \implies \ln(1) = 0$. Por tanto:
-\begin{equation*}
-    \int_{0}^{t} \rho(u)\,du = -\ln R(t) \implies \ln R(t) = -\int_{0}^{t} \rho(u)\,du
-\end{equation*}
-Aplicando la función exponencial en ambos lados obtenemos la confiabilidad acumulada:
-\begin{equation*}
-    R(t) = e^{-\int_{0}^{t} \rho(u)\,du}
-\end{equation*}
-Multiplicando ambos lados por la tasa instantánea $\rho(t)$, recuperamos directamente la densidad de falla:
-\begin{equation*}
-    f(t) = \rho(t) \cdot R(t)
-\end{equation*}
+De esta manera, conociendo únicamente cómo varía la tasa de riesgo $\rho(t)$ a lo largo del tiempo, es posible reconstruir tanto la probabilidad de supervivencia del equipo como la distribución exacta de su tiempo de falla.
 
 \end{document}

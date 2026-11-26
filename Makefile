@@ -3,15 +3,20 @@
 # ==============================================================================
 # Este archivo permite compilar cualquier nivel del proyecto con comandos simples:
 #   - Documentos maestros:
-#       * make main              -> manual completo de prácticas
-#       * make exams             -> manual completo de exámenes parciales
-#   - Guías y exámenes completos:
-#       * make practice P=8      -> práctica 8 completa
-#       * make exam S=2025-1 E=1 -> examen 1 del período 1-2025
-#       * make exam S=2025-2 E=1 -> examen 1 del período 2-2025
-#   - Ejercicios y problemas individuales:
-#       * make exercise P=8 E=1  -> ejercicio 1 de la práctica 8
-#       * make exam S=2025-1 E=1 P=1 -> problema 1 del examen 1 de 2025-1
+#       * make (por defecto)     -> compila prácticas y exámenes completos
+#       * make practices / main  -> manual completo de prácticas
+#       * make exams / parciales -> manual completo de exámenes parciales
+#   - Guías y exámenes completos (forma básica y forma reducida):
+#       * make practice P=1          | make p1
+#       * make exam S=2025-1 E=1     | make exam1_2025_1   | make parc1_2025_1
+#       * make parcial S=2025-1 E=1  | make parcial1_2025_1
+#   - Ejercicios y problemas individuales (forma básica y forma reducida):
+#       * make exercise P=1 E=2          | make p1_e2
+#       * make exam S=2025-1 E=1 P=1     | make exam1_e1_2025_1 | make parc1_e1_2025_1
+#       * make parcial S=2025-1 E=1 P=1  | make parcial1_e1_2025_1
+#   - Limpieza:
+#       * make clean             -> elimina archivos auxiliares (.aux, .log, etc.)
+#       * make clean-all         -> elimina por completo la carpeta build/
 #
 # Prácticas en 'practices/' y exámenes organizados por período en 'exams/'.
 # Todos los archivos pdf generados se organizan dentro de la carpeta 'build/'.
@@ -19,8 +24,8 @@
 
 .PHONY: all practices main exams parciales practice exercise exam parcial clean clean-all help
 
-# Por defecto, compila el manual de prácticas
-all: practices
+# Por defecto, compila los documentos principales de prácticas y exámenes
+all: practices exams
 
 # Menú didáctico de ayuda en la terminal
 help:
@@ -65,9 +70,9 @@ exercise:
 exam:
 	@bash compile.sh exam $(S) $(E) $(P)
 
-# Alias en español:
+# Alias en español (mismo orden de parámetros: semestre, examen, problema):
 parcial:
-	@bash compile.sh exam $(S) $(P) $(E)
+	@bash compile.sh exam $(S) $(E) $(P)
 
 # ------------------------------------------------------------------------------
 # 3. ATAJOS RÁPIDOS GENÉRICOS

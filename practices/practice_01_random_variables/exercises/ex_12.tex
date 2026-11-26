@@ -13,16 +13,35 @@
 
 \h2{Ejercicio 12}
 
-La función de densidad del tiempo $X$ que dura funcionando un componente electrónico consta de un segmento lineal decreciente en $[0, \beta/2]$ y otro segmento lineal decreciente en $[\beta/2, \beta]$ que termina en $f(\beta) = 0$. Se sabe además que $\prob{X > \beta/2} = \frac{1}{5}$.
+En una empresa de consultoría se sabe que la fdp del tiempo $X$ que dura funcionando un componente electrónico tiene una gráfica tal como la que se bosqueja a continuación:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[-{Stealth}] (-0.5, 0) -- (6.8, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.4) -- (0, 4.1) node[above] {$f(x)$};
+    \draw[thick] (0, 3.6) -- (3, 1.2) -- (6, 0);
+    \draw[dashed] (3, 0) -- (3, 1.2);
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (3, -0.1) {$\frac{\beta}{2}$};
+    \node[below] at (6, -0.1) {$\beta$};
+\end{tikzpicture}
+\end{center}
+En este modelo el componente será remplazado (sirva o no) al final de un tiempo $\beta$. Además, a la mitad de dicho tiempo se realiza un proceso de mantenimiento que cambia la velocidad de desgaste. El valor de $\beta$ no puede ser cualquiera, y por motivos prácticos debe ser tal que $\mathbb{P}(X > \beta/2) = 1/5$.
+\begin{enumerate}
+    \item[(a)] Escriba la expresión de la fdp de $X$.
+    \item[(b)] Escriba la expresión para la fda de $X$.
+    \item[(c)] Para $\beta = 3$, calcule $\mathbb{P}(1 \le X \le 2)$.
+\end{enumerate}
 
 \h3{Desarrollo y respuesta}
 
 \textbf{(a) Expresión de la fdp de $X$}
 
-Para entender de dónde salen los valores de la función, representamos la densidad $f(x)$ junto con las dos figuras geométricas que se forman bajo la curva y los datos conocidos del enunciado.
+Sean $h_0 = f(0)$ la altura inicial y $h_1 = f(\beta/2)$ la altura en el punto medio. Bajo la gráfica de la función de densidad de probabilidad se distinguen dos figuras. En $[0, \beta/2]$, dos segmentos verticales paralelos unidos abajo por el eje horizontal y arriba por una recta inclinada forman un trapecio rectángulo; en $[\beta/2, \beta]$, la recta baja hasta tocar el eje horizontal en $\beta$, formando un triángulo rectángulo.
+
+Como la probabilidad de un intervalo equivale al área bajo la función de densidad de probabilidad y el componente se remplaza en $\beta$, se cumple $f(x) = 0$ fuera de $[0, \beta]$. Así, el dato del enunciado $\prob{X > \beta/2} = \frac{1}{5}$ equivale a $\prob{\beta/2 < X \le \beta} = \frac{1}{5}$, que es el área del triángulo. Por normalización, el área total bajo la curva es $1$, de modo que el área del trapecio resulta $1 - \frac{1}{5} = \frac{4}{5}$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
+\begin{tikzpicture}[scale=0.9]
     % Áreas sombreadas: trapecio en [0, beta/2] y triángulo en [beta/2, beta]
     \fill[primary!10] (0, 0) -- (0, 3.6) -- (3, 1.2) -- (3, 0) -- cycle;
     \fill[secondary!15] (3, 0) -- (3, 1.2) -- (6, 0) -- cycle;
@@ -34,16 +53,16 @@ Para entender de dónde salen los valores de la función, representamos la densi
     % Líneas guía punteadas
     \draw[dashed, gray!70] (3, 0) -- (3, 1.2);
     \draw[dashed, gray!70] (0, 1.2) -- (3, 1.2);
-    % Puntos clave
+    % Puntos clave con incógnitas
     \fill[primary] (0, 3.6) circle (2pt);
     \fill[primary] (3, 1.2) circle (2pt);
     \fill[primary] (6, 0) circle (2pt);
-    % Etiquetas en los ejes
+    % Etiquetas en los ejes con las incógnitas h_0 y h_1
     \node[below left] at (0, 0) {$0$};
     \node[below] at (3, -0.1) {$\dfrac{\beta}{2}$};
     \node[below] at (6, -0.1) {$\beta$};
-    \node[left=3pt] at (0, 3.6) {$h_0 = \dfrac{12}{5\beta}$};
-    \node[left=3pt] at (0, 1.2) {$h_1 = \dfrac{4}{5\beta}$};
+    \node[left=3pt] at (0, 3.6) {$h_0$};
+    \node[left=3pt] at (0, 1.2) {$h_1$};
     % Etiquetas de las figuras y sus áreas
     \node[primary, align=center] at (1.5, 1.15) {\small \textbf{Trapecio}\\[2pt] \small $\text{Área} = \dfrac{4}{5}$};
     \node[secondary, align=center] (tri) at (4.9, 1.45) {\small \textbf{Triángulo}\\[2pt] \small $\text{Área} = \dfrac{1}{5}$};
@@ -51,23 +70,68 @@ Para entender de dónde salen los valores de la función, representamos la densi
 \end{tikzpicture}
 \end{center}
 
-Llamemos $h_0 = f(0)$ a la altura inicial y $h_1 = f(\beta/2)$ a la altura en el punto medio. Observamos primero el intervalo $[\beta/2, \beta]$. Como la gráfica baja en línea recta hasta tocar el eje horizontal en $\beta$, la región sombreada a la derecha forma un triángulo rectángulo cuya base mide $\beta - \frac{\beta}{2} = \frac{\beta}{2}$ y cuya altura es $h_1$. Sabemos por el enunciado que la probabilidad $\prob{X > \beta/2}$ vale $\frac{1}{5}$, y como la probabilidad en una variable continua equivale al área bajo la curva, igualamos el área del triángulo a ese valor
+Partiendo de la fórmula general del área del triángulo, $\text{Área}_{\text{triángulo}} = \frac{\text{base} \cdot \text{altura}}{2}$, sustituimos la base $\beta - \frac{\beta}{2} = \frac{\beta}{2}$ y la altura $h_1$ para igualar a $\frac{1}{5}$,
 \begin{equation*}
-    \frac{1}{2} \cdot \frac{\beta}{2} \cdot h_1 = \frac{1}{5} \implies \frac{\beta h_1}{4} = \frac{1}{5} \implies h_1 = \frac{4}{5\beta}.
+    \frac{\frac{\beta}{2} \cdot h_1}{2} = \frac{1}{5} \implies \frac{\beta h_1}{4} = \frac{1}{5} \implies h_1 = \frac{4}{5\beta}.
 \end{equation*}
 
-Ahora miramos el intervalo $[0, \beta/2]$. Como el área total bajo toda función de densidad debe sumar $1$ y la parte derecha ya acumula $\frac{1}{5}$, el área de la izquierda debe valer $1 - \frac{1}{5} = \frac{4}{5}$. Esta región tiene dos lados verticales paralelos (en $x = 0$ y $x = \beta/2$) unidos por una línea inclinada, por lo que forma un trapecio de ancho $\frac{\beta}{2}$ y alturas $h_0$ y $h_1$. Usando la fórmula del área del trapecio planteamos la igualdad
+Ahora aplicamos la fórmula general del área del trapecio, $\text{Área}_{\text{trapecio}} = \frac{B + b}{2} \cdot h$, donde las bases paralelas verticales son $B = h_0$ y $b = h_1$ y la altura perpendicular entre ellas es $h = \frac{\beta}{2}$. Igualando al área $\frac{4}{5}$ obtenemos
 \begin{equation*}
-    \frac{h_0 + h_1}{2} \cdot \frac{\beta}{2} = \frac{4}{5} \implies h_0 + h_1 = \frac{16}{5\beta}.
-\end{equation*}
-Despejamos $h_0$ sustituyendo el valor que acabamos de hallar para $h_1$,
-\begin{equation*}
-    h_0 = \frac{16}{5\beta} - \frac{4}{5\beta} = \frac{12}{5\beta}.
+    \frac{h_0 + h_1}{2} \cdot \frac{\beta}{2} = \frac{4}{5} \implies h_0 + h_1 = \frac{16}{5\beta} \implies h_0 = \frac{16}{5\beta} - \frac{4}{5\beta} = \frac{12}{5\beta}.
 \end{equation*}
 
-Con las alturas ya conocidas, encontramos la ecuación de cada segmento rectilíneo. Para $0 \le x \le \frac{\beta}{2}$, la recta pasa por $\left(0, \frac{12}{5\beta}\right)$ y $\left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$, de modo que su pendiente es $m_1 = \frac{\frac{4}{5\beta} - \frac{12}{5\beta}}{\beta/2 - 0} = -\frac{16}{5\beta^2}$ y su ecuación resulta $f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x$. Para $\frac{\beta}{2} < x \le \beta$, la recta pasa por $\left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$ y $(\beta, 0)$, así que su pendiente es $m_2 = \frac{0 - \frac{4}{5\beta}}{\beta - \beta/2} = -\frac{8}{5\beta^2}$ y su ecuación queda $f(x) = -\frac{8}{5\beta^2}(x - \beta) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x$.
+Con ambos valores ya determinados, volvemos a trazar la gráfica marcando las coordenadas exactas de los puntos que definen las dos figuras geométricas,
 
-Reuniendo ambos tramos, la función de densidad de $X$ queda definida como
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Áreas sombreadas: trapecio en [0, beta/2] y triángulo en [beta/2, beta]
+    \fill[primary!10] (0, 0) -- (0, 3.6) -- (3, 1.2) -- (3, 0) -- cycle;
+    \fill[secondary!15] (3, 0) -- (3, 1.2) -- (6, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.6, 0) -- (7.1, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.4) -- (0, 4.3) node[above] {$f(x)$};
+    % Curva de la fdp (dos tramos lineales)
+    \draw[very thick, primary] (0, 3.6) -- (3, 1.2) -- (6, 0);
+    % Líneas guía punteadas
+    \draw[dashed, gray!70] (3, 0) -- (3, 1.2);
+    \draw[dashed, gray!70] (0, 1.2) -- (3, 1.2);
+    % Puntos clave con coordenadas encontradas
+    \fill[primary] (0, 3.6) circle (2.2pt);
+    \fill[primary] (3, 1.2) circle (2.2pt);
+    \fill[primary] (6, 0) circle (2.2pt);
+    \node[above right=2pt] at (0, 3.6) {\footnotesize $\left(0, \frac{12}{5\beta}\right)$};
+    \node[above right=2pt] at (3, 1.2) {\footnotesize $\left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$};
+    \node[above right=2pt] at (5.6, 0.05) {\footnotesize $(\beta, 0)$};
+    % Etiquetas en los ejes
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (3, -0.1) {$\dfrac{\beta}{2}$};
+    \node[below] at (6, -0.1) {$\beta$};
+    \node[left=3pt] at (0, 3.6) {$\dfrac{12}{5\beta}$};
+    \node[left=3pt] at (0, 1.2) {$\dfrac{4}{5\beta}$};
+    % Etiquetas de las figuras
+    \node[primary] at (1.5, 1.1) {\small \textbf{Trapecio}};
+    \node[secondary] at (4.1, 0.35) {\footnotesize \textbf{Triángulo}};
+\end{tikzpicture}
+\end{center}
+
+A partir de estos puntos, determinamos la ecuación de cada segmento rectilíneo. Recordamos las fórmulas generales de la pendiente $m$ entre dos puntos $(x_1, y_1)$ y $(x_2, y_2)$ y de la ecuación punto-pendiente de la recta,
+\begin{equation*}
+    m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad y - y_1 = m(x - x_1).
+\end{equation*}
+
+Para el primer tramo, definido en $0 \le x \le \frac{\beta}{2}$, la recta pasa por $(x_1, y_1) = \left(0, \frac{12}{5\beta}\right)$ y $(x_2, y_2) = \left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$. Calculamos su pendiente y luego sustituimos en la ecuación punto-pendiente,
+\begin{align*}
+    m_1 &= \frac{\frac{4}{5\beta} - \frac{12}{5\beta}}{\frac{\beta}{2} - 0} = \frac{-\frac{8}{5\beta}}{\frac{\beta}{2}} = -\frac{16}{5\beta^2}, \\[6pt]
+    f(x) - \frac{12}{5\beta} &= -\frac{16}{5\beta^2}(x - 0) \implies f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x.
+\end{align*}
+
+Para el segundo tramo, definido en $\frac{\beta}{2} < x \le \beta$, la recta pasa por $(x_1, y_1) = \left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$ y $(x_2, y_2) = (\beta, 0)$. Hallamos su pendiente y construimos la recta usando el punto $(\beta, 0)$,
+\begin{align*}
+    m_2 &= \frac{0 - \frac{4}{5\beta}}{\beta - \frac{\beta}{2}} = \frac{-\frac{4}{5\beta}}{\frac{\beta}{2}} = -\frac{8}{5\beta^2}, \\[6pt]
+    f(x) - 0 &= -\frac{8}{5\beta^2}(x - \beta) \implies f(x) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x.
+\end{align*}
+
+Reuniendo ambos tramos, la función de densidad de probabilidad de $X$ queda definida como
 \begin{equation*}
     f(x) =
     \begin{cases}
@@ -77,29 +141,94 @@ Reuniendo ambos tramos, la función de densidad de $X$ queda definida como
     \end{cases}
 \end{equation*}
 
-\textbf{(b) Expresión de la Fda de $X$}
+\textbf{(b) Expresión de la fda de $X$}
 
-Como la densidad $f(x)$ está formada por segmentos rectos, podemos hallar la función de distribución acumulada $F(x) = \prob{X \le x}$ calculando geométricamente el área bajo la curva mediante la fórmula del área del trapecio, sin necesidad de integrar. Para $x < 0$, el área acumulada es nula, por lo que $F(x) = 0$.
+Como la función de densidad de probabilidad $f(x)$ está formada por segmentos rectos, calculamos la función de distribución acumulada $F(x) = \prob{X \le x}$ usando las mismas dos figuras geométricas identificadas en el apartado anterior, el trapecio para el primer tramo y el triángulo para el segundo tramo. Para $x < 0$, el área acumulada es nula, por lo que $F(x) = 0$.
 
-Si $0 \le x \le \frac{\beta}{2}$, la región bajo la gráfica entre $0$ y $x$ es un trapecio de ancho $x$, cuya altura inicial es $f(0) = \frac{12}{5\beta}$ y cuya altura final es $f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x$. Aplicando la fórmula del trapecio obtenemos
+Si $0 \le x \le \frac{\beta}{2}$, la región acumulada bajo la gráfica entre $0$ y un valor cualquiera $x$ dentro de este tramo es un trapecio donde la base mayor es $B = f(0) = \frac{12}{5\beta}$, la base menor es $b = f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x$ y la altura perpendicular es el ancho $h = x$, como se ilustra en la figura.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Trapecio acumulado desde 0 hasta x
+    \fill[primary!15] (0, 0) -- (0, 3.6) -- (1.8, 2.16) -- (1.8, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.6, 0) -- (6.9, 0) node[right] {$t$};
+    \draw[-{Stealth}] (0, -0.4) -- (0, 4.3) node[above] {$f(t)$};
+    % Curva completa de la fdp
+    \draw[very thick, primary] (0, 3.6) -- (3, 1.2) -- (6, 0);
+    % Líneas guía en x y en beta/2
+    \draw[dashed, primary] (1.8, 0) -- (1.8, 2.16);
+    \draw[dashed, gray!60] (3, 0) -- (3, 1.2);
+    % Puntos en 0 y x
+    \fill[primary] (0, 3.6) circle (2pt);
+    \fill[primary] (1.8, 2.16) circle (2pt);
+    % Etiquetas de bases y altura
+    \node[left=3pt] at (0, 3.6) {\footnotesize $B = f(0)$};
+    \node[above right=1pt] at (1.8, 2.16) {\footnotesize $b = f(x)$};
+    \node[primary] at (0.9, 1.2) {\footnotesize \textbf{Trapecio}};
+    % Etiquetas en el eje horizontal
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.8, -0.08) {$x$};
+    \node[below] at (3, -0.08) {$\dfrac{\beta}{2}$};
+    \node[below] at (6, -0.08) {$\beta$};
+    % Cota del ancho h = x
+    \draw[{Stealth}-{Stealth}, primary] (0, -0.7) -- (1.8, -0.7) node[midway, below] {\footnotesize $h = x$};
+\end{tikzpicture}
+\end{center}
+
+Adaptando la fórmula general del área del trapecio $\frac{B + b}{2} \cdot h$ obtenemos
 \begin{align*}
     F(x)
-    &= \frac{f(0) + f(x)}{2} \cdot x \\
+    &= \frac{B + b}{2} \cdot h = \frac{f(0) + f(x)}{2} \cdot x \\
     &= \frac{\frac{12}{5\beta} + \left(\frac{12}{5\beta} - \frac{16}{5\beta^2}x\right)}{2} \cdot x \\
+    &= \frac{\frac{24}{5\beta} - \frac{16}{5\beta^2}x}{2} \cdot x \\
     &= \left(\frac{12}{5\beta} - \frac{8}{5\beta^2}x\right) x = \frac{12}{5\beta}x - \frac{8}{5\beta^2}x^2.
 \end{align*}
 Evaluando en $x = \frac{\beta}{2}$ comprobamos que $F(\beta/2) = \frac{6}{5} - \frac{2}{5} = \frac{4}{5}$, lo cual coincide con el área del trapecio completo.
 
-Si $\frac{\beta}{2} < x \le \beta$, al área ya acumulada hasta $\frac{\beta}{2}$ (que vale $\frac{4}{5}$) le sumamos el área del nuevo trapecio comprendido entre $\frac{\beta}{2}$ y $x$. Este trapecio tiene ancho $x - \frac{\beta}{2}$, altura izquierda $f(\beta/2) = \frac{4}{5\beta}$ y altura derecha $f(x) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x$, de modo que
+Si $\frac{\beta}{2} < x \le \beta$, aprovechamos que el área total bajo la curva es $1$ y usamos el complemento $F(x) = 1 - \prob{X > x}$. Como muestra la gráfica siguiente, al variar $x$ dentro de este tramo, la región que queda a la derecha de $x$ en el intervalo $[x, \beta]$ forma un triángulo rectángulo de base $\beta - x$ y altura $f(x) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x = \frac{8}{5\beta^2}(\beta - x)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Área acumulada F(x) en azul suave y triángulo restante P(X > x) en verde
+    \fill[primary!8] (0, 0) -- (0, 3.6) -- (3, 1.2) -- (4.2, 0.72) -- (4.2, 0) -- cycle;
+    \fill[secondary!20] (4.2, 0) -- (4.2, 0.72) -- (6, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.6, 0) -- (6.9, 0) node[right] {$t$};
+    \draw[-{Stealth}] (0, -0.4) -- (0, 4.3) node[above] {$f(t)$};
+    % Curva completa de la fdp
+    \draw[very thick, primary] (0, 3.6) -- (3, 1.2) -- (6, 0);
+    % Líneas guía en beta/2 y en x
+    \draw[dashed, gray!60] (3, 0) -- (3, 1.2);
+    \draw[dashed, secondary] (4.2, 0) -- (4.2, 0.72);
+    % Punto en x
+    \fill[secondary] (4.2, 0.72) circle (2pt);
+    % Etiquetas de regiones
+    \node[primary, align=center] at (1.5, 0.95) {\footnotesize $F(x) =$\\[1pt] \footnotesize $1 - \prob{X > x}$};
+    \node[above=2pt] at (4.2, 0.72) {\footnotesize $f(x)$};
+    \node[secondary, align=center] (tri2) at (5.7, 1.5) {\footnotesize \textbf{Triángulo}\\[1pt] \footnotesize $\prob{X > x}$};
+    \draw[-{Stealth}, secondary] (tri2) -- (4.95, 0.22);
+    % Etiquetas en el eje horizontal
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (3, -0.08) {$\dfrac{\beta}{2}$};
+    \node[below] at (4.2, -0.08) {$x$};
+    \node[below] at (6, -0.08) {$\beta$};
+    % Cota de la base beta - x
+    \draw[{Stealth}-{Stealth}, secondary] (4.2, -0.7) -- (6, -0.7) node[midway, below] {\footnotesize $\text{base} = \beta - x$};
+\end{tikzpicture}
+\end{center}
+
+Aplicando la fórmula general del área del triángulo $\frac{\text{base} \cdot \text{altura}}{2}$ resulta
 \begin{align*}
     F(x)
-    &= \frac{4}{5} + \frac{f(\beta/2) + f(x)}{2} \cdot \left(x - \frac{\beta}{2}\right) \\
-    &= \frac{4}{5} + \frac{\frac{4}{5\beta} + \left(\frac{8}{5\beta} - \frac{8}{5\beta^2}x\right)}{2} \cdot \left(x - \frac{\beta}{2}\right) \\
-    &= \frac{4}{5} + \left(\frac{6}{5\beta} - \frac{4}{5\beta^2}x\right)\left(x - \frac{\beta}{2}\right) \\
-    &= \frac{4}{5} + \left(\frac{6}{5\beta}x - \frac{3}{5} - \frac{4}{5\beta^2}x^2 + \frac{2}{5\beta}x\right) \\
+    &= 1 - \frac{(\beta - x) \cdot f(x)}{2} \\
+    &= 1 - \frac{(\beta - x) \cdot \frac{8}{5\beta^2}(\beta - x)}{2} \\
+    &= 1 - \frac{4}{5\beta^2}(\beta - x)^2 \\
+    &= 1 - \frac{4}{5\beta^2}(\beta^2 - 2\beta x + x^2) \\
+    &= 1 - \frac{4}{5} + \frac{8}{5\beta}x - \frac{4}{5\beta^2}x^2 \\
     &= \frac{1}{5} + \frac{8}{5\beta}x - \frac{4}{5\beta^2}x^2.
 \end{align*}
-Finalmente, para $x > \beta$ ya se acumuló toda el área, así que $F(x) = 1$. En resumen, la Fda de $X$ es
+Finalmente, para $x > \beta$ ya se acumuló toda el área, así que $F(x) = 1$. En resumen, la fda de $X$ es
 \begin{equation*}
     F(x) =
     \begin{cases}
@@ -112,9 +241,9 @@ Finalmente, para $x > \beta$ ya se acumuló toda el área, así que $F(x) = 1$. 
 
 \textbf{(c) Cálculo de $\prob{1 \le X \le 2}$ para $\beta = 3$}
 
-Cuando $\beta = 3$, el punto medio es $\frac{\beta}{2} = 1.5$. Así, $x = 1$ pertenece al primer tramo y $x = 2$ al segundo tramo. Evaluamos la Fda en ambos valores para obtener las áreas acumuladas correspondientes,
+El apartado indica tomar $\beta = 3$, por lo que el punto de cambio de pendiente ocurre en $\frac{\beta}{2} = \frac{3}{2} = 1.5$. Así, el valor $x = 1$ pertenece al primer tramo $[0, 1.5]$ y el valor $x = 2$ pertenece al segundo tramo $(1.5, 3]$. Por tratarse de una variable aleatoria continua, las probabilidades puntuales son nulas y se cumple $\prob{1 \le X \le 2} = F(2) - F(1)$. Evaluamos la fda obtenida en el apartado anterior en ambos extremos,
 \begin{align*}
-    F(1) &= \frac{12}{5(3)}(1) - \frac{8}{5(3)^2}(1)^2 = \frac{4}{5} - \frac{8}{45} = \frac{36 - 8}{45} = \frac{28}{45}, \\
+    F(1) &= \frac{12}{5(3)}(1) - \frac{8}{5(3)^2}(1)^2 = \frac{12}{15} - \frac{8}{45} = \frac{36}{45} - \frac{8}{45} = \frac{28}{45}, \\
     F(2) &= \frac{1}{5} + \frac{8}{5(3)}(2) - \frac{4}{5(3)^2}(2)^2 = \frac{1}{5} + \frac{16}{15} - \frac{16}{45} = \frac{9 + 48 - 16}{45} = \frac{41}{45}.
 \end{align*}
 Restando ambos resultados obtenemos la probabilidad buscada,
@@ -122,6 +251,6 @@ Restando ambos resultados obtenemos la probabilidad buscada,
     \prob{1 \le X \le 2} = F(2) - F(1) = \frac{41}{45} - \frac{28}{45} = \frac{13}{45} \approx 0.2889.
 \end{equation*}
 
-\conclusion{La fdp y la Fda quedan definidas por tramos en función de $\beta$, y para $\beta = 3$ la probabilidad de que el componente dure entre 1 y 2 unidades de tiempo es $\frac{13}{45}$.}
+\conclusion{La fdp y la fda quedan definidas por tramos en función de $\beta$, y para $\beta = 3$ la probabilidad de que el componente dure entre 1 y 2 unidades de tiempo es $\frac{13}{45}$.}
 
 \end{document}

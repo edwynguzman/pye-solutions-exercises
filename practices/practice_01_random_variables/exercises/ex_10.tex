@@ -13,14 +13,18 @@
 
 \h2{Ejercicio 10}
 
-La duración en horas de cierto tubo de radio es una variable aleatoria continua $X$ con función de densidad:
+Suponiendo que la duración en horas de cierto tubo de radio es una variable aleatoria continua $X$ con fdp:
 \begin{equation*}
     f(x) =
     \begin{cases}
-        \frac{100}{x^2} & \text{si } x > 100, \\
-        0 & \text{en caso contrario.}
+        \frac{100}{x^2} & \text{si } x > 100 \\
+        0 & \text{en caso contrario}
     \end{cases}
 \end{equation*}
+\begin{enumerate}
+    \item[(a)] ¿Cuál es la probabilidad de que el tubo dure menos de 200 horas, si se sabe que el tubo todavía funciona después de 150 horas de servicio?
+    \item[(b)] ¿Cuál es la probabilidad de que si se instalan 3 de tales tubos en un conjunto, exactamente uno tenga que ser sustituido después de 150 horas de servicio?
+\end{enumerate}
 
 \h3{Desarrollo y respuesta}
 
@@ -43,16 +47,24 @@ Aplicamos la definición de probabilidad condicional. Que dure menos de 200 hora
 
 \textbf{(b) Probabilidad de sustituir exactamente 1 de 3 tubos tras 150 horas}
 
-Que un tubo deba ser sustituido después de 150 horas de servicio significa que falló antes o al cumplirse ese tiempo, es decir, $X \le 150$. La probabilidad de que esto ocurra para un tubo individual es
+Para interpretar correctamente el evento, pensemos que el conjunto de tubos se revisa al cumplirse 150 horas de funcionamiento. En esa inspección, un tubo solo tendrá que ser sustituido si ya dejó de funcionar antes o justo al llegar a las 150 horas, porque si su duración fuera mayor a 150 horas seguiría sirviendo y no haría falta cambiarlo todavía. Por esta razón, que un tubo tenga que ser sustituido después de 150 horas de servicio equivale a que su vida útil cumpla $X \le 150$. La probabilidad de que esto ocurra para un tubo individual es
 \begin{equation*}
     p = \prob{X \le 150} = F(150) = 1 - \frac{100}{150} = 1 - \frac{2}{3} = \frac{1}{3},
 \end{equation*}
 mientras que la probabilidad de que sobreviva más de 150 horas es $1 - p = \frac{2}{3}$.
 
-Si se instalan 3 tubos que funcionan de manera independiente, existen exactamente tres casos posibles en los que solo uno de ellos falla antes de las 150 horas, que son cuando falla únicamente el primero, únicamente el segundo o únicamente el tercero. Como los tres casos tienen la misma probabilidad y son mutuamente excluyentes, sumamos sus probabilidades y obtenemos
+Si se instalan 3 tubos que funcionan de manera independiente, definimos la variable aleatoria
 \begin{equation*}
-    \prob{\text{exactamente 1 sustituido}} = 3 \cdot \left(\frac{1}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}\right) = 3 \cdot \frac{4}{27} = \frac{4}{9} \approx 0.4444.
+    Y = \text{``Número de tubos que deben ser sustituidos después de 150 horas de servicio''}.
 \end{equation*}
+Llamemos además $F_i$ al evento de que el tubo $i$ falle antes o a las 150 horas y $S_i$ al evento de que sobreviva más de 150 horas. Para que ocurra $Y = 1$, existen exactamente tres casos posibles y mutuamente excluyentes, así que planteamos la probabilidad $\prob{Y = 1}$ como la suma de las probabilidades de cada caso,
+\begin{align*}
+    \prob{Y = 1}
+    &= \prob{F_1 \cap S_2 \cap S_3} + \prob{S_1 \cap F_2 \cap S_3} + \prob{S_1 \cap S_2 \cap F_3} \\
+    &= \left(\frac{1}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}\right) + \left(\frac{2}{3} \cdot \frac{1}{3} \cdot \frac{2}{3}\right) + \left(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{3}\right) \\
+    &= \frac{4}{27} + \frac{4}{27} + \frac{4}{27} \\
+    &= 3 \cdot \frac{4}{27} = \frac{12}{27} = \frac{4}{9} \approx 0.4444.
+\end{align*}
 
 \conclusion{Dado que el tubo superó las 150 horas, la probabilidad de que falle antes de las 200 horas es $0.25$; al instalar 3 tubos, la probabilidad de tener que sustituir exactamente uno tras 150 horas es $\frac{4}{9}$.}
 

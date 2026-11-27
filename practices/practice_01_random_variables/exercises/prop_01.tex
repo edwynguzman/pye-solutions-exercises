@@ -67,48 +67,55 @@ donde la última equivalencia es válida porque $r > 0$, y fuera de ese interval
     \end{cases}
 \end{equation*}
 
-Para hallar la función de distribución acumulada $F(x) = \prob{X \le x}$, observamos primero que para $x < -r$ aún no se acumula área, por lo que $F(x) = 0$, y para $x > r$ ya se acumuló todo el semicírculo, por lo que $F(x) = 1$. En el tramo $-r \le x \le r$, nos paramos en un punto cualquiera $x$ y calculamos directamente el área acumulada desde $-r$ hasta $x$, como se muestra en la figura.
+Para hallar la función de distribución acumulada $F(x) = \prob{X \le x}$, observamos primero que para $x < -r$ aún no se acumula área, por lo que $F(x) = 0$, y para $x > r$ ya se acumuló todo el semicírculo, por lo que $F(x) = 1$. En el tramo $-r \le x \le r$, nos paramos en un punto cualquiera $x$ y calculamos el área acumulada mediante la integral definida desde $-r$ hasta $x$, como se ilustra en la figura.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15]
-    % Sector circular completo desde -r hasta el radio OP (55 grados desde +x -> theta = 125 grados desde -x)
-    \fill[secondary!16] (0, 0) -- (-1.8, 0) arc (180:55:1.8) -- cycle;
-    % Triángulo rectángulo entre O, (x,0) y P
-    \fill[primary!20] (0, 0) -- (1.032, 0) -- (1.032, 1.474) -- cycle;
+    % Área acumulada bajo la curva desde -r hasta x
+    \fill[primary!16] (-1.8, 0) -- (-1.8, 0) arc (180:55:1.8) -- (1.032, 0) -- cycle;
     % Ejes coordenados
     \draw[-{Stealth}] (-2.3, 0) -- (2.6, 0) node[right] {$t$};
     \draw[-{Stealth}] (0, -0.3) -- (0, 2.35) node[above] {$f(t)$};
     % Semicírculo completo
     \draw[very thick, primary] (1.8, 0) arc (0:180:1.8);
-    % Radio OP de longitud r y altura f(x)
-    \draw[thick, secondary] (0, 0) -- (1.032, 1.474) node[midway, left=1pt] {\scriptsize $r$};
+    % Línea vertical en x
     \draw[dashed, primary] (1.032, 0) -- (1.032, 1.474);
     \fill[primary] (1.032, 1.474) circle (1.8pt);
-    % Arco del ángulo theta desde -x hasta el radio OP, y ángulo phi desde +y
-    \draw[secondary] (-0.45, 0) arc (180:55:0.45);
-    \node[secondary] at (-0.28, 0.52) {\scriptsize $\theta$};
-    \draw[primary] (0, 0.78) arc (90:55:0.78);
-    \node[primary] at (0.24, 0.92) {\scriptsize $\phi$};
     % Etiquetas en el eje horizontal
     \node[below] at (-1.8, -0.06) {$-r$};
     \node[below left] at (0, 0) {$0$};
     \node[below] at (1.032, -0.06) {$x$};
     \node[below] at (1.8, -0.06) {$r$};
-    % Etiquetas de las figuras
-    \node[secondary, align=left] (sec) at (-1.45, 1.85) {\footnotesize \textbf{Sector} $\frac{1}{2}r^2\theta$};
-    \draw[-{Stealth}, secondary] (sec) -- (-0.65, 1.25);
-    \node[primary, align=left] (tri) at (2.45, 0.75) {\footnotesize \textbf{Triángulo} $\frac{x f(x)}{2}$};
-    \draw[-{Stealth}, primary] (tri) -- (0.78, 0.48);
+    % Etiqueta del área acumulada
+    \node[primary] at (-0.15, 0.72) {\small $F(x) = \displaystyle\int_{-r}^{x} f(t)\,dt$};
 \end{tikzpicture}
 \end{center}
 
-Al trazar el radio desde el origen hasta el punto $(x, f(x))$, el área acumulada desde $-r$ hasta $x$ queda formada por dos piezas: un sector circular que barre un ángulo $\theta$ desde $-r$ hasta dicho radio, de área $\frac{1}{2}r^2\theta$, y el triángulo rectángulo de base $x$ y altura $f(x) = \sqrt{r^2 - x^2}$, cuya área es $\frac{x\sqrt{r^2 - x^2}}{2}$. Cuando $x > 0$ el triángulo se suma al sector, y cuando $x < 0$ el propio signo negativo de $x$ lo resta automáticamente al estar contenido dentro del sector.
-
-Para hallar el ángulo $\theta$, notamos que se compone del ángulo recto $\frac{\pi}{2}$ que va desde el semieje negativo hasta el eje vertical, más el ángulo $\phi$ que forma el radio con el eje vertical dentro del triángulo rectángulo. En dicho triángulo, el cateto opuesto a $\phi$ es $x$ y la hipotenusa es el radio $r$, por lo que $\sin\phi = \frac{x}{r}$ y al despejar resulta $\phi = \arcsin\left(\frac{x}{r}\right)$. Así, $\theta = \frac{\pi}{2} + \arcsin\left(\frac{x}{r}\right)$. Sustituyendo $\theta$ y recordando que $\pi r^2 = 2$, obtenemos
+Planteamos la integral definida desde $-r$ hasta $x$,
 \begin{equation*}
-    F(x) = \frac{r^2}{2}\left[\frac{\pi}{2} + \arcsin\left(\frac{x}{r}\right)\right] + \frac{x}{2}\sqrt{r^2 - x^2} = \frac{1}{2} + \frac{r^2}{2}\arcsin\left(\frac{x}{r}\right) + \frac{x}{2}\sqrt{r^2 - x^2}.
+    F(x) = \int_{-r}^{x} f(t)\,dt = \int_{-r}^{x} \sqrt{r^2 - t^2}\,dt.
 \end{equation*}
-Reemplazando $r^2 = \frac{2}{\pi}$ y $r = \sqrt{\frac{2}{\pi}}$, la FDA queda definida como
+Para resolverla aplicamos una sustitución trigonométrica haciendo $t = r\sin\theta$, con $\theta \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, de donde se obtiene el diferencial $dt = r\cos\theta\,d\theta$. Como $\cos\theta \ge 0$ en ese intervalo y $r > 0$, la raíz se simplifica a
+\begin{equation*}
+    \sqrt{r^2 - t^2} = \sqrt{r^2 - r^2\sin^2\theta} = \sqrt{r^2\left(1 - \sin^2\theta\right)} = \sqrt{r^2\cos^2\theta} = r\cos\theta.
+\end{equation*}
+Además, actualizamos los límites de integración: cuando $t = -r$, tenemos $\sin\theta = -1$, es decir $\theta = -\frac{\pi}{2}$; cuando $t = x$, tenemos $\sin\theta = \frac{x}{r}$, es decir $\theta = \arcsin\left(\frac{x}{r}\right)$. Sustituyendo todo en la integral resulta
+\begin{equation*}
+    F(x) = \int_{-\pi/2}^{\arcsin(x/r)} (r\cos\theta)(r\cos\theta\,d\theta) = r^2 \int_{-\pi/2}^{\arcsin(x/r)} \cos^2\theta\,d\theta.
+\end{equation*}
+Usamos la identidad trigonométrica $\cos^2\theta = \frac{1 + \cos(2\theta)}{2}$ e integramos término a término,
+\begin{align*}
+    F(x)
+    &= r^2 \int_{-\pi/2}^{\arcsin(x/r)} \frac{1 + \cos(2\theta)}{2}\,d\theta \\
+    &= \frac{r^2}{2}\left[\theta + \frac{\sin(2\theta)}{2}\right]_{-\pi/2}^{\arcsin(x/r)}.
+\end{align*}
+Aplicando $\sin(2\theta) = 2\sin\theta\cos\theta$, tenemos $\frac{\sin(2\theta)}{2} = \sin\theta\cos\theta$. Para evaluar en el límite superior $\theta = \arcsin\left(\frac{x}{r}\right)$, notamos que $\sin\theta = \frac{x}{r}$ y $\cos\theta = \frac{\sqrt{r^2 - x^2}}{r}$; en el límite inferior $\theta = -\frac{\pi}{2}$, tenemos $\sin\left(-\frac{\pi}{2}\right) = -1$ y $\cos\left(-\frac{\pi}{2}\right) = 0$. Evaluando ambos extremos obtenemos
+\begin{align*}
+    F(x)
+    &= \frac{r^2}{2}\left[\arcsin\left(\frac{x}{r}\right) + \frac{x}{r}\cdot\frac{\sqrt{r^2 - x^2}}{r} - \left(-\frac{\pi}{2} + 0\right)\right] \\
+    &= \frac{x}{2}\sqrt{r^2 - x^2} + \frac{r^2}{2}\arcsin\left(\frac{x}{r}\right) + \frac{\pi r^2}{4}.
+\end{align*}
+Como habíamos encontrado que $\frac{1}{2}\pi r^2 = 1$, entonces $\frac{\pi r^2}{4} = \frac{1}{2}$. Reemplazando además $r^2 = \frac{2}{\pi}$ y $r = \sqrt{\frac{2}{\pi}}$, la FDA queda definida como
 \begin{equation*}
     F(x) =
     \begin{cases}

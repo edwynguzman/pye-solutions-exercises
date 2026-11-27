@@ -22,48 +22,56 @@ Desarrolle las correspondientes \textit{fdp} para cada una, explicando y justifi
 
 \h3{Desarrollo y respuesta}
 
-Comenzamos analizando la variable $X = \text{``Cantidad de bolitas extraídas, sin reposición''}$. En el biombo hay $N$ bolitas en total, de las cuales solo $1$ es la bolita $\#N$ y las otras $N - 1$ son distintas de $\#N$. Como no se devuelven las bolitas que van saliendo, la bolita $\#N$ aparecerá a más tardar en la extracción número $N$, por lo que el rango de $X$ es $\{1, 2, \dots, N\}$.
+Comenzamos analizando la primera variable aleatoria,
+\begin{equation*}
+    X = \text{``Cantidad de bolitas extraídas, sin reposición''}.
+\end{equation*}
+En el biombo hay $N$ bolitas en total, de las cuales solo $1$ es la bolita $\#N$ y las otras $N - 1$ son distintas de la bolita $\#N$. Como no se devuelven las bolitas que van saliendo, la bolita $\#N$ aparecerá a más tardar en la extracción número $N$, por lo que el rango de $X$ es $\{1, 2, \dots, N\}$.
 
-Evaluamos los primeros casos para ver cómo se construye $\prob{X = k}$.
+Evaluamos los primeros casos aplicando la regla de casos favorables sobre casos totales para ver cómo se construye $\prob{X = k}$.
 \begin{itemize}
-    \item \textbf{Cuando $X = 1$}, significa sacar la bolita $\#N$ en el primer intento. Como hay $N$ bolitas equiprobables y solo una es $\#N$, tenemos
+    \item \textbf{Cuando $X = 1$}, significa sacar la bolita $\#N$ en el primer intento. Hay $N$ casos totales y solo $1$ caso favorable, que es la bolita $\#N$, por lo que tenemos
     \begin{equation*}
         \prob{X = 1} = \frac{1}{N}.
     \end{equation*}
-    \item \textbf{Cuando $X = 2$}, significa no sacar $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento hay $N$ bolitas y $N - 1$ no son $\#N$, por lo que no sacarla tiene probabilidad $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Como no hay reposición, al sacar esa bolita se resta un elemento del conjunto muestral y quedan $N - 1$ bolitas en el biombo, entre las cuales sigue estando la única $\#N$, dando probabilidad $\frac{1}{N-1}$ en el segundo intento. Multiplicando ambos intentos resulta
+    \item \textbf{Cuando $X = 2$}, significa no sacar la bolita $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento hay $N$ casos totales y los casos favorables para no sacar la bolita $\#N$ son las otras $N - 1$ bolitas, dando probabilidad $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Como no hay reposición, para el segundo intento el conjunto muestral se reduce en uno y quedan $N - 1$ casos totales en el biombo, con $1$ solo caso favorable que es la bolita $\#N$, dando $\frac{1}{N-1}$. Multiplicando ambos intentos resulta
     \begin{equation*}
         \prob{X = 2} = \frac{N-1}{N} \cdot \frac{1}{N-1} = \frac{1}{N}.
     \end{equation*}
-    \item \textbf{Cuando $X = 3$}, significa no sacar $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla recién en el tercer intento. En el primer intento la probabilidad de no sacarla es $\frac{N-1}{N}$. Como no hay reposición, vamos restando del conjunto muestral la bolita que ya salió en cada paso, de modo que en el segundo intento quedan $N - 1$ bolitas en total y $N - 2$ que no son $\#N$, dando $\frac{N-2}{N-1}$, y en el tercer intento quedan $N - 2$ bolitas en total con una sola $\#N$, dando $\frac{1}{N-2}$. Multiplicando cada intento obtenemos
+    \item \textbf{Cuando $X = 3$}, significa no sacar la bolita $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla recién en el tercer intento. En el primer intento hay $N$ casos totales y $N - 1$ casos favorables que no son la bolita $\#N$, dando $\frac{N-1}{N}$. Para el segundo intento, como no hay reposición, ya salió una bolita distinta de la bolita $\#N$, así que en el biombo quedan $N - 1$ casos totales; los casos favorables para volver a fallar son las bolitas restantes distintas de la bolita $\#N$, por lo que descontamos la bolita $\#N$ de esas $N - 1$ que quedan y obtenemos $(N - 1) - 1 = N - 2$ casos favorables, dando $\frac{N-2}{N-1}$. Finalmente, para el tercer intento ya salieron dos bolitas, por lo que quedan $N - 2$ casos totales en el biombo y $1$ solo caso favorable, que es la bolita $\#N$, dando $\frac{1}{N-2}$. Multiplicando cada intento obtenemos
     \begin{equation*}
         \prob{X = 3} = \frac{N-1}{N} \cdot \frac{N-2}{N-1} \cdot \frac{1}{N-2} = \frac{1}{N}.
     \end{equation*}
 \end{itemize}
-En general, para cualquier $k \in \{1, 2, \dots, N\}$, que $X = k$ significa no sacar $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Al ir restando del conjunto muestral una bolita en cada extracción sin reposición, todos los factores intermedios se cancelan en cadena al multiplicar,
+En general, para cualquier $k \in \{1, 2, \dots, N\}$, que $X = k$ significa no sacar la bolita $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Al ir restando del conjunto muestral una bolita en cada extracción sin reposición, disminuyen en uno tanto los casos totales como los casos favorables en cada fallo hasta llegar al acierto final, de modo que todos los factores intermedios se cancelan en cadena al multiplicar,
 \begin{equation*}
     \prob{X = k} = \frac{N-1}{N} \cdot \frac{N-2}{N-1} \cdots \frac{N-(k-1)}{N-(k-2)} \cdot \frac{1}{N-(k-1)} = \frac{1}{N}.
 \end{equation*}
 Por tanto, la fdp de $X$ es $\prob{X = k} = \frac{1}{N}$ para $k \in \{1, 2, \dots, N\}$ y $0$ en otro caso. Todas las probabilidades son positivas y suman $\sum_{k=1}^{N} \frac{1}{N} = N \cdot \frac{1}{N} = 1$.
 
 \vspace{2mm}
-Ahora analizamos la variable $Y = \text{``Cantidad de bolitas extraídas, con reposición''}$. Como cada bolita extraída se devuelve al biombo antes del siguiente intento, el conjunto muestral nunca se reduce y en cada extracción vuelven a estar disponibles las $N$ bolitas originales, de las cuales $1$ es $\#N$ y $N - 1$ no lo son. Por eso, en cada intento independiente la probabilidad de sacar $\#N$ es $\frac{1}{N}$ y la de no sacarla es $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Además, teóricamente el proceso podría requerir cualquier número entero positivo de extracciones, por lo que el rango de $Y$ es $\{1, 2, 3, \dots\}$.
+Ahora analizamos la segunda variable aleatoria,
+\begin{equation*}
+    Y = \text{``Cantidad de bolitas extraídas, con reposición''}.
+\end{equation*}
+Como cada bolita extraída se devuelve al biombo antes del siguiente intento, el conjunto muestral nunca se reduce y en cada extracción vuelven a estar disponibles los $N$ casos totales originales, de los cuales $1$ es la bolita $\#N$ y $N - 1$ son distintas de la bolita $\#N$. Por eso, en cada intento independiente la probabilidad de sacar la bolita $\#N$ es $\frac{1}{N}$ y la de no sacarla es $\frac{N-1}{N}$, lo cual también se obtiene por complemento como $1 - \frac{1}{N} = \frac{N-1}{N}$. Además, teóricamente el proceso podría requerir cualquier número entero positivo de extracciones, por lo que el rango de $Y$ es $\{1, 2, 3, \dots\}$.
 
 Evaluamos los primeros casos para ver cómo se construye $\prob{Y = k}$.
 \begin{itemize}
-    \item \textbf{Cuando $Y = 1$}, significa sacar la bolita $\#N$ en el primer intento. Como hay $N$ bolitas disponibles y solo una es $\#N$, tenemos
+    \item \textbf{Cuando $Y = 1$}, significa sacar la bolita $\#N$ en el primer intento. Como hay $N$ casos totales disponibles y $1$ caso favorable, que es la bolita $\#N$, tenemos
     \begin{equation*}
         \prob{Y = 1} = \frac{1}{N}.
     \end{equation*}
-    \item \textbf{Cuando $Y = 2$}, significa no sacar $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento la probabilidad de no sacarla es $\frac{N-1}{N}$. Como hay reposición, la bolita se devuelve al biombo y en el segundo intento siguen habiendo $N$ bolitas en total con una sola $\#N$, dando probabilidad $\frac{1}{N}$. Como los intentos son independientes, multiplicamos ambos pasos,
+    \item \textbf{Cuando $Y = 2$}, significa no sacar la bolita $\#N$ en el primer intento y sacarla en el segundo intento. En el primer intento hay $N - 1$ casos favorables sobre $N$ casos totales, dando probabilidad $\frac{N-1}{N}$. Como hay reposición, la bolita se devuelve al biombo y en el segundo intento siguen habiendo $N$ casos totales con $1$ solo caso favorable, que es la bolita $\#N$, dando probabilidad $\frac{1}{N}$. Como los intentos son independientes, multiplicamos ambos pasos,
     \begin{equation*}
         \prob{Y = 2} = \frac{N-1}{N} \cdot \frac{1}{N} = \left(\frac{N-1}{N}\right)^{1}\frac{1}{N}.
     \end{equation*}
-    \item \textbf{Cuando $Y = 3$}, significa no sacar $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla en el tercer intento. Como en cada extracción se devuelve la bolita al biombo, los tres intentos mantienen exactamente las mismas $N$ bolitas disponibles, así que la probabilidad de no sacarla en cada uno de los dos primeros intentos es $\frac{N-1}{N}$ y la de sacarla en el tercero es $\frac{1}{N}$. Multiplicando cada intento resulta
+    \item \textbf{Cuando $Y = 3$}, significa no sacar la bolita $\#N$ en el primer intento, tampoco sacarla en el segundo intento y sacarla en el tercer intento. Como en cada extracción se devuelve la bolita al biombo, los tres intentos mantienen exactamente los mismos $N$ casos totales, así que la probabilidad de no sacar la bolita $\#N$ en cada uno de los dos primeros intentos es $\frac{N-1}{N}$ y la de sacarla en el tercero es $\frac{1}{N}$. Multiplicando cada intento resulta
     \begin{equation*}
         \prob{Y = 3} = \frac{N-1}{N} \cdot \frac{N-1}{N} \cdot \frac{1}{N} = \left(\frac{N-1}{N}\right)^{2}\frac{1}{N}.
     \end{equation*}
 \end{itemize}
-En general, para cualquier entero $k \ge 1$, que $Y = k$ significa no sacar $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Como los intentos son independientes y con reposición, multiplicamos $k - 1$ veces el factor $\frac{N-1}{N}$ por $\frac{1}{N}$, de modo que la fdp de $Y$ es
+En general, para cualquier entero $k \ge 1$, que $Y = k$ significa no sacar la bolita $\#N$ en los primeros $k - 1$ intentos y sacarla en el intento $k$. Como los intentos son independientes y con reposición, multiplicamos $k - 1$ veces el factor $\frac{N-1}{N}$ por $\frac{1}{N}$, de modo que la fdp de $Y$ es
 \begin{equation*}
     \prob{Y = k} = \left(\frac{N-1}{N}\right)^{k-1} \frac{1}{N}, \quad k \in \{1, 2, 3, \dots\},
 \end{equation*}

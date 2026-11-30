@@ -17,11 +17,11 @@ Una investigación hecha a las personas que compran computadoras en Venezuela, d
 
 \h3{Desarrollo y respuesta}
 
-Cada comprador solo tiene dos resultados posibles, o prefiere una marca reconocida con probabilidad $q = 0{,}20$, o no la prefiere con probabilidad $1 - q = 0{,}80$. Como las $n = 20$ compras son independientes y en todas se mantiene la misma probabilidad $q$, cada compra funciona como un ensayo de Bernoulli, y al contar cuántos compradores prefieren marcas reconocidas en los $20$ ensayos definimos
+Cada compra solo tiene dos resultados posibles, o es de marca reconocida con probabilidad $q = 0{,}20$, o no lo es con probabilidad $1 - q = 0{,}80$. Como las $n = 20$ compras son independientes y mantienen esa misma probabilidad, cada una funciona como un ensayo de Bernoulli, y al contar las preferencias por marca reconocida en las $n$ compras definimos
 \begin{equation*}
     X = \text{``Cantidad de computadores, de los siguientes $20$, que son de marcas reconocidas''}
 \end{equation*}
-la cual sigue una distribución Binomial con parámetros $n = 20$ y $q = 0{,}20$,
+la cual sigue una distribución Binomial,
 \begin{equation*}
     X \sim \distBinomial{20}{0{,}20}
 \end{equation*}

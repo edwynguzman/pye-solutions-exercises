@@ -26,7 +26,7 @@ Para los apartados \textbf{(a)} y \textbf{(b)}, definimos primero la variable al
 \begin{equation*}
     X = \text{``Cantidad de errores en $2$ microsegundos de transmisión''}
 \end{equation*}
-Cada impulso transmitido solo tiene dos resultados posibles, o presenta error con probabilidad $q = 0{,}000025$, o se transmite sin error con probabilidad $1 - q = 0{,}999975$. Como los impulsos son independientes entre sí y todos mantienen la misma probabilidad $q$, cada impulso funciona como un ensayo de Bernoulli, por lo que al contar la cantidad de errores en $2$ microsegundos el modelo exacto de $X$ es una distribución Binomial. Para hallar el número total de impulsos $n$ transmitidos en $t = 2\,\mu\text{s}$, planteamos la proporción sabiendo que pasan $20$ impulsos en $1\,\mu\text{s}$,
+Cada impulso transmitido solo tiene dos resultados posibles, o presenta error con probabilidad $q = 0{,}000025$, o se transmite sin error con probabilidad $1 - q = 0{,}999975$. Como los impulsos son independientes entre sí y todos mantienen la misma probabilidad $q$, cada impulso funciona como un ensayo de Bernoulli, y al contar los fallos en las $n$ transmisiones, el modelo exacto de $X$ es una distribución Binomial. Para hallar el número total de impulsos $n$ transmitidos en $t = 2\,\mu\text{s}$, planteamos la proporción sabiendo que pasan $20$ impulsos en $1\,\mu\text{s}$,
 \begin{equation*}
     \frac{1\,\mu\text{s}}{20\text{ impulsos}} = \frac{2\,\mu\text{s}}{n} \implies n = 2 \cdot 20 = 40\text{ impulsos}
 \end{equation*}

@@ -90,7 +90,7 @@ Sea $p$ la probabilidad de que un día sea positivo, es decir, de que en $480$ m
 Como la media esperada del día es $\lambda t = 864$ clientes, muy por encima de $700$, prácticamente todos los días se supera esa meta y $p \approx 0{,}9999999964$.
 
 \begin{enumerate}
-    \item[\textbf{1)}] En $1$ semana de $n = 5$ días, cada día solo tiene dos resultados posibles, o es positivo con probabilidad $p$, o no lo es con probabilidad $1 - p$. Como los días son independientes entre sí y esa probabilidad $p$ es la misma para cada día, cada día funciona como un ensayo de Bernoulli, y al contar cuántos días positivos ocurren en los $5$ días definimos
+    \item[\textbf{1)}] En $1$ semana de $n = 5$ días, cada día solo tiene dos resultados posibles, o es positivo con probabilidad $p$, o no lo es con probabilidad $1 - p$. Como los días son independientes entre sí y esa probabilidad $p$ es la misma para cada uno, cada día funciona como un ensayo de Bernoulli, y al contar los días positivos de la semana definimos
     \begin{equation*}
         W = \text{``Cantidad de días positivos en $1$ semana''}
     \end{equation*}
@@ -111,11 +111,12 @@ Como la media esperada del día es $\lambda t = 864$ clientes, muy por encima de
         \prob{W \ge 3} = \sum_{w=3}^{5} \binom{5}{w} p^w (1 - p)^{5 - w} = \binom{5}{3} p^3 (1-p)^2 + \binom{5}{4} p^4 (1-p) + p^5 \approx 1
     \end{equation*}
 
+    \necesitarEspacio{14\baselineskip}
     \item[\textbf{2)}] En $1$ mes de $4$ semanas calculamos la cantidad total de días laborales mediante la proporción,
     \begin{equation*}
         \frac{1\text{ semana}}{5\text{ días}} = \frac{4\text{ semanas}}{n} \implies n = 4 \cdot 5 = 20\text{ días}
     \end{equation*}
-    Si $q = 1 - p \approx 3{,}649 \cdot 10^{-9}$ es la probabilidad de que un día no sea positivo, en cada uno de los $n = 20$ días del mes solo hay dos opciones posibles, o el día es negativo con probabilidad $q$, o es positivo con probabilidad $p$. Como los $20$ días son independientes y mantienen la misma probabilidad $q$, cada día vuelve a ser un ensayo de Bernoulli, por lo que al contar cuántos días negativos ocurren en el mes la variable
+    Si $q = 1 - p \approx 3{,}649 \cdot 10^{-9}$ es la probabilidad de que un día no sea positivo, en cada uno de los $n = 20$ días del mes solo hay dos opciones posibles, o es negativo con probabilidad $q$, o es positivo con probabilidad $p$. Como los $20$ días son independientes y mantienen la misma probabilidad $q$, cada uno vuelve a ser un ensayo de Bernoulli, por lo que al contar los días negativos del mes la variable
     \begin{equation*}
         M = \text{``Cantidad de días negativos en $1$ mes''}
     \end{equation*}

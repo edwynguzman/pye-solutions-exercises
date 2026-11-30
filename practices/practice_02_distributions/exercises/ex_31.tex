@@ -1,0 +1,99 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 31 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_31.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 31}
+
+A un servidor Web llegan en promedio $3$ requerimientos cada $30$ seg. Calcule lo siguiente:
+\begin{enumerate}
+    \item[(a)] La probabilidad de esperar más de $15$ minutos para que lleguen $80$ requerimientos.
+    \item[(b)] ¿Cuánto tiempo debe transcurrir para asegurar que la probabilidad de que no llegue un requerimiento durante dicho tiempo sea igual a $0{,}8$?
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+Como llegan en promedio $3$ requerimientos cada $30$ segundos, calculamos primero la tasa promedio $\lambda$ por segundo mediante la proporción,
+\begin{equation*}
+    \frac{30\text{ seg}}{3\text{ requerimientos}} = \frac{1\text{ seg}}{\lambda} \implies \lambda = \frac{3}{30} = 0{,}1\text{ requerimientos/seg}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(a) Probabilidad de esperar más de $15$ minutos para que lleguen $80$ requerimientos}
+
+Convertimos los $15$ minutos a segundos mediante la proporción,
+\begin{equation*}
+    \frac{1\text{ min}}{60\text{ seg}} = \frac{15\text{ min}}{t} \implies t = 15 \cdot 60 = 900\text{ seg}
+\end{equation*}
+Definimos la variable aleatoria continua
+\begin{equation*}
+    T_{80} = \text{``Tiempo en segundos necesario para que lleguen $80$ requerimientos''}
+\end{equation*}
+Cuando los requerimientos llegan de forma aleatoria e independiente a tasa promedio constante $\lambda = 0{,}1\text{ req/seg}$, el tiempo de espera hasta que ocurra la llegada número $k = 80$ sigue una distribución Gamma con parámetros $\alpha = 80$ y $\lambda = 0{,}1$,
+\begin{equation*}
+    T_{80} \sim \mathrm{Gamma}(80, 0{,}1)
+\end{equation*}
+sobre $R_{T_{80}} = (0, +\infty)$. Aplicamos la fórmula general de la FDA Gamma para $\alpha = k$ entero,
+\begin{equation*}
+    F(t) = 1 - e^{-\lambda t}\sum_{j=0}^{k-1} \frac{(\lambda t)^j}{j!}, \quad t > 0
+\end{equation*}
+Sustituyendo $k = 80$ y $\lambda = 0{,}1$, la FDA queda definida como
+\begin{equation*}
+    F(t) = \prob{T_{80} \le t} =
+    \begin{cases}
+        1 - e^{-0{,}1t}\displaystyle\sum_{j=0}^{79} \dfrac{(0{,}1t)^j}{j!} & \text{si } t > 0, \\[14pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+Evaluando en $t = 900$ segundos, donde $\lambda t = 0{,}1 \cdot 900 = 90$, calculamos $\prob{T_{80} > 900} = 1 - F(900)$,
+\begin{equation*}
+    \prob{T_{80} > 900} = 1 - \left(1 - e^{-90}\sum_{j=0}^{79} \frac{90^j}{j!}\right) = e^{-90} \sum_{j=0}^{79} \frac{90^j}{j!} \approx 0{,}13318
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Equivalencia con la distribución de Poisson.} Si definimos $N_{900}$ como la cantidad de requerimientos que llegan en $900$ segundos, entonces $N_{900} \sim \distPoisson{90}$. Esperar más de $900$ segundos por el requerimiento $80$ ($\{T_{80} > 900\}$) equivale a que en esos $900$ segundos todavía no hayan llegado $80$ requerimientos, es decir, que hayan llegado a lo sumo $79$ ($\{N_{900} \le 79\}$), de modo que $\prob{N_{900} \le 79}$ coincide exactamente con la misma sumatoria obtenida arriba para $\prob{T_{80} > 900}$.
+\end{cajaNota}
+
+\vspace{2mm}
+\subtituloItem{(b) Tiempo para que no llegue ningún requerimiento con probabilidad $0{,}8$}
+
+Definimos la variable aleatoria discreta
+\begin{equation*}
+    N_t = \text{``Cantidad de requerimientos que llegan al servidor en $t$ segundos''}
+\end{equation*}
+Como los requerimientos llegan de forma aleatoria e independiente a tasa promedio constante $\lambda = 0{,}1\text{ req/seg}$, al contar las llegadas en un intervalo de $t$ segundos la variable sigue una distribución de Poisson $N_t \sim \distPoisson{\lambda t} = \distPoisson{0{,}1t}$ sobre $R_{N_t} = \{0, 1, 2, \dots\}$. Aplicamos la fórmula general de la fdp de Poisson,
+\begin{equation*}
+    \prob{N_t = n} = \frac{e^{-\lambda t}(\lambda t)^n}{n!}
+\end{equation*}
+Sustituyendo $\lambda t = 0{,}1t$, la fdp queda definida como
+\begin{equation*}
+    \prob{N_t = n} =
+    \begin{cases}
+        \dfrac{e^{-0{,}1t}(0{,}1t)^n}{n!} & \text{si } n \in \{0, 1, 2, \dots\}, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+Que no llegue ningún requerimiento durante $t$ segundos corresponde a $\prob{N_t = 0} = 0{,}8$. Evaluamos la fdp en $n = 0$ e igualamos a $0{,}8$,
+\begin{equation*}
+    \prob{N_t = 0} = \frac{e^{-0{,}1t}(0{,}1t)^0}{0!} = e^{-0{,}1t} = 0{,}8
+\end{equation*}
+Aplicamos logaritmo natural a ambos lados y despejamos $t$,
+\begin{equation*}
+    -0{,}1t = \ln(0{,}8) \implies t = -\frac{\ln(0{,}8)}{0{,}1} \approx 2{,}2314\text{ segundos}
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Equivalencia con la distribución Exponencial.} Este apartado también puede plantearse definiendo $T_1 = \text{``Tiempo en segundos hasta que llega el primer requerimiento''}$, que sigue $T_1 \sim \distExp{0{,}1}$. Que no llegue ningún requerimiento en $t$ segundos ($\{N_t = 0\}$) equivale a que el primer requerimiento tarde más de $t$ segundos en llegar ($\{T_1 > t\}$), por lo que $\prob{T_1 > t} = 1 - F(t) = e^{-0{,}1t} = 0{,}8$ lleva exactamente al mismo resultado.
+\end{cajaNota}
+
+\conclusion{La probabilidad de esperar más de $15$ minutos, equivalentes a $900$ segundos, por $80$ requerimientos es aproximadamente $0{,}13318$, y deben transcurrir cerca de $2{,}2314$ segundos para que la probabilidad de no recibir requerimientos sea $0{,}8$.}
+
+\end{document}

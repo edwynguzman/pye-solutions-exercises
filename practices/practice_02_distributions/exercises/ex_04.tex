@@ -1,0 +1,96 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 4 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_04.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 4}
+
+Un canal de comunicación transmite impulsos a una tasa de $20$ por microsegundo y la probabilidad de error en la transmisión de un impulso es de $0{,}000025$. Determine:
+\begin{enumerate}
+    \item[(a)] La probabilidad de que en $2$ microsegundos no haya errores.
+    \item[(b)] La probabilidad de que en $2$ microsegundos haya al menos $1$ error.
+    \item[(c)] ¿Cuántos errores se espera que ocurran durante $5$ microsegundos de transmisión?
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+Para los apartados \textbf{(a)} y \textbf{(b)}, definimos primero la variable aleatoria de interés,
+\begin{equation*}
+    X = \text{``Cantidad de errores en $2$ microsegundos de transmisión''}
+\end{equation*}
+Cada impulso transmitido solo tiene dos resultados posibles, o presenta error con probabilidad $q = 0{,}000025$, o se transmite sin error con probabilidad $1 - q = 0{,}999975$. Como los impulsos son independientes entre sí y todos mantienen la misma probabilidad $q$, cada impulso funciona como un ensayo de Bernoulli, por lo que al contar la cantidad de errores en $2$ microsegundos el modelo exacto de $X$ es una distribución Binomial. Para hallar el número total de impulsos $n$ transmitidos en $t = 2\,\mu\text{s}$, planteamos la proporción sabiendo que pasan $20$ impulsos en $1\,\mu\text{s}$,
+\begin{equation*}
+    \frac{1\,\mu\text{s}}{20\text{ impulsos}} = \frac{2\,\mu\text{s}}{n} \implies n = 2 \cdot 20 = 40\text{ impulsos}
+\end{equation*}
+Así, el modelo exacto de la variable es
+\begin{equation*}
+    X \sim \distBinomial{40}{0{,}000025}
+\end{equation*}
+Sin embargo, como el número de impulsos $n = 40$ es grande y la probabilidad de error $q = 0{,}000025$ es muy pequeña, la Binomial se aproxima con gran precisión mediante una distribución de Poisson de parámetro $\lambda t$, donde $\lambda$ representa la tasa promedio de errores en $1$ microsegundo y $t$ es la duración del intervalo de tiempo en microsegundos. Calculamos primero la tasa unitaria $\lambda$,
+\begin{equation*}
+    \lambda = 20 \cdot 0{,}000025 = 0{,}0005\text{ errores}/\mu\text{s}
+\end{equation*}
+De este modo, para un intervalo de tiempo $t = 2\,\mu\text{s}$, comprobamos que el producto $\lambda t$ coincide exactamente con $nq$ de la Binomial,
+\begin{equation*}
+    \lambda t = 0{,}0005 \cdot 2 = nq = 40 \cdot 0{,}000025 = 0{,}001 \implies X \approx \distPoisson{0{,}001}
+\end{equation*}
+El rango de la variable aproximada es $R_X = \{0, 1, 2, \dots\}$. Aplicamos la fórmula general de la fdp de Poisson,
+\begin{equation*}
+    \prob{X = x} = \frac{e^{-\lambda t}(\lambda t)^x}{x!}
+\end{equation*}
+Sustituyendo el parámetro $\lambda t = 0{,}001$, la fdp queda definida como
+\begin{equation*}
+    \prob{X = x} =
+    \begin{cases}
+        \dfrac{e^{-0{,}001}(0{,}001)^x}{x!} & \text{si } x \in \{0, 1, 2, \dots\}, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(a) Probabilidad de que en $2$ microsegundos no haya errores}
+
+Evaluamos la fdp ya definida en $x = 0$,
+\begin{equation*}
+    \prob{X = 0} = \frac{e^{-0{,}001}(0{,}001)^0}{0!} = e^{-0{,}001} \approx 0{,}9990005
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(b) Probabilidad de que en $2$ microsegundos haya al menos $1$ error}
+
+Que haya al menos $1$ error corresponde al evento $X \ge 1$, que es el complemento de que no ocurra ningún error,
+\begin{equation*}
+    \prob{X \ge 1} = 1 - \prob{X = 0} = 1 - e^{-0{,}001} \approx 1 - 0{,}9990005 = 0{,}0009995
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(c) Errores esperados durante $5$ microsegundos de transmisión}
+
+Planteamos nuevamente la proporción para determinar cuántos impulsos se transmiten en $t = 5$ microsegundos,
+\begin{equation*}
+    \frac{1\,\mu\text{s}}{20\text{ impulsos}} = \frac{5\,\mu\text{s}}{n'} \implies n' = 5 \cdot 20 = 100\text{ impulsos}
+\end{equation*}
+Sea la variable aleatoria
+\begin{equation*}
+    Y = \text{``Cantidad de errores en $5$ microsegundos de transmisión''}
+\end{equation*}
+donde $Y \sim \distBinomial{100}{0{,}000025}$. Usando la misma tasa unitaria $\lambda = 20 \cdot 0{,}000025 = 0{,}0005\text{ errores}/\mu\text{s}$ para el intervalo $t = 5\,\mu\text{s}$, comprobamos que $\lambda t = n' q$ en la aproximación de Poisson,
+\begin{equation*}
+    \lambda t = 0{,}0005 \cdot 5 = n' q = 100 \cdot 0{,}000025 = 0{,}0025
+\end{equation*}
+Por lo tanto, $Y \approx \distPoisson{0{,}0025}$, donde este resultado corresponde precisamente a la propia definición de esperanza tanto de la Binomial como de la Poisson,
+\begin{equation*}
+    \esp{Y} = n' q = \lambda t = 0{,}0025\text{ errores}
+\end{equation*}
+
+\conclusion{En $2$ microsegundos la probabilidad de no tener errores es $0{,}9990005$ y la de tener al menos $1$ error es $0{,}0009995$; durante $5$ microsegundos se espera un promedio de $0{,}0025$ errores.}
+
+\end{document}

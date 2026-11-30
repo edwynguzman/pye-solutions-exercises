@@ -22,24 +22,47 @@ Un famoso apostador recomienda la siguiente estrategia de juego para ganar en la
 
 \h3{Desarrollo y respuesta}
 
-\textbf{(a) Función de probabilidad $\prob{G}$ y su gráfica}
+\subtituloItem{(a) Función de probabilidad $\prob{G}$ y su gráfica}
 
 Primero definimos con claridad cómo se calcula la ganancia neta en una serie de apuestas,
 \begin{equation*}
-    G = \text{dinero obtenido en premios} - \text{dinero total apostado}.
+    G = \text{dinero obtenido en premios} - \text{dinero total apostado}
 \end{equation*}
-Llamemos $p = \frac{2}{5}$ a la probabilidad de ganar un turno, es decir, de que salga rojo, y $1 - p = \frac{3}{5}$ a la probabilidad de perderlo. Analizamos todas las formas en que puede terminar el juego.
+Denotemos con $R$ el evento de que salga rojo en un turno, con probabilidad $\prob{R} = \frac{2}{5}$, y con $N$ el evento de que no salga rojo, con probabilidad $\prob{N} = 1 - \frac{2}{5} = \frac{3}{5}$. Como cada giro de la ruleta es independiente de los anteriores, la probabilidad de cualquier secuencia de resultados se obtiene multiplicando las probabilidades de cada turno.
 
-Si el jugador gana en el primer turno, apostó $X$ y recibió $2X$, así que su ganancia neta es $G = 2X - X = X$. Esto ocurre con probabilidad $\frac{2}{5} = \frac{50}{125}$.
+Para determinar el rango de $G$, analizamos todas las secuencias posibles en que puede terminar el juego.
+\begin{itemize}
+    \item Si gana en el primer turno, ocurre la secuencia $(R)$ y el juego termina de inmediato; apostó $X$ y recibió $2X$, por lo que $G = 2X - X = X$.
+    \item Si pierde el primer turno, debe jugar dos turnos más, apostando $3X$ en total, lo que da lugar a cuatro secuencias posibles.
+    \begin{itemize}
+        \item Con $(N, R, R)$ gana en el segundo y tercer turno, recibiendo $4X$, por lo que $G = 4X - 3X = X$.
+        \item Con $(N, R, N)$ o $(N, N, R)$ gana exactamente uno de los dos últimos turnos y recibe $2X$, por lo que $G = 2X - 3X = -X$.
+        \item Con $(N, N, N)$ pierde los tres turnos y no recibe premio, por lo que $G = 0 - 3X = -3X$.
+    \end{itemize}
+\end{itemize}
+En consecuencia, el rango de la variable aleatoria es $R_G = \{-3X, -X, X\}$.
 
-Si pierde en el primer turno, debe jugar dos turnos más, acumulando una apuesta total de $3X$. En este caso pueden pasar tres cosas.
-\begin{enumerate}
-    \item Si gana tanto el segundo como el tercer turno, recibe $4X$, por lo que $G = 4X - 3X = X$. La probabilidad de este camino es $\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{2}{5} = \frac{12}{125}$.
-    \item Si gana exactamente uno de esos dos turnos, ya sea ganando el segundo y perdiendo el tercero o al revés, recibe $2X$, así que $G = 2X - 3X = -X$. Como son dos casos iguales y disjuntos, la probabilidad es $2 \cdot \left(\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{3}{5}\right) = \frac{36}{125}$.
-    \item Si pierde los dos turnos siguientes, con lo cual pierde los tres en total, no recibe nada, así que $G = 0 - 3X = -3X$. Su probabilidad es $\left(\frac{3}{5}\right)^3 = \frac{27}{125}$.
-\end{enumerate}
+Ahora calculamos la probabilidad de cada valor del rango a partir de sus secuencias.
+\begin{itemize}
+    \item \textbf{Cuando $G = X$}, puede ocurrir por dos caminos distintos que no se dan a la vez, $(R)$ o $(N, R, R)$. Como cada giro de la ruleta es independiente, la probabilidad de $(N, R, R)$ es el producto de las probabilidades de cada turno, y sumamos ambos caminos,
+    \begin{align*}
+        \prob{G = X}
+        &= \prob{(R)} + \prob{(N, R, R)} \\
+        &= \frac{2}{5} + \left(\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{2}{5}\right) = \frac{2}{5} + \frac{12}{125} = \frac{50}{125} + \frac{12}{125} = \frac{62}{125}
+    \end{align*}
+    \item \textbf{Cuando $G = -X$}, ocurre con las secuencias $(N, R, N)$ o $(N, N, R)$. Multiplicamos las probabilidades de los giros independientes dentro de cada secuencia y sumamos ambas,
+    \begin{align*}
+        \prob{G = -X}
+        &= \prob{(N, R, N)} + \prob{(N, N, R)} \\
+        &= \left(\frac{3}{5} \cdot \frac{2}{5} \cdot \frac{3}{5}\right) + \left(\frac{3}{5} \cdot \frac{3}{5} \cdot \frac{2}{5}\right) = \frac{18}{125} + \frac{18}{125} = \frac{36}{125}
+    \end{align*}
+    \item \textbf{Cuando $G = -3X$}, ocurre únicamente con la secuencia $(N, N, N)$, multiplicando la probabilidad de perder en los tres giros independientes,
+    \begin{equation*}
+        \prob{G = -3X} = \prob{(N, N, N)} = \frac{3}{5} \cdot \frac{3}{5} \cdot \frac{3}{5} = \frac{27}{125}
+    \end{equation*}
+\end{itemize}
 
-Agrupando los resultados que producen la misma ganancia $G = X$, donde $50/125 + 12/125 = 62/125$, resumimos la función de probabilidad discreta de $G$ en la siguiente tabla.
+Resumimos la función de probabilidad discreta de $G$ en la siguiente tabla.
 
 \begin{center}
     \setlength{\tabcolsep}{18pt}
@@ -90,20 +113,20 @@ Verificamos que es una función de probabilidad válida sumando sus valores,
 \end{tikzpicture}
 \end{center}
 
-\textbf{(b) Probabilidad de tener ganancia positiva}
+\subtituloItem{(b) Probabilidad de tener ganancia positiva}
 
 El único valor positivo que puede tomar $G$ es $X$, suponiendo $X > 0$, por lo que
 \begin{equation*}
-    \prob{G > 0} = \prob{G = X} = \frac{62}{125} = 0.496.
+    \prob{G > 0} = \prob{G = X} = \frac{62}{125} = 0{,}496
 \end{equation*}
 
-\textbf{(c) Esperanza de $G$ y rentabilidad para el casino}
+\subtituloItem{(c) Esperanza de $G$ y rentabilidad para el casino}
 
 Calculamos la esperanza multiplicando cada ganancia por su probabilidad,
 \begin{align*}
     \esp{G}
     &= (-3X)\left(\frac{27}{125}\right) + (-X)\left(\frac{36}{125}\right) + (X)\left(\frac{62}{125}\right) \\
-    &= \frac{-81 - 36 + 62}{125}X = -\frac{55}{125}X = -\frac{11}{25}X = -0.44X.
+    &= \frac{-81 - 36 + 62}{125}X = -\frac{55}{125}X = -\frac{11}{25}X = -0{,}44X
 \end{align*}
 Como $X > 0$, la ganancia esperada del jugador es negativa, ya que $\esp{G} = -0.44X < 0$. Esto quiere decir que, a la larga, el jugador pierde en promedio $0.44X$ Bs. cada vez que aplica esta estrategia, dinero que queda a favor del casino. Por lo tanto, el juego sí es rentable para el casino.
 

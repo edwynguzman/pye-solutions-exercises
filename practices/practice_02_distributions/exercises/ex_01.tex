@@ -1,0 +1,47 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 1 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_01.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 1}
+
+Una investigación hecha a las personas que compran computadoras en Venezuela, demostró que el $20\%$ prefiere los equipos de marcas reconocidas. ¿Cuál es la probabilidad de que más de la mitad de los siguientes $20$ computadores que se compren en el país sean de marcas reconocidas?
+
+\h3{Desarrollo y respuesta}
+
+Cada comprador solo tiene dos resultados posibles, o prefiere una marca reconocida con probabilidad $q = 0{,}20$, o no la prefiere con probabilidad $1 - q = 0{,}80$. Como las $n = 20$ compras son independientes y en todas se mantiene la misma probabilidad $q$, cada compra funciona como un ensayo de Bernoulli, y al contar cuántos compradores prefieren marcas reconocidas en los $20$ ensayos definimos
+\begin{equation*}
+    X = \text{``Cantidad de computadores, de los siguientes $20$, que son de marcas reconocidas''}
+\end{equation*}
+la cual sigue una distribución Binomial con parámetros $n = 20$ y $q = 0{,}20$,
+\begin{equation*}
+    X \sim \distBinomial{20}{0{,}20}
+\end{equation*}
+El rango de la variable es $R_X = \{0, 1, 2, \dots, 20\}$ y su función de probabilidad es
+\begin{equation*}
+    \prob{X = x} = \binom{20}{x} (0{,}20)^x (0{,}80)^{20 - x}, \quad x \in \{0, 1, \dots, 20\}
+\end{equation*}
+
+Como se compran $20$ computadores, más de la mitad significa que al menos $11$ computadores sean de marcas reconocidas, es decir $X > 10$, lo cual equivale a $X \ge 11$. Planteamos la probabilidad sumando desde $x = 11$ hasta $x = 20$,
+\begin{align*}
+    \prob{X > 10}
+    &= \sum_{x=11}^{20} \binom{20}{x} (0{,}20)^x (0{,}80)^{20 - x} \\
+    &= \binom{20}{11}(0{,}20)^{11}(0{,}80)^9 + \binom{20}{12}(0{,}20)^{12}(0{,}80)^8 + \dots + \binom{20}{20}(0{,}20)^{20}(0{,}80)^0 \\
+    &\approx 0{,}0005634
+\end{align*}
+Equivalentemente, por complemento se puede expresar como
+\begin{equation*}
+    \prob{X > 10} = 1 - \prob{X \le 10} = 1 - \sum_{x=0}^{10} \binom{20}{x} (0{,}20)^x (0{,}80)^{20 - x} \approx 0{,}0005634
+\end{equation*}
+
+\conclusion{La probabilidad de que más de la mitad de los siguientes $20$ computadores comprados sean de marcas reconocidas es aproximadamente $0{,}0005634$, es decir $0{,}0563\%$.}
+
+\end{document}

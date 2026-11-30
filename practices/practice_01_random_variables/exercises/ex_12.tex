@@ -11,6 +11,7 @@
 
 \begin{document}
 
+\begin{bloqueEnunciado}
 \h2{Ejercicio 12}
 
 En una empresa de consultoría se sabe que la fdp del tiempo $X$ que dura funcionando un componente electrónico tiene una gráfica tal como la que se bosqueja a continuación:
@@ -31,10 +32,11 @@ En este modelo el componente será remplazado (sirva o no) al final de un tiempo
     \item[(b)] Escriba la expresión para la fda de $X$.
     \item[(c)] Para $\beta = 3$, calcule $\mathbb{P}(1 \le X \le 2)$.
 \end{enumerate}
+\end{bloqueEnunciado}
 
 \h3{Desarrollo y respuesta}
 
-\textbf{(a) Expresión de la fdp de $X$}
+\subtituloItem{(a) Expresión de la fdp de $X$}
 
 Sean $h_0 = f(0)$ la altura inicial y $h_1 = f(\beta/2)$ la altura en el punto medio. Bajo la gráfica de la función de densidad de probabilidad se distinguen dos figuras. En $[0, \beta/2]$, dos segmentos verticales paralelos unidos abajo por el eje horizontal y arriba por una recta inclinada forman un trapecio rectángulo; en $[\beta/2, \beta]$, la recta baja hasta tocar el eje horizontal en $\beta$, formando un triángulo rectángulo.
 
@@ -120,16 +122,16 @@ A partir de estos puntos, determinamos la ecuación de cada segmento rectilíneo
 \end{equation*}
 
 Para el primer tramo, definido en $0 \le x \le \frac{\beta}{2}$, la recta pasa por $(x_1, y_1) = \left(0, \frac{12}{5\beta}\right)$ y $(x_2, y_2) = \left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$. Calculamos su pendiente y luego sustituimos en la ecuación punto-pendiente,
-\begin{align*}
-    m_1 &= \frac{\frac{4}{5\beta} - \frac{12}{5\beta}}{\frac{\beta}{2} - 0} = \frac{-\frac{8}{5\beta}}{\frac{\beta}{2}} = -\frac{16}{5\beta^2}, \\[6pt]
-    f(x) - \frac{12}{5\beta} &= -\frac{16}{5\beta^2}(x - 0) \implies f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x.
-\end{align*}
+\begin{gather*}
+    m_1 = \frac{\frac{4}{5\beta} - \frac{12}{5\beta}}{\frac{\beta}{2} - 0} = \frac{-\frac{8}{5\beta}}{\frac{\beta}{2}} = -\frac{16}{5\beta^2}, \\[6pt]
+    f(x) - \frac{12}{5\beta} = -\frac{16}{5\beta^2}(x - 0) \implies f(x) = \frac{12}{5\beta} - \frac{16}{5\beta^2}x.
+\end{gather*}
 
 Para el segundo tramo, definido en $\frac{\beta}{2} < x \le \beta$, la recta pasa por $(x_1, y_1) = \left(\frac{\beta}{2}, \frac{4}{5\beta}\right)$ y $(x_2, y_2) = (\beta, 0)$. Hallamos su pendiente y construimos la recta usando el punto $(\beta, 0)$,
-\begin{align*}
-    m_2 &= \frac{0 - \frac{4}{5\beta}}{\beta - \frac{\beta}{2}} = \frac{-\frac{4}{5\beta}}{\frac{\beta}{2}} = -\frac{8}{5\beta^2}, \\[6pt]
-    f(x) - 0 &= -\frac{8}{5\beta^2}(x - \beta) \implies f(x) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x.
-\end{align*}
+\begin{gather*}
+    m_2 = \frac{0 - \frac{4}{5\beta}}{\beta - \frac{\beta}{2}} = \frac{-\frac{4}{5\beta}}{\frac{\beta}{2}} = -\frac{8}{5\beta^2}, \\[6pt]
+    f(x) - 0 = -\frac{8}{5\beta^2}(x - \beta) \implies f(x) = \frac{8}{5\beta} - \frac{8}{5\beta^2}x.
+\end{gather*}
 
 Reuniendo ambos tramos, la función de densidad de probabilidad de $X$ queda definida como
 \begin{equation*}
@@ -141,7 +143,7 @@ Reuniendo ambos tramos, la función de densidad de probabilidad de $X$ queda def
     \end{cases}
 \end{equation*}
 
-\textbf{(b) Expresión de la fda de $X$}
+\subtituloItem{(b) Expresión de la fda de $X$}
 
 Como la función de densidad de probabilidad $f(x)$ está formada por segmentos rectos, calculamos la función de distribución acumulada $F(x) = \prob{X \le x}$ usando las mismas dos figuras geométricas identificadas en el apartado anterior, el trapecio para el primer tramo y el triángulo para el segundo tramo. Para $x < 0$, el área acumulada es nula, por lo que $F(x) = 0$.
 
@@ -239,13 +241,13 @@ Finalmente, para $x > \beta$ ya se acumuló toda el área, así que $F(x) = 1$. 
     \end{cases}
 \end{equation*}
 
-\textbf{(c) Cálculo de $\prob{1 \le X \le 2}$ para $\beta = 3$}
+\subtituloItem{(c) Cálculo de $\prob{1 \le X \le 2}$ para $\beta = 3$}
 
 El apartado indica tomar $\beta = 3$, por lo que el punto de cambio de pendiente ocurre en $\frac{\beta}{2} = \frac{3}{2} = 1.5$. Así, el valor $x = 1$ pertenece al primer tramo $[0, 1.5]$ y el valor $x = 2$ pertenece al segundo tramo $(1.5, 3]$. Por tratarse de una variable aleatoria continua, las probabilidades puntuales son nulas y se cumple $\prob{1 \le X \le 2} = F(2) - F(1)$. Evaluamos la fda obtenida en el apartado anterior en ambos extremos,
-\begin{align*}
-    F(1) &= \frac{12}{5(3)}(1) - \frac{8}{5(3)^2}(1)^2 = \frac{12}{15} - \frac{8}{45} = \frac{36}{45} - \frac{8}{45} = \frac{28}{45}, \\
-    F(2) &= \frac{1}{5} + \frac{8}{5(3)}(2) - \frac{4}{5(3)^2}(2)^2 = \frac{1}{5} + \frac{16}{15} - \frac{16}{45} = \frac{9 + 48 - 16}{45} = \frac{41}{45}.
-\end{align*}
+\begin{gather*}
+    F(1) = \frac{12}{5(3)}(1) - \frac{8}{5(3)^2}(1)^2 = \frac{12}{15} - \frac{8}{45} = \frac{36}{45} - \frac{8}{45} = \frac{28}{45}, \\
+    F(2) = \frac{1}{5} + \frac{8}{5(3)}(2) - \frac{4}{5(3)^2}(2)^2 = \frac{1}{5} + \frac{16}{15} - \frac{16}{45} = \frac{9 + 48 - 16}{45} = \frac{41}{45}.
+\end{gather*}
 Restando ambos resultados obtenemos la probabilidad buscada,
 \begin{equation*}
     \prob{1 \le X \le 2} = F(2) - F(1) = \frac{41}{45} - \frac{28}{45} = \frac{13}{45} \approx 0.2889.

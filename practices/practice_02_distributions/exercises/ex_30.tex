@@ -1,0 +1,53 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 30 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_30.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 30}
+
+La vida útil de cada uno de los $100$ PC de una empresa, sigue una distribución exponencial con media $4$ años. Si todos los PC fueron comprados en Enero del año $2009$, ¿Cuál es la probabilidad de que sigan funcionando todos los PC en Enero del año $2014$? Asuma tiempos de vida útil independientes.
+
+\h3{Desarrollo y respuesta}
+
+Para cada computador $i \in \{1, 2, \dots, 100\}$, definimos la variable aleatoria continua
+\begin{equation*}
+    T_i = \text{``Tiempo de vida útil en años del PC } i\text{''}
+\end{equation*}
+Sabemos que $T_i \sim \distExp{\lambda}$ sobre $R_{T_i} = [0, +\infty)$ y que la esperanza de una distribución Exponencial es $\esp{T_i} = \frac{1}{\lambda}$. Como la media es $4$ años, despejamos el parámetro $\lambda$,
+\begin{equation*}
+    \esp{T_i} = \frac{1}{\lambda} = 4 \implies \lambda = \frac{1}{4} = 0{,}25\text{ año}^{-1}
+\end{equation*}
+Así, para cada computador $T_i \sim \distExp{0{,}25}$. Aplicamos la fórmula general de la FDA Exponencial,
+\begin{equation*}
+    F(t) = 1 - e^{-\lambda t}, \quad t \ge 0
+\end{equation*}
+Sustituyendo $\lambda = 0{,}25$, la FDA queda definida como
+\begin{equation*}
+    F(t) = \prob{T_i \le t} =
+    \begin{cases}
+        1 - e^{-0{,}25t} & \text{si } t \ge 0, \\[6pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+Entre enero de $2009$ y enero de $2014$ transcurren $t = 2014 - 2009 = 5$ años. Que un PC siga funcionando en enero de $2014$ significa que su vida útil supera los $5$ años, es decir $T_i > 5$. Evaluando la FDA en $t = 5$, calculamos la probabilidad de supervivencia individual,
+\begin{equation*}
+    \prob{T_i > 5} = 1 - F(5) = 1 - \left(1 - e^{-0{,}25 \cdot 5}\right) = e^{-1{,}25} \approx 0{,}2865
+\end{equation*}
+
+Como los tiempos de vida útil de los $100$ PC son independientes, la probabilidad de que todos sigan funcionando simultáneamente es el producto de las $100$ probabilidades individuales iguales,
+\begin{equation*}
+    \prob{T_1 > 5, T_2 > 5, \dots, T_{100} > 5} = \prod_{i=1}^{100} \prob{T_i > 5} = \left(e^{-1{,}25}\right)^{100} = e^{-125} \approx 5{,}166 \cdot 10^{-55}
+\end{equation*}
+
+\conclusion{La probabilidad de que todos los $100$ PC sigan funcionando tras $5$ años es $e^{-125} \approx 5{,}166 \cdot 10^{-55}$, prácticamente nula.}
+
+\end{document}

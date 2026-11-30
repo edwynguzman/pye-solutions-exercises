@@ -34,7 +34,7 @@ Para trabajar con comodidad en ambos apartados, hallamos primero la función de 
 \end{equation*}
 De aquí también obtenemos directamente que $\prob{X > x} = 1 - F(x) = \frac{100}{x}$ para todo $x > 100$.
 
-\textbf{(a) Probabilidad de durar menos de 200 horas si ya superó las 150 horas}
+\subtituloItem{(a) Probabilidad de durar menos de 200 horas si ya superó las 150 horas}
 
 Aplicamos la definición de probabilidad condicional. Que dure menos de 200 horas y más de 150 horas corresponde al intervalo $(150, 200)$, de modo que
 \begin{align*}
@@ -42,10 +42,10 @@ Aplicamos la definición de probabilidad condicional. Que dure menos de 200 hora
     &= \frac{\prob{150 < X < 200}}{\prob{X > 150}} \\
     &= \frac{F(200) - F(150)}{1 - F(150)} \\
     &= \frac{\left(1 - \frac{100}{200}\right) - \left(1 - \frac{100}{150}\right)}{\frac{100}{150}} \\
-    &= \frac{\frac{100}{150} - \frac{100}{200}}{\frac{100}{150}} = \frac{\frac{2}{3} - \frac{1}{2}}{\frac{2}{3}} = \frac{1/6}{2/3} = \frac{3}{12} = \frac{1}{4} = 0.25.
+    &= \frac{\frac{100}{150} - \frac{100}{200}}{\frac{100}{150}} = \frac{\frac{2}{3} - \frac{1}{2}}{\frac{2}{3}} = \frac{1/6}{2/3} = \frac{3}{12} = \frac{1}{4} = 0{,}25
 \end{align*}
 
-\textbf{(b) Probabilidad de sustituir exactamente 1 de 3 tubos tras 150 horas}
+\subtituloItem{(b) Probabilidad de sustituir exactamente 1 de 3 tubos tras 150 horas}
 
 Para interpretar correctamente el evento, pensemos que el conjunto de tubos se revisa al cumplirse 150 horas de funcionamiento. En esa inspección, un tubo solo tendrá que ser sustituido si ya dejó de funcionar antes o justo al llegar a las 150 horas, porque si su duración fuera mayor a 150 horas seguiría sirviendo y no haría falta cambiarlo todavía. Por esta razón, que un tubo tenga que ser sustituido después de 150 horas de servicio equivale a que su vida útil cumpla $X \le 150$. La probabilidad de que esto ocurra para un tubo individual es
 \begin{equation*}
@@ -63,7 +63,7 @@ Llamemos además $F_i$ al evento de que el tubo $i$ falle antes o a las 150 hora
     &= \prob{F_1 \cap S_2 \cap S_3} + \prob{S_1 \cap F_2 \cap S_3} + \prob{S_1 \cap S_2 \cap F_3} \\
     &= \left(\frac{1}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}\right) + \left(\frac{2}{3} \cdot \frac{1}{3} \cdot \frac{2}{3}\right) + \left(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{3}\right) \\
     &= \frac{4}{27} + \frac{4}{27} + \frac{4}{27} \\
-    &= 3 \cdot \frac{4}{27} = \frac{12}{27} = \frac{4}{9} \approx 0.4444.
+    &= 3 \cdot \frac{4}{27} = \frac{12}{27} = \frac{4}{9} \approx 0{,}4444
 \end{align*}
 
 \conclusion{Dado que el tubo superó las 150 horas, la probabilidad de que falle antes de las 200 horas es $0.25$; al instalar 3 tubos, la probabilidad de tener que sustituir exactamente uno tras 150 horas es $\frac{4}{9}$.}

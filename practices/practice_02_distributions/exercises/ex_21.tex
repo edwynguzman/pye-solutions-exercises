@@ -1,0 +1,130 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 21 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_21.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 21}
+
+El número de clientes que llega a un banco sigue una distribución Poisson con media $45$ clientes cada $25$ minutos.
+\begin{enumerate}
+    \item[(a)] Calcule la probabilidad de que lleguen $50$ clientes en media hora.
+    \item[(b)] Sabiendo que para el banco un día positivo significa que en un día laboral de $8$ horas se atienden a $700$ personas y además el banco trabaja $5$ días por semana y $4$ semanas por mes, entonces:
+    \begin{enumerate}
+        \item[1)] Calcule la probabilidad de que en $1$ semana se tengan como mínimo $3$ días positivos.
+        \item[2)] Sea $q$ la probabilidad de que un día no sea positivo. ¿Cuál es la esperanza de días negativos en $1$ mes de trabajo?
+    \end{enumerate}
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+Sabemos que tenemos una variable aleatoria definida como
+\begin{equation*}
+    X_t = \text{``Cantidad de clientes que llegan al banco en un intervalo de $t$ minutos''}
+\end{equation*}
+la cual sigue una distribución de Poisson con parámetro $\lambda t$, donde $\lambda$ es la tasa promedio de llegadas por minuto y $t$ es la duración del intervalo en minutos,
+\begin{equation*}
+    X_t \sim \distPoisson{\lambda t}
+\end{equation*}
+Su rango es $R_{X_t} = \{0, 1, 2, \dots\}$, su función de probabilidad general es
+\begin{equation*}
+    \prob{X_t = x} = \frac{e^{-\lambda t}(\lambda t)^x}{x!}
+\end{equation*}
+y su esperanza matemática es $\esp{X_t} = \lambda t$.
+
+Como el enunciado indica que para $t = 25\text{ min}$ llegan en promedio $45$ clientes, es decir $\esp{X_{25}} = 45$, despejamos la tasa unitaria $\lambda$ directamente de la fórmula de la media de Poisson,
+\begin{equation*}
+    \esp{X_{25}} = \lambda \cdot 25 = 45 \implies \lambda = \frac{45}{25} = 1{,}8\text{ clientes/min}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(a) Probabilidad de que lleguen $50$ clientes en media hora}
+
+Particularizamos la variable general $X_t$ para media hora, es decir $t = 30\text{ min}$, y calculamos el parámetro $\lambda t$,
+\begin{equation*}
+    \lambda t = 1{,}8 \cdot 30 = 54\text{ clientes} \implies X_{30} \sim \distPoisson{54}
+\end{equation*}
+Sustituyendo $\lambda t = 54$ en la fdp general, la fdp de $X_{30}$ queda definida como
+\begin{equation*}
+    \prob{X_{30} = x} =
+    \begin{cases}
+        \dfrac{e^{-54}\,54^x}{x!} & \text{si } x \in \{0, 1, 2, \dots\}, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+Evaluamos en $x = 50$,
+\begin{equation*}
+    \prob{X_{30} = 50} = \frac{e^{-54}\,54^{50}}{50!} \approx 0{,}04839
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(b) Días positivos en una semana y días negativos esperados en un mes}
+
+Convertimos el día laboral de $8$ horas a minutos mediante la proporción,
+\begin{equation*}
+    \frac{1\text{ hora}}{60\text{ min}} = \frac{8\text{ horas}}{t} \implies t = 8 \cdot 60 = 480\text{ min}
+\end{equation*}
+Particularizamos ahora la variable general para $t = 480\text{ min}$, denotando $Y = X_{480}$, y calculamos su parámetro $\lambda t$,
+\begin{equation*}
+    \lambda t = 1{,}8 \cdot 480 = 864\text{ clientes} \implies Y \sim \distPoisson{864}
+\end{equation*}
+Sustituyendo $\lambda t = 864$ en la fdp general, obtenemos
+\begin{equation*}
+    \prob{Y = y} =
+    \begin{cases}
+        \dfrac{e^{-864}\,864^y}{y!} & \text{si } y \in \{0, 1, 2, \dots\}, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+Sea $p$ la probabilidad de que un día sea positivo, es decir, de que en $480$ minutos se atienda al menos a $700$ personas. Calculamos $p$ mediante el complemento,
+\begin{equation*}
+    p = \prob{Y \ge 700} = 1 - \prob{Y < 700} = 1 - e^{-864}\sum_{i=0}^{699} \frac{864^i}{i!} \approx 1 - 3{,}649 \cdot 10^{-9} \approx 0{,}9999999964
+\end{equation*}
+Como la media esperada del día es $\lambda t = 864$ clientes, muy por encima de $700$, prácticamente todos los días se supera esa meta y $p \approx 0{,}9999999964$.
+
+\begin{enumerate}
+    \item[\textbf{1)}] En $1$ semana de $n = 5$ días, cada día solo tiene dos resultados posibles, o es positivo con probabilidad $p$, o no lo es con probabilidad $1 - p$. Como los días son independientes entre sí y esa probabilidad $p$ es la misma para cada día, cada día funciona como un ensayo de Bernoulli, y al contar cuántos días positivos ocurren en los $5$ días definimos
+    \begin{equation*}
+        W = \text{``Cantidad de días positivos en $1$ semana''}
+    \end{equation*}
+    donde $W \sim \distBinomial{5}{p}$ con rango $R_W = \{0, 1, \dots, 5\}$. Aplicamos la fórmula general de la fdp Binomial,
+    \begin{equation*}
+        \prob{W = w} = \binom{n}{w} p^w (1 - p)^{n - w}
+    \end{equation*}
+    Sustituyendo $n = 5$, la fdp queda definida como
+    \begin{equation*}
+        \prob{W = w} =
+        \begin{cases}
+            \binom{5}{w} p^w (1 - p)^{5 - w} & \text{si } w \in \{0, 1, \dots, 5\}, \\[8pt]
+            0 & \text{en otro caso}
+        \end{cases}
+    \end{equation*}
+    La probabilidad de tener como mínimo $3$ días positivos es
+    \begin{equation*}
+        \prob{W \ge 3} = \sum_{w=3}^{5} \binom{5}{w} p^w (1 - p)^{5 - w} = \binom{5}{3} p^3 (1-p)^2 + \binom{5}{4} p^4 (1-p) + p^5 \approx 1
+    \end{equation*}
+
+    \item[\textbf{2)}] En $1$ mes de $4$ semanas calculamos la cantidad total de días laborales mediante la proporción,
+    \begin{equation*}
+        \frac{1\text{ semana}}{5\text{ días}} = \frac{4\text{ semanas}}{n} \implies n = 4 \cdot 5 = 20\text{ días}
+    \end{equation*}
+    Si $q = 1 - p \approx 3{,}649 \cdot 10^{-9}$ es la probabilidad de que un día no sea positivo, en cada uno de los $n = 20$ días del mes solo hay dos opciones posibles, o el día es negativo con probabilidad $q$, o es positivo con probabilidad $p$. Como los $20$ días son independientes y mantienen la misma probabilidad $q$, cada día vuelve a ser un ensayo de Bernoulli, por lo que al contar cuántos días negativos ocurren en el mes la variable
+    \begin{equation*}
+        M = \text{``Cantidad de días negativos en $1$ mes''}
+    \end{equation*}
+    sigue una distribución Binomial $M \sim \distBinomial{20}{q}$, por lo que la esperanza de días negativos al mes es
+    \begin{equation*}
+        \esp{M} = nq = 20q = 20(1 - p) \approx 7{,}299 \cdot 10^{-8}\text{ días}
+    \end{equation*}
+\end{enumerate}
+
+\conclusion{La probabilidad de recibir $50$ clientes en media hora es aproximadamente $0{,}04839$; asumiendo que un día positivo ocurre al atender al menos $700$ personas, se obtiene $p \approx 0{,}9999999964$, por lo que $\prob{W \ge 3} \approx 1$ en una semana y se esperan $\esp{M} \approx 7{,}299 \cdot 10^{-8}$ días negativos en un mes.}
+
+\end{document}

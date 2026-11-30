@@ -1,0 +1,90 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 3 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_03.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 3}
+
+Se selecciona al azar un comité de $3$ profesores, a partir de un grupo de $4$ profesores asociados y $3$ titulares:
+\begin{enumerate}
+    \item[(a)] Defina la fdp de la V.A $X =$ ``Número de profesores titulares en el comité''.
+    \item[(b)] Calcule $\mathbb{P}(2 \le X \le 3)$.
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+\subtituloItem{(a) Definición de la fdp de $X$}
+
+Tenemos una población finita de $N = 4 + 3 = 7$ profesores, de los cuales $M = 3$ son profesores titulares, que representan los éxitos, y $N - M = 4$ son profesores asociados. Como extraemos una muestra de $n = 3$ profesores al azar y \textbf{sin reposición}, cada profesor elegido no vuelve al grupo, por lo que la probabilidad cambia en cada selección y los intentos no son independientes; al contar cuántos titulares aparecen en la muestra definimos la variable aleatoria
+\begin{equation*}
+    X = \text{``Número de profesores titulares en el comité''}
+\end{equation*}
+la cual sigue una distribución Hipergeométrica con parámetros $N = 7$, $M = 3$ y $n = 3$,
+\begin{equation*}
+    X \sim \distHipergeom{7}{3}{3}
+\end{equation*}
+
+Como hay $3$ profesores titulares y $4$ asociados disponibles, al seleccionar $3$ personas es posible que no salga ningún titular o que salgan hasta $3$ titulares, por lo que el rango de $X$ es $R_X = \{0, 1, 2, 3\}$. Aplicamos la fórmula general de la fdp Hipergeométrica,
+\begin{equation*}
+    \prob{X = x} = \frac{\binom{M}{x}\binom{N - M}{n - x}}{\binom{N}{n}}
+\end{equation*}
+Sustituyendo los parámetros del problema, la fdp queda definida como
+\begin{equation*}
+    \prob{X = x} =
+    \begin{cases}
+        \dfrac{\binom{3}{x}\binom{4}{3 - x}}{\binom{7}{3}} & \text{si } x \in \{0, 1, 2, 3\}, \\[12pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Intuición de la fórmula mediante casos favorables y casos totales.} Imagina el grupo completo como una bolsa con $N$ profesores, dividida en $M$ titulares y $N - M$ asociados, de la cual sacamos un comité de $n$ personas sin reposición.
+\begin{itemize}
+    \item \textbf{Casos totales $\binom{N}{n}$}, representan todas las formas posibles de elegir un comité cualquiera de $n$ profesores entre los $N$ disponibles.
+    \item \textbf{Casos favorables $\binom{M}{x}\binom{N - M}{n - x}$}, para que en el comité queden exactamente $x$ titulares, primero elegimos esos $x$ titulares entre los $M$ disponibles, de $\binom{M}{x}$ maneras, y completamos el comité eligiendo los $n - x$ puestos restantes entre los $N - M$ asociados, de $\binom{N - M}{n - x}$ maneras; multiplicando ambas cantidades obtenemos todas las formas posibles de armar el comité deseado.
+\end{itemize}
+\end{cajaNota}
+
+\necesitarEspacio{10\baselineskip}
+Calculamos primero el total de comités posibles en el denominador, $\binom{7}{3} = \frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$, y evaluamos cada valor del rango,
+\begin{gather*}
+    \prob{X = 0} = \frac{\binom{3}{0}\binom{4}{3}}{35} = \frac{1 \cdot 4}{35} = \frac{4}{35} \\[4pt]
+    \prob{X = 1} = \frac{\binom{3}{1}\binom{4}{2}}{35} = \frac{3 \cdot 6}{35} = \frac{18}{35} \\[4pt]
+    \prob{X = 2} = \frac{\binom{3}{2}\binom{4}{1}}{35} = \frac{3 \cdot 4}{35} = \frac{12}{35} \\[4pt]
+    \prob{X = 3} = \frac{\binom{3}{3}\binom{4}{0}}{35} = \frac{1 \cdot 1}{35} = \frac{1}{35}
+\end{gather*}
+Verificamos que la suma es $\frac{4 + 18 + 12 + 1}{35} = \frac{35}{35} = 1$, por lo que la fdp es válida.
+
+\vspace{2mm}
+\subtituloItem{(b) Cálculo de $\prob{2 \le X \le 3}$}
+
+Para una variable aleatoria discreta, la probabilidad en un intervalo cerrado $[a, b]$ con $a < b$ se expresa mediante su función de distribución acumulada como
+\begin{equation*}
+    \prob{a \le X \le b} = F(b) - F(a) + p(a)
+\end{equation*}
+Aplicamos esta definición para $a = 2$ y $b = 3$,
+\begin{equation*}
+    \prob{2 \le X \le 3} = F(3) - F(2) + p(2)
+\end{equation*}
+Calculamos cada término a partir de las probabilidades puntuales ya halladas,
+\begin{gather*}
+    F(3) = \prob{X \le 3} = p(0) + p(1) + p(2) + p(3) = \frac{4}{35} + \frac{18}{35} + \frac{12}{35} + \frac{1}{35} = \frac{35}{35} = 1 \\[4pt]
+    F(2) = \prob{X \le 2} = p(0) + p(1) + p(2) = \frac{4}{35} + \frac{18}{35} + \frac{12}{35} = \frac{34}{35} \\[4pt]
+    p(2) = \prob{X = 2} = \frac{12}{35}
+\end{gather*}
+Sustituyendo estos valores obtenemos
+\begin{equation*}
+    \prob{2 \le X \le 3} = 1 - \frac{34}{35} + \frac{12}{35} = \frac{13}{35} \approx 0{,}3714
+\end{equation*}
+
+\conclusion{La variable $X$ sigue una distribución $\distHipergeom{7}{3}{3}$ sobre $\{0, 1, 2, 3\}$ y $\prob{2 \le X \le 3} = \frac{13}{35} \approx 0{,}3714$.}
+
+\end{document}

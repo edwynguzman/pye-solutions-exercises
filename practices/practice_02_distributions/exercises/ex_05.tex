@@ -1,0 +1,54 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 5 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_05.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\clearpage
+\h2{Ejercicio 5}
+
+La probabilidad de que un residente de cierta urbanización de Caracas tenga un perro es $0{,}25$. Encuentre la probabilidad de que la décima persona entrevistada al azar en dicha urbanización sea la quinta que tiene un perro.
+
+\h3{Desarrollo y respuesta}
+
+Cada persona entrevistada solo tiene dos resultados posibles, o tiene un perro con probabilidad $q = 0{,}25$, o no tiene perro con probabilidad $1 - q = 0{,}75$. Como las entrevistas son independientes y mantienen la misma probabilidad $q$, cada entrevista funciona como un ensayo de Bernoulli. A diferencia de la Binomial, aquí no hay una cantidad fija de entrevistas, sino que seguimos entrevistando hasta lograr el quinto éxito, por lo que definimos
+\begin{equation*}
+    X = \text{``Cantidad de personas entrevistadas hasta encontrar la quinta que tiene un perro''}
+\end{equation*}
+
+donde $X$ sigue una distribución Binomial Negativa de parámetros $k = 5$ éxitos y $q = 0{,}25$,
+\begin{equation*}
+    X \sim \mathrm{BinomialNeg}(5, 0{,}25)
+\end{equation*}
+El rango de la variable es $R_X = \{5, 6, 7, \dots\}$. Aplicamos la fórmula general de la fdp Binomial Negativa,
+\begin{equation*}
+    \prob{X = x} = \binom{x - 1}{k - 1} q^k (1 - q)^{x - k}
+\end{equation*}
+Sustituyendo los parámetros $k = 5$ y $q = 0{,}25$, la fdp queda definida como
+\begin{equation*}
+    \prob{X = x} =
+    \begin{cases}
+        \binom{x - 1}{4} (0{,}25)^5 (0{,}75)^{x - 5} & \text{si } x \in \{5, 6, 7, \dots\}, \\[8pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+Para que la décima persona sea la quinta que tiene un perro, evaluamos en $x = 10$. Esto equivale a que entre las primeras $9$ personas exactamente $4$ tengan perro y la décima persona también tenga perro,
+\begin{align*}
+    \prob{X = 10}
+    &= \binom{10 - 1}{5 - 1} (0{,}25)^5 (0{,}75)^{10 - 5} \\
+    &= \binom{9}{4} (0{,}25)^5 (0{,}75)^5 \\
+    &= 126 \cdot (0{,}0009765625) \cdot (0{,}2373046875) \\
+    &\approx 0{,}02920
+\end{align*}
+
+\conclusion{La probabilidad de que la décima persona entrevistada sea la quinta que tiene un perro es aproximadamente $0{,}02920$, es decir $2{,}92\%$.}
+
+\end{document}

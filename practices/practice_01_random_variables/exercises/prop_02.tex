@@ -27,7 +27,7 @@ Analizamos cada valor posible de $X$ escribiendo las secuencias de resultados y 
         \prob{X = 3}
         &= \prob{(E,E,E)} + \prob{(F,F,F)} \\
         &= \left(\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}\right) + \left(\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}\right) \\
-        &= \frac{1}{8} + \frac{1}{8} = \frac{2}{8} = \frac{1}{4}.
+        &= \frac{1}{8} + \frac{1}{8} = \frac{2}{8} = \frac{1}{4}
     \end{align*}
 
     \item \textbf{Cuando $X = 4$}, la serie se define en el cuarto partido. Para que el equipo $E$ gane el torneo en el cuarto juego, debe ganar ese cuarto partido y haber ganado exactamente dos de los tres primeros juegos, perdiendo el restante ante $F$. Las secuencias posibles para que gane $E$ son $(E,E,F,E)$, $(E,F,E,E)$ y $(F,E,E,E)$. De manera análoga, si quien gana en el cuarto juego es $F$, las secuencias posibles son $(F,F,E,F)$, $(F,E,F,F)$ y $(E,F,F,F)$. Sumando las probabilidades de estas seis secuencias disjuntas obtenemos
@@ -36,7 +36,7 @@ Analizamos cada valor posible de $X$ escribiendo las secuencias de resultados y 
         &= \prob{(E,E,F,E)} + \prob{(E,F,E,E)} + \prob{(F,E,E,E)} \\
         &\quad + \prob{(F,F,E,F)} + \prob{(F,E,F,F)} + \prob{(E,F,F,F)} \\
         &= \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 \\
-        &= \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} = \frac{6}{16} = \frac{3}{8}.
+        &= \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} + \frac{1}{16} = \frac{6}{16} = \frac{3}{8}
     \end{align*}
 
     \item \textbf{Cuando $X = 5$}, el torneo llega al quinto y último juego porque tras los primeros cuatro partidos los equipos quedaron empatados $2$ a $2$. Para que $E$ gane el torneo en el quinto juego, en los cuatro primeros debe obtener $2$ victorias y $2$ derrotas, dando las seis secuencias $(E,E,F,F,E)$, $(E,F,E,F,E)$, $(E,F,F,E,E)$, $(F,E,E,F,E)$, $(F,E,F,E,E)$ y $(F,F,E,E,E)$. Por simetría, para que $F$ gane el quinto juego existen las seis secuencias opuestas $(F,F,E,E,F)$, $(F,E,F,E,F)$, $(F,E,E,F,F)$, $(E,F,F,E,F)$, $(E,F,E,F,F)$ y $(E,E,F,F,F)$. Sumando las probabilidades de estas doce secuencias disjuntas, donde cada una tiene probabilidad $\left(\frac{1}{2}\right)^5 = \frac{1}{32}$, obtenemos
@@ -47,7 +47,7 @@ Analizamos cada valor posible de $X$ escribiendo las secuencias de resultados y 
         &\quad + \prob{(F,F,E,E,F)} + \prob{(F,E,F,E,F)} + \prob{(F,E,E,F,F)} \\
         &\quad + \prob{(E,F,F,E,F)} + \prob{(E,F,E,F,F)} + \prob{(E,E,F,F,F)} \\
         &= \underbrace{\left(\frac{1}{2}\right)^5 + \left(\frac{1}{2}\right)^5 + \dots + \left(\frac{1}{2}\right)^5}_{12\text{ términos iguales}} \\
-        &= \frac{1}{32} + \frac{1}{32} + \dots + \frac{1}{32} = \frac{12}{32} = \frac{3}{8}.
+        &= \frac{1}{32} + \frac{1}{32} + \dots + \frac{1}{32} = \frac{12}{32} = \frac{3}{8}
     \end{align*}
 \end{itemize}
 

@@ -1,0 +1,95 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 24 - PRÁCTICA 2: DISTRIBUCIONES DE VARIABLES ALEATORIAS
+% Ubicación: practices/practice_02_distributions/exercises/ex_24.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 24}
+
+Un famoso hacker de redes de computadoras ha diseñado un nuevo programa crackeador de passwords, el cual está en período de prueba. Actualmente su programa tiene la capacidad de descifrar, en promedio, $4$ passwords cada $20$ minutos. Si el hacker solo dispone de $8$ min para descifrar un archivo de passwords, determine:
+\begin{enumerate}
+    \item[(a)] ¿Cuál es la probabilidad de que el crackeador pueda descifrar por lo menos $3$ passwords?
+    \item[(b)] ¿De cuánto tiempo debería disponer el hacker para que su crackeador descifre al menos un password con $99\%$ de certeza?
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+Definimos primero una variable aleatoria general como
+\begin{equation*}
+    X_t = \text{``Cantidad de passwords descifrados en un intervalo de $t$ minutos''}
+\end{equation*}
+Como los passwords se descifran de manera aleatoria e independiente en el tiempo a una tasa promedio constante $\lambda$ por minuto, y nos interesa contar cuántas ocurrencias suceden dentro de un intervalo de duración $t$, la variable sigue una distribución de Poisson con parámetro $\lambda t$,
+\begin{equation*}
+    X_t \sim \distPoisson{\lambda t}
+\end{equation*}
+Su rango es $R_{X_t} = \{0, 1, 2, \dots\}$, su función de probabilidad general es
+\begin{equation*}
+    \prob{X_t = x} = \frac{e^{-\lambda t}(\lambda t)^x}{x!}
+\end{equation*}
+y su esperanza matemática es $\esp{X_t} = \lambda t$.
+
+Como el enunciado indica que en $t = 20\text{ min}$ descifra en promedio $4$ passwords, es decir $\esp{X_{20}} = 4$, despejamos la tasa unitaria $\lambda$ directamente de la fórmula de la media de Poisson,
+\begin{equation*}
+    \esp{X_{20}} = \lambda \cdot 20 = 4 \implies \lambda = \frac{4}{20} = 0{,}2\text{ passwords/min}
+\end{equation*}
+De forma equivalente, también se puede hallar aplicando la regla de tres mediante la proporción,
+\begin{equation*}
+    \frac{20\text{ min}}{4\text{ passwords}} = \frac{1\text{ min}}{\lambda} \implies \lambda = \frac{4}{20} = 0{,}2\text{ passwords/min}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(a) Probabilidad de descifrar por lo menos $3$ passwords en $8$ minutos}
+
+Particularizamos la variable general $X_t$ para el intervalo de $t = 8\text{ min}$ y calculamos el parámetro $\lambda t$,
+\begin{equation*}
+    \lambda t = 0{,}2 \cdot 8 = 1{,}6\text{ passwords} \implies X_8 \sim \distPoisson{1{,}6}
+\end{equation*}
+Sustituyendo $\lambda t = 1{,}6$ en la fdp general, la fdp de $X_8$ queda definida como
+\begin{equation*}
+    \prob{X_8 = x} =
+    \begin{cases}
+        \dfrac{e^{-1{,}6}\,1{,}6^x}{x!} & \text{si } x \in \{0, 1, 2, \dots\}, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+Como el rango es infinito hacia arriba, calculamos $\prob{X_8 \ge 3}$ mediante el complemento $1 - \prob{X_8 \le 2}$,
+\begin{align*}
+    \prob{X_8 \ge 3}
+    &= 1 - \left(\prob{X_8 = 0} + \prob{X_8 = 1} + \prob{X_8 = 2}\right) \\
+    &= 1 - e^{-1{,}6}\left(\frac{1{,}6^0}{0!} + \frac{1{,}6^1}{1!} + \frac{1{,}6^2}{2!}\right) \\
+    &= 1 - e^{-1{,}6}(1 + 1{,}6 + 1{,}28) = 1 - 3{,}88\,e^{-1{,}6} \\
+    &\approx 1 - 0{,}78336 = 0{,}21664
+\end{align*}
+
+\vspace{2mm}
+\subtituloItem{(b) Tiempo necesario para descifrar al menos un password con $99\%$ de certeza}
+
+Usando la misma variable general $X_t \sim \distPoisson{\lambda t}$ con tasa $\lambda = 0{,}2\text{ passwords/min}$, ahora dejamos el tiempo $t$ como incógnita, de modo que $\lambda t = 0{,}2t$ y $X_t \sim \distPoisson{0{,}2t}$. Que el programa descifre al menos un password en $t$ minutos con $99\%$ de certeza significa $\prob{X_t \ge 1} = 0{,}99$. Expresamos este evento mediante el complemento y evaluamos la fdp de Poisson en $x = 0$,
+\begin{align*}
+    \prob{X_t \ge 1}
+    &= 1 - \prob{X_t = 0} \\
+    &= 1 - \frac{e^{-0{,}2t}(0{,}2t)^0}{0!} = 1 - e^{-0{,}2t}
+\end{align*}
+Igualamos a $0{,}99$ y despejamos $e^{-0{,}2t}$,
+\begin{equation*}
+    1 - e^{-0{,}2 t} = 0{,}99 \implies e^{-0{,}2 t} = 0{,}01
+\end{equation*}
+Aplicamos logaritmo natural a ambos lados para despejar $t$,
+\begin{equation*}
+    -0{,}2 t = \ln(0{,}01) \implies t = -\frac{\ln(0{,}01)}{0{,}2} = \frac{\ln(100)}{0{,}2} \approx 23{,}0259\text{ minutos}
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Equivalencia con la distribución Exponencial.} Este apartado también puede resolverse definiendo $T = \text{``Tiempo en minutos hasta descifrar el primer password''}$, la cual sigue $T \sim \distExp{0{,}2}$. Que en $t$ minutos ocurra al menos un descifrado ($\{X_t \ge 1\}$) equivale a que el primer descifrado tarde a lo sumo $t$ minutos ($\{T \le t\}$), por lo que $\prob{T \le t} = 1 - e^{-0{,}2t} = 0{,}99$ conduce exactamente a la misma ecuación y al mismo resultado.
+\end{cajaNota}
+
+\conclusion{La probabilidad de descifrar al menos $3$ passwords en $8$ minutos es aproximadamente $0{,}21664$ y el hacker necesita al menos $23{,}03$ minutos para descifrar un password con $99\%$ de certeza.}
+
+\end{document}

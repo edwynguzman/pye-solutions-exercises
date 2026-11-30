@@ -132,20 +132,42 @@
 }
 
 % --- Configuración h2 (Título de ejercicio) ---
+\newif\ifusarNecesitarEspacio
+\usarNecesitarEspaciotrue
 \newlength{\espacioRequerido}
 \newlength{\espacioDisponible}
 \newcommand{\necesitarEspacio}[1]{%
   % Si queda menos espacio del indicado en la página actual, salta a la siguiente
-  \par\penalty-100%
-  \setlength{\espacioRequerido}{#1}%
-  \setlength{\espacioDisponible}{\pagegoal}%
-  \addtolength{\espacioDisponible}{-\pagetotal}%
-  \ifdim\espacioRequerido>\espacioDisponible
-    \ifdim\espacioDisponible>0pt
-      \vfil
+  \ifusarNecesitarEspacio
+    \par\penalty-100%
+    \setlength{\espacioRequerido}{#1}%
+    \setlength{\espacioDisponible}{\pagegoal}%
+    \addtolength{\espacioDisponible}{-\pagetotal}%
+    \ifdim\espacioRequerido>\espacioDisponible
+      \ifdim\espacioDisponible>0pt
+        \vfil
+      \fi
+      \clearpage
     \fi
-    \clearpage
   \fi
+}
+
+% Mantiene juntos el título \h2 y el enunciado completo para que nunca se partan entre hojas
+\newenvironment{bloqueEnunciado}{%
+  \par\vspace{3.5mm}%
+  \noindent\begin{minipage}{\linewidth}%
+  \usarNecesitarEspaciofalse
+}{%
+  \end{minipage}\par\vspace{1.5mm}%
+}
+
+% Subtítulo de apartado o ítem que nunca queda huérfano al final de una hoja
+\newcommand{\subtituloItem}[1]{%
+  \necesitarEspacio{5\baselineskip}%
+  \par\vspace{2mm}%
+  \noindent\textbf{#1}\par%
+  \nopagebreak\vspace{1mm}%
+  \nopagebreak
 }
 
 \newcommand{\hTwoSize}{\Large}
@@ -171,6 +193,7 @@
 \newcommand{\hThreeColor}{primary}
 
 \newcommand{\hThree}[1]{%
+  \necesitarEspacio{5\baselineskip}%
   \par\vspace{4.5mm}%
   \noindent{\hThreeSize\bfseries\color{\hThreeColor} #1\par}%
   \nopagebreak\vspace{1.5mm}%
@@ -182,6 +205,7 @@
 \newcommand{\hFourColor}{darkgray}
 
 \newcommand{\hFour}[1]{%
+  \necesitarEspacio{5\baselineskip}%
   \par\vspace{3.5mm}%
   \noindent{\hFourSize\bfseries\color{\hFourColor} #1\par}%
   \nopagebreak\vspace{1.5mm}%

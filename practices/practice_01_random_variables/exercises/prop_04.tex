@@ -1,0 +1,264 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO PROPUESTO 4 - PRÁCTICA 1: VARIABLES ALEATORIAS
+% Ubicación: practices/practice_01_random_variables/exercises/prop_04.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 4}
+
+Dada la siguiente gráfica de una \textit{fdp} continua:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[-{Stealth}] (-0.5, 0) -- (6.2, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.6) node[above] {$f(x)$};
+    \draw[very thick] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0);
+    \fill (1.1, 0) circle (2pt);
+    \fill (4.8, 0) circle (2pt);
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (2.1, -0.08) {$c$};
+    \node[below] at (4.8, -0.08) {$b$};
+\end{tikzpicture}
+\end{center}
+Desarrolle la expresión general de dicha \textit{fdp} para cualesquiera valores dados de los parámetros $0 < a < c < b$, desarrolle la expresión general y grafique la correspondiente \textit{fda}.
+
+\h3{Desarrollo y respuesta}
+
+Para comenzar, observamos en la gráfica que la función de densidad de probabilidad $f(x)$ es distinta de cero únicamente dentro del intervalo $[a, b]$, por lo que $f(x) = 0$ para $x < a$ y para $x > b$. Dentro de $[a, b]$, la curva sube en línea recta desde $(a, 0)$ hasta un pico máximo de altura desconocida $h = f(c)$ en $x = c$, y luego baja en línea recta hasta $(b, 0)$. De este modo, toda la región bajo la curva forma un único triángulo de base $b - a$ y altura $h$, como se muestra en el siguiente diagrama.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Área total sombreada del triángulo
+    \fill[primary!12] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.5, 0) -- (6.2, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.6) node[above] {$f(x)$};
+    % Curva de la fdp
+    \draw[very thick, primary] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0);
+    % Líneas guía punteadas
+    \draw[dashed, gray!70] (2.1, 0) -- (2.1, 2.9);
+    \draw[dashed, gray!70] (0, 2.9) -- (2.1, 2.9);
+    % Puntos clave
+    \fill[primary] (1.1, 0) circle (2pt);
+    \fill[primary] (2.1, 2.9) circle (2pt);
+    \fill[primary] (4.8, 0) circle (2pt);
+    % Etiquetas en los ejes
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (2.1, -0.08) {$c$};
+    \node[below] at (4.8, -0.08) {$b$};
+    \node[left=3pt] at (0, 2.9) {$h$};
+    % Etiqueta de área total
+    \node[primary, align=center] at (2.75, 0.9) {\small \textbf{Triángulo}\\[2pt] \small $\text{Área} = 1$};
+    % Cota de la base b - a
+    \draw[{Stealth}-{Stealth}, primary] (1.1, -0.68) -- (4.8, -0.68) node[midway, below] {\footnotesize $\text{base} = b - a$};
+\end{tikzpicture}
+\end{center}
+
+Como el área total bajo toda función de densidad de probabilidad válida debe ser igual a $1$, aplicamos la fórmula general del área del triángulo, $\text{Área}_{\text{triángulo}} = \frac{\text{base} \cdot \text{altura}}{2}$, sustituimos la base $b - a$ y la altura $h$, y despejamos $h$,
+\begin{equation*}
+    \frac{(b - a) \cdot h}{2} = 1 \implies h = \frac{2}{b - a}
+\end{equation*}
+
+Con la altura ya determinada, volvemos a trazar la gráfica marcando las coordenadas exactas de los tres puntos que definen los dos tramos rectos, junto con las dos subregiones triangulares en $[a, c]$ y $[c, b]$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Áreas sombreadas izquierda y derecha
+    \fill[primary!10] (1.1, 0) -- (2.1, 2.9) -- (2.1, 0) -- cycle;
+    \fill[secondary!15] (2.1, 0) -- (2.1, 2.9) -- (4.8, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.5, 0) -- (6.3, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.7) node[above] {$f(x)$};
+    % Curva de la fdp
+    \draw[very thick, primary] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0);
+    % Líneas guía punteadas
+    \draw[dashed, gray!70] (2.1, 0) -- (2.1, 2.9);
+    \draw[dashed, gray!70] (0, 2.9) -- (2.1, 2.9);
+    % Puntos clave con coordenadas encontradas
+    \fill[primary] (1.1, 0) circle (2.2pt);
+    \fill[primary] (2.1, 2.9) circle (2.2pt);
+    \fill[primary] (4.8, 0) circle (2.2pt);
+    \node[above left=1pt] at (1.1, 0.05) {\footnotesize $(a, 0)$};
+    \node[above right=2pt] at (2.1, 2.85) {\footnotesize $\left(c, \dfrac{2}{b - a}\right)$};
+    \node[above right=2pt] at (4.7, 0.05) {\footnotesize $(b, 0)$};
+    % Etiquetas en los ejes
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (2.1, -0.08) {$c$};
+    \node[below] at (4.8, -0.08) {$b$};
+    \node[left=3pt] at (0, 2.9) {$\dfrac{2}{b - a}$};
+    % Etiquetas de los tramos
+    \node[primary] at (1.68, 0.65) {\scriptsize \textbf{Tramo 1}};
+    \node[secondary] at (3.15, 0.65) {\scriptsize \textbf{Tramo 2}};
+\end{tikzpicture}
+\end{center}
+
+A partir de estas coordenadas, hallamos la ecuación de cada segmento usando la fórmula de la pendiente $m$ entre dos puntos $(x_1, y_1)$ y $(x_2, y_2)$ y la ecuación punto-pendiente de la recta,
+\begin{equation*}
+    m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad y - y_1 = m(x - x_1)
+\end{equation*}
+
+Para el primer tramo, definido en $a \le x \le c$, la recta pasa por $(x_1, y_1) = (a, 0)$ y $(x_2, y_2) = \left(c, \frac{2}{b - a}\right)$. Calculamos su pendiente $m_1$ y sustituimos en la ecuación punto-pendiente usando el punto $(a, 0)$,
+\begin{gather*}
+    m_1 = \frac{\frac{2}{b - a} - 0}{c - a} = \frac{2}{(b - a)(c - a)} \\[6pt]
+    f(x) - 0 = \frac{2}{(b - a)(c - a)}(x - a) \implies f(x) = \frac{2(x - a)}{(b - a)(c - a)}
+\end{gather*}
+
+Para el segundo tramo, definido en $c < x \le b$, la recta pasa por $(x_1, y_1) = \left(c, \frac{2}{b - a}\right)$ y $(x_2, y_2) = (b, 0)$. Hallamos su pendiente $m_2$ y construimos la recta usando el punto $(b, 0)$,
+\begin{gather*}
+    m_2 = \frac{0 - \frac{2}{b - a}}{b - c} = -\frac{2}{(b - a)(b - c)} \\[6pt]
+    f(x) - 0 = -\frac{2}{(b - a)(b - c)}(x - b) \implies f(x) = \frac{2(b - x)}{(b - a)(b - c)}
+\end{gather*}
+
+Reuniendo ambos tramos, la función de densidad de probabilidad de $X$ queda definida como
+\begin{equation*}
+    f(x) =
+    \begin{cases}
+        \dfrac{2(x - a)}{(b - a)(c - a)} & \text{si } a \le x \le c, \\[10pt]
+        \dfrac{2(b - x)}{(b - a)(b - c)} & \text{si } c < x \le b, \\[10pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+\vspace{2mm}
+Ahora obtenemos la función de distribución acumulada $F(x) = \prob{X \le x}$ calculando directamente el área acumulada bajo $f$ mediante triángulos. Como $f(t) = 0$ fuera de $[a, b]$, la acumulada es nula para $x < a$ e igual al área total para $x > b$. Dentro de $[a, b]$, analizamos los dos tramos.
+
+Cuando $a \le x \le c$, la región acumulada desde $a$ hasta un punto cualquiera $x$ forma un triángulo rectángulo de base $x - a$ y altura $f(x) = \frac{2(x - a)}{(b - a)(c - a)}$, como se ilustra en la figura.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Triángulo acumulado desde a hasta x
+    \fill[primary!16] (1.1, 0) -- (1.85, 2.175) -- (1.85, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.5, 0) -- (6.2, 0) node[right] {$t$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.6) node[above] {$f(t)$};
+    % Curva completa de la fdp
+    \draw[very thick, primary] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0);
+    % Líneas guía en x y en c
+    \draw[dashed, primary] (1.85, 0) -- (1.85, 2.175);
+    \draw[dashed, gray!60] (2.1, 0) -- (2.1, 2.9);
+    % Puntos en a y x
+    \fill[primary] (1.1, 0) circle (2pt);
+    \fill[primary] (1.85, 2.175) circle (2pt);
+    % Etiquetas
+    \node[above left=1pt] at (1.85, 2.175) {\footnotesize $f(x)$};
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (1.85, -0.08) {$x$};
+    \node[below] at (2.15, -0.08) {$c$};
+    \node[below] at (4.8, -0.08) {$b$};
+    % Cota de la base x - a
+    \draw[{Stealth}-{Stealth}, primary] (1.1, -0.68) -- (1.85, -0.68) node[midway, below] {\footnotesize $x - a$};
+\end{tikzpicture}
+\end{center}
+
+Calculamos el área de este triángulo para obtener $F(x)$ en este primer tramo,
+\begin{equation*}
+    F(x) = \frac{\text{base} \cdot \text{altura}}{2} = \frac{(x - a) \cdot \dfrac{2(x - a)}{(b - a)(c - a)}}{2} = \frac{(x - a)^2}{(b - a)(c - a)}
+\end{equation*}
+Comprobamos la continuidad evaluando en los extremos del tramo,
+\begin{equation*}
+    F(a) = \frac{(a - a)^2}{(b - a)(c - a)} = 0, \qquad F(c) = \frac{(c - a)^2}{(b - a)(c - a)} = \frac{c - a}{b - a}
+\end{equation*}
+
+Cuando $c < x \le b$, resulta más sencillo usar el complemento $F(x) = 1 - \prob{X > x}$, aprovechando que el área total vale $1$. Como muestra la siguiente figura, la región que queda a la derecha de $x$ dentro de $[x, b]$ forma un único triángulo de base $b - x$ y altura $f(x) = \frac{2(b - x)}{(b - a)(b - c)}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Área acumulada F(x) en azul suave y triángulo restante P(X > x) en verde
+    \fill[primary!8] (1.1, 0) -- (2.1, 2.9) -- (3.3, 1.61) -- (3.3, 0) -- cycle;
+    \fill[secondary!20] (3.3, 0) -- (3.3, 1.61) -- (4.8, 0) -- cycle;
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.5, 0) -- (6.2, 0) node[right] {$t$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.6) node[above] {$f(t)$};
+    % Curva completa de la fdp
+    \draw[very thick, primary] (1.1, 0) -- (2.1, 2.9) -- (4.8, 0);
+    % Líneas guía en c y en x
+    \draw[dashed, gray!60] (2.1, 0) -- (2.1, 2.9);
+    \draw[dashed, secondary] (3.3, 0) -- (3.3, 1.61);
+    % Punto en x
+    \fill[secondary] (3.3, 1.61) circle (2pt);
+    % Etiquetas de regiones
+    \node[primary, align=center] at (2.25, 0.95) {\footnotesize $F(x) =$\\[1pt] \footnotesize $1 - \prob{X > x}$};
+    \node[above right=1pt] at (3.3, 1.61) {\footnotesize $f(x)$};
+    \node[secondary, align=center] (tri2) at (4.9, 1.75) {\footnotesize \textbf{Triángulo}\\[1pt] \footnotesize $\prob{X > x}$};
+    \draw[-{Stealth}, secondary] (tri2) -- (3.95, 0.45);
+    % Etiquetas en el eje horizontal
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (2.1, -0.08) {$c$};
+    \node[below] at (3.3, -0.08) {$x$};
+    \node[below] at (4.8, -0.08) {$b$};
+    % Cota de la base b - x
+    \draw[{Stealth}-{Stealth}, secondary] (3.3, -0.68) -- (4.8, -0.68) node[midway, below] {\footnotesize $b - x$};
+\end{tikzpicture}
+\end{center}
+
+Calculamos el área del triángulo derecho y la restamos de $1$,
+\begin{gather*}
+    \prob{X > x} = \frac{\text{base} \cdot \text{altura}}{2} = \frac{(b - x) \cdot \dfrac{2(b - x)}{(b - a)(b - c)}}{2} = \frac{(b - x)^2}{(b - a)(b - c)} \\[6pt]
+    F(x) = 1 - \frac{(b - x)^2}{(b - a)(b - c)}
+\end{gather*}
+Comprobamos la continuidad evaluando en los extremos del tramo,
+\begin{equation*}
+    F(c) = 1 - \frac{b - c}{b - a} = \frac{c - a}{b - a}, \qquad F(b) = 1 - 0 = 1
+\end{equation*}
+
+Reuniendo todos los tramos, la función de distribución acumulada de $X$ queda definida como
+\begin{equation*}
+    F(x) =
+    \begin{cases}
+        0 & \text{si } x < a, \\[8pt]
+        \dfrac{(x - a)^2}{(b - a)(c - a)} & \text{si } a \le x \le c, \\[12pt]
+        1 - \dfrac{(b - x)^2}{(b - a)(b - c)} & \text{si } c < x \le b, \\[10pt]
+        1 & \text{si } x > b
+    \end{cases}
+\end{equation*}
+
+Finalmente, trazamos la gráfica de $F(x)$. La curva parte en $0$ para $x < a$, crece de manera cuadrática con concavidad hacia arriba en $[a, c]$ hasta alcanzar $\frac{c-a}{b-a}$, continúa creciendo en $[c, b]$ con concavidad hacia abajo hasta llegar a $1$ en $x = b$, y se mantiene constante en $1$ para $x > b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Ejes coordenados
+    \draw[-{Stealth}] (-0.5, 0) -- (6.3, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.35) -- (0, 3.3) node[above] {$F(x)$};
+    % Tramo constante en 0 para x < a
+    \draw[very thick, secondary] (0, 0) -- (1.1, 0);
+    % Parábola cóncava hacia arriba en [a, c] (a=1.1, c=2.1, b=4.8 -> F(c) = 1/3.7 * 2.6 = 0.703 en escala 2.6)
+    \draw[very thick, secondary, domain=1.1:2.1, samples=30] plot (\x, {2.6 * (\x - 1.1)^2 / (3.7 * 1.0)});
+    % Parábola cóncava hacia abajo en [c, b]
+    \draw[very thick, secondary, domain=2.1:4.8, samples=40] plot (\x, {2.6 * (1 - (4.8 - \x)^2 / (3.7 * 2.7))});
+    % Tramo constante en 1 para x > b
+    \draw[very thick, secondary] (4.8, 2.6) -- (5.8, 2.6);
+    % Líneas guía punteadas
+    \draw[dashed, gray!60] (0, 2.6) -- (4.8, 2.6) -- (4.8, 0);
+    \draw[dashed, gray!60] (0, 0.703) -- (2.1, 0.703) -- (2.1, 0);
+    % Puntos clave
+    \fill[secondary] (1.1, 0) circle (2pt);
+    \fill[secondary] (2.1, 0.703) circle (2pt);
+    \fill[secondary] (4.8, 2.6) circle (2pt);
+    % Etiquetas en los ejes
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1.1, -0.08) {$a$};
+    \node[below] at (2.1, -0.08) {$c$};
+    \node[below] at (4.8, -0.08) {$b$};
+    \node[left=3pt] at (0, 0.703) {\footnotesize $\dfrac{c - a}{b - a}$};
+    \node[left=3pt] at (0, 2.6) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{cajaNota}
+\textbf{Nota sobre la distribución.} Esta variable sigue una \textbf{distribución Triangular} continua sobre el intervalo $[a, b]$ con moda en $c$, muy utilizada para modelar tiempos o costos cuando solo se conoce el valor mínimo $a$, el más probable $c$ y el máximo $b$.
+\end{cajaNota}
+
+\conclusion{La fdp tiene altura máxima $\frac{2}{b-a}$ en $x = c$ con dos tramos lineales $\frac{2(x-a)}{(b-a)(c-a)}$ y $\frac{2(b-x)}{(b-a)(b-c)}$, mientras que su fda crece cuadráticamente de $0$ a $1$ pasando por $F(c) = \frac{c-a}{b-a}$.}
+
+\end{document}

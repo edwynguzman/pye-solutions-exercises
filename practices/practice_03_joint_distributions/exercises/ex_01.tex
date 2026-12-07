@@ -1,0 +1,168 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 1 - PRÁCTICA 3: VARIABLES ALEATORIAS CONJUNTAS
+% Ubicación: practices/practice_03_joint_distributions/exercises/ex_01.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 1}
+
+Supóngase que las variables aleatorias $X$ e $Y$ tienen la siguiente fdp conjunta
+\begin{center}
+    \setlength{\tabcolsep}{14pt}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{cccc}
+        \hline
+        $X \backslash Y$ & $0$ & $1$ & $2$ \\
+        \hline
+        $0$ & $0$ & $0$ & $0{,}49$ \\
+        $1$ & $0$ & $0{,}42$ & $0$ \\
+        $2$ & $0{,}09$ & $0$ & $0$ \\
+        \hline
+    \end{tabular}
+\end{center}
+\begin{enumerate}
+    \item[(a)] Halle las fdps marginales de $X$ e $Y$.
+    \item[(b)] Halle sus respectivas Esperanzas y Varianzas.
+    \item[(c)] Verifique si las variables $X$ e $Y$ son independientes.
+    \item[(d)] Calcule $\mathbb{P}(X = 1 \mid Y = 2)$.
+    \item[(e)] Calcule $\mathbb{E}(X(2 - Y))$.
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+\subtituloItem{(a) Funciones de probabilidad marginales de $X$ e $Y$}
+
+Aplicamos la definición de función de probabilidad marginal para variables aleatorias discretas conjuntas,
+\begin{equation*}
+    p_X(a) = \sum_{y \in R_Y} p_{XY}(a, y), \qquad p_Y(b) = \sum_{x \in R_X} p_{XY}(x, b)
+\end{equation*}
+Para obtener la marginal de $X$, dejamos fijo cada valor $a$ y sumamos con respecto a la otra variable $y$, de forma que $y$ es la que varía en cada fila sobre $R_Y = \{0, 1, 2\}$,
+\begin{gather*}
+    p_X(0) = p_{XY}(0, 0) + p_{XY}(0, 1) + p_{XY}(0, 2) = 0 + 0 + 0{,}49 = 0{,}49 \\[4pt]
+    p_X(1) = p_{XY}(1, 0) + p_{XY}(1, 1) + p_{XY}(1, 2) = 0 + 0{,}42 + 0 = 0{,}42 \\[4pt]
+    p_X(2) = p_{XY}(2, 0) + p_{XY}(2, 1) + p_{XY}(2, 2) = 0{,}09 + 0 + 0 = 0{,}09
+\end{gather*}
+Para obtener la marginal de $Y$, dejamos fijo cada valor $b$ y sumamos con respecto a la otra variable $x$, de forma que $x$ es la que varía en cada columna sobre $R_X = \{0, 1, 2\}$,
+\begin{gather*}
+    p_Y(0) = p_{XY}(0, 0) + p_{XY}(1, 0) + p_{XY}(2, 0) = 0 + 0 + 0{,}09 = 0{,}09 \\[4pt]
+    p_Y(1) = p_{XY}(0, 1) + p_{XY}(1, 1) + p_{XY}(2, 1) = 0 + 0{,}42 + 0 = 0{,}42 \\[4pt]
+    p_Y(2) = p_{XY}(0, 2) + p_{XY}(1, 2) + p_{XY}(2, 2) = 0{,}49 + 0 + 0 = 0{,}49
+\end{gather*}
+Comprobamos que ambas marginales son válidas verificando que cada una suma $1$,
+\begin{gather*}
+    \sum_{x \in R_X} p_X(x) = 0{,}49 + 0{,}42 + 0{,}09 = 1 \\[4pt]
+    \sum_{y \in R_Y} p_Y(y) = 0{,}09 + 0{,}42 + 0{,}49 = 1
+\end{gather*}
+y las resumimos en su forma por tramos,
+\begin{equation*}
+    p_X(x) =
+    \begin{cases}
+        0{,}49 & \text{si } x = 0, \\
+        0{,}42 & \text{si } x = 1, \\
+        0{,}09 & \text{si } x = 2, \\
+        0 & \text{en otro caso}
+    \end{cases}
+    \qquad\qquad
+    p_Y(y) =
+    \begin{cases}
+        0{,}09 & \text{si } y = 0, \\
+        0{,}42 & \text{si } y = 1, \\
+        0{,}49 & \text{si } y = 2, \\
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+\begin{cajaNota}
+\textbf{Método práctico a ojo.} En el caso de variables aleatorias conjuntas discretas, también podemos obtener ambas marginales directamente sobre la tabla conjunta sumando los valores de cada fila en una última columna para $p_X(a)$ y sumando los valores de cada columna en una última fila para $p_Y(b)$,
+\par\vspace{2.5mm}
+\begin{center}
+    \setlength{\tabcolsep}{14pt}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{cccc|c}
+        \hline
+        $X \backslash Y$ & $0$ & $1$ & $2$ & $p_X(a)$ \\
+        \hline
+        $0$ & $0$ & $0$ & $0{,}49$ & $0{,}49$ \\
+        $1$ & $0$ & $0{,}42$ & $0$ & $0{,}42$ \\
+        $2$ & $0{,}09$ & $0$ & $0$ & $0{,}09$ \\
+        \hline
+        $p_Y(b)$ & $0{,}09$ & $0{,}42$ & $0{,}49$ & $1$ \\
+        \hline
+    \end{tabular}
+\end{center}
+\end{cajaNota}
+
+\vspace{2mm}
+\subtituloItem{(b) Esperanzas y varianzas de $X$ e $Y$}
+
+Recordamos las definiciones de esperanza matemática y varianza para una variable aleatoria discreta, con $\mu_X = \esp{X}$,
+\begin{equation*}
+    \esp{X} = \sum_{x \in R_X} x\,p_X(x), \qquad \var{X} = \esp{(X - \mu_X)^2} = \esp{X^2} - \left(\esp{X}\right)^2
+\end{equation*}
+Para poder calcular la varianza mediante esta fórmula necesitamos hallar también $\esp{X^2}$, cuya definición es
+\begin{equation*}
+    \esp{X^2} = \sum_{x \in R_X} x^2\,p_X(x)
+\end{equation*}
+Calculamos primero para $X$,
+\begin{align*}
+    \esp{X} &= 0(0{,}49) + 1(0{,}42) + 2(0{,}09) = 0 + 0{,}42 + 0{,}18 = 0{,}6 \\[4pt]
+    \esp{X^2} &= 0^2(0{,}49) + 1^2(0{,}42) + 2^2(0{,}09) = 0 + 0{,}42 + 0{,}36 = 0{,}78 \\[4pt]
+    \var{X} &= 0{,}78 - (0{,}6)^2 = 0{,}78 - 0{,}36 = 0{,}42
+\end{align*}
+Ahora calculamos de manera análoga para $Y$,
+\begin{align*}
+    \esp{Y} &= 0(0{,}09) + 1(0{,}42) + 2(0{,}49) = 0 + 0{,}42 + 0{,}98 = 1{,}4 \\[4pt]
+    \esp{Y^2} &= 0^2(0{,}09) + 1^2(0{,}42) + 2^2(0{,}49) = 0 + 0{,}42 + 1{,}96 = 2{,}38 \\[4pt]
+    \var{Y} &= 2{,}38 - (1{,}4)^2 = 2{,}38 - 1{,}96 = 0{,}42
+\end{align*}
+
+\vspace{2mm}
+\subtituloItem{(c) Verificación de independencia entre $X$ e $Y$}
+
+Aplicamos la definición de independencia para variables aleatorias discretas conjuntas, que exige que la igualdad se cumpla para todo par $(x, y) \in \mathbb{R}^2$,
+\begin{equation*}
+    p_{XY}(x, y) = p_X(x) \, p_Y(y)
+\end{equation*}
+Evaluamos en el punto $(x, y) = (0, 0)$,
+\begin{equation*}
+    p_{XY}(0, 0) = 0, \qquad p_X(0)\,p_Y(0) = (0{,}49)(0{,}09) = 0{,}0441
+\end{equation*}
+Como $0 \ne 0{,}0441$, basta este contraejemplo para concluir que $X$ e $Y$ \textbf{no son independientes}.
+
+\vspace{2mm}
+\subtituloItem{(d) Cálculo de $\probcond{X = 1}{Y = 2}$}
+
+Aplicamos la definición de función de probabilidad condicional de $X$ dado $Y = b$,
+\begin{equation*}
+    p_{X \mid Y = b}(x) = \frac{p_{XY}(x, b)}{p_Y(b)}
+\end{equation*}
+Sustituimos $x = 1$ y $b = 2$ con los valores de la tabla y de la marginal $p_Y(2) = 0{,}49$,
+\begin{equation*}
+    \probcond{X = 1}{Y = 2} = p_{X \mid Y = 2}(1) = \frac{p_{XY}(1, 2)}{p_Y(2)} = \frac{0}{0{,}49} = 0
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(e) Cálculo de $\esp{X(2 - Y)}$}
+
+Aplicamos la definición de esperanza matemática para una función $g(X, Y)$ de dos variables aleatorias discretas conjuntas,
+\begin{equation*}
+    \esp{g(X, Y)} = \sum_{x \in R_X} \sum_{y \in R_Y} g(x, y) \, p_{XY}(x, y)
+\end{equation*}
+Como $X$ e $Y$ no son independientes, no podemos simplificar $\esp{X(2 - Y)}$ separándolo como el producto $\esp{X}\,\esp{2 - Y}$, por lo que calculamos la esperanza directamente usando la fdp conjunta. Además, como la matriz de la tabla conjunta contiene varios ceros, todos los pares donde $p_{XY}(x, y) = 0$ se anulan al multiplicar en la sumatoria y no aportan nada, quedando únicamente los tres pares distintos de cero, $(0, 2)$, $(1, 1)$ y $(2, 0)$,
+\begin{align*}
+    \esp{X(2 - Y)}
+    &= 0(2 - 2)\,p_{XY}(0, 2) + 1(2 - 1)\,p_{XY}(1, 1) + 2(2 - 0)\,p_{XY}(2, 0) \\
+    &= 0(0)(0{,}49) + 1(1)(0{,}42) + 2(2)(0{,}09) \\
+    &= 0 + 0{,}42 + 0{,}36 = 0{,}78
+\end{align*}
+
+\conclusion{Las variables $X$ e $Y$ no son independientes porque dependen entre sí; ambas tienen la misma varianza y la esperanza conjunta $\esp{X(2 - Y)}$ resulta $0{,}78$.}
+
+\end{document}

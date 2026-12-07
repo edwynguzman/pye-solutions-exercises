@@ -1,0 +1,86 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 9 - PRÁCTICA 3: VARIABLES ALEATORIAS CONJUNTAS
+% Ubicación: practices/practice_03_joint_distributions/exercises/ex_09.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\h2{Ejercicio 9}
+
+Se seleccionan al azar y sin reemplazo, dos repuestos para un bolígrafo de una caja que contiene tres repuestos azules, dos rojos y tres verdes. Si $X$ es el número de repuestos azules y $Y$ el número de repuestos rojos que se seleccionan. Encuentre:
+\begin{enumerate}
+    \item[(a)] La función de probabilidad conjunta.
+    \item[(b)] $\mathbb{P}(X + Y \le 1)$.
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+\subtituloItem{(a) Función de probabilidad conjunta de $X$ e $Y$}
+
+En la caja hay un total de $3 + 2 + 3 = 8$ repuestos, divididos en $3$ azules ($A$), $2$ rojos ($R$) y $3$ verdes ($V$), de los cuales extraemos $2$ al azar y \textbf{sin reemplazo}.
+
+Definimos primero cada variable junto con su recorrido. Sea la V.A.
+\begin{equation*}
+    X = \text{``Número de repuestos azules seleccionados''}
+\end{equation*}
+Como extraemos $2$ repuestos en total y en la caja hay $3$ azules disponibles, podemos sacar ninguno, uno o los dos de color azul, así que su recorrido es
+\begin{equation*}
+    R_X = \{0, 1, 2\}
+\end{equation*}
+De forma análoga, sea la V.A.
+\begin{equation*}
+    Y = \text{``Número de repuestos rojos seleccionados''}
+\end{equation*}
+Dado que hay $2$ repuestos rojos en la caja y realizamos $2$ extracciones, también podemos obtener ninguno, uno o ambos rojos, por lo que su recorrido es
+\begin{equation*}
+    R_Y = \{0, 1, 2\}
+\end{equation*}
+Al cruzar $R_X \times R_Y$ obtenemos en principio $3 \cdot 3 = 9$ pares, pero como solo se seleccionan $2$ repuestos en total debe cumplirse $x + y \le 2$, lo que descarta $(1, 2)$, $(2, 1)$ y $(2, 2)$ y deja exactamente $6$ combinaciones posibles $(x, y)$, sabiendo que los repuestos que falten para llegar a $2$ son verdes. Como cada extracción ocurre de forma consecutiva una después de la otra, para hallar la probabilidad de una secuencia multiplicamos la probabilidad de lo que ocurre en el primer intento por la probabilidad de lo que ocurre en el segundo, calculando cada una mediante casos favorables sobre casos totales. Al no haber reemplazo, los casos totales bajan de $8$ en la primera extracción a $7$ en la segunda. Si se extraen consecutivamente dos repuestos del mismo color, los casos favorables de ese color también se reducen en uno para el segundo turno, como en $(V, V)$ donde primero tenemos $\frac{3}{8}$ y luego $\frac{2}{7}$, habiendo además $1$ única secuencia. En cambio, si salen dos colores distintos, como sacar primero uno rojo y luego uno verde en $(R, V)$, al pertenecer a conjuntos distintos los casos favorables del segundo color no se reducen y solo bajan los casos totales a $7$, quedando $\frac{2}{8} \cdot \frac{3}{7}$, con $2$ secuencias posibles según cuál color salga primero, por lo que sumamos ambos órdenes,
+\begin{center}
+    \setlength{\tabcolsep}{12pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{ccc}
+        \hline
+        \textbf{Par $(X, Y)$} & \textbf{Secuencias posibles} & \textbf{Probabilidad $p_{XY}(x, y)$} \\
+        \hline
+        $(0, 0)$ & $(V, V)$ & $\dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{6}{56} = \dfrac{3}{28}$ \\[8pt]
+        $(0, 1)$ & $(R, V),\; (V, R)$ & $\dfrac{2}{8} \cdot \dfrac{3}{7} + \dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{12}{56} = \dfrac{6}{28}$ \\[8pt]
+        $(0, 2)$ & $(R, R)$ & $\dfrac{2}{8} \cdot \dfrac{1}{7} = \dfrac{2}{56} = \dfrac{1}{28}$ \\[8pt]
+        $(1, 0)$ & $(A, V),\; (V, A)$ & $\dfrac{3}{8} \cdot \dfrac{3}{7} + \dfrac{3}{8} \cdot \dfrac{3}{7} = \dfrac{18}{56} = \dfrac{9}{28}$ \\[8pt]
+        $(1, 1)$ & $(A, R),\; (R, A)$ & $\dfrac{3}{8} \cdot \dfrac{2}{7} + \dfrac{2}{8} \cdot \dfrac{3}{7} = \dfrac{12}{56} = \dfrac{6}{28}$ \\[8pt]
+        $(2, 0)$ & $(A, A)$ & $\dfrac{3}{8} \cdot \dfrac{2}{7} = \dfrac{6}{56} = \dfrac{3}{28}$ \\[6pt]
+        \hline
+    \end{tabular}
+\end{center}
+Resumimos la fdp conjunta en la siguiente tabla y verificamos que sus entradas suman $\frac{3 + 6 + 1 + 9 + 6 + 3}{28} = \frac{28}{28} = 1$,
+\begin{center}
+    \setlength{\tabcolsep}{14pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{c|ccc}
+        $X \backslash Y$ & $0$ & $1$ & $2$ \\
+        \hline
+        $0$ & $\dfrac{3}{28}$ & $\dfrac{6}{28}$ & $\dfrac{1}{28}$ \\[8pt]
+        $1$ & $\dfrac{9}{28}$ & $\dfrac{6}{28}$ & $0$ \\[8pt]
+        $2$ & $\dfrac{3}{28}$ & $0$ & $0$
+    \end{tabular}
+\end{center}
+
+\vspace{2mm}
+\subtituloItem{(b) Cálculo de $\prob{X + Y \le 1}$}
+
+Buscamos todos los pares $(x, y)$ posibles tales que $x + y \le 1$, es decir $(0, 0)$, $(1, 0)$ y $(0, 1)$, y sumamos sus probabilidades conjuntas,
+\begin{align*}
+    \prob{X + Y \le 1}
+    &= p_{XY}(0, 0) + p_{XY}(1, 0) + p_{XY}(0, 1) \\
+    &= \frac{3}{28} + \frac{9}{28} + \frac{6}{28} = \frac{18}{28} = \frac{9}{14} \approx 0{,}6429
+\end{align*}
+
+\conclusion{La fdp conjunta queda determinada multiplicando paso a paso las probabilidades de cada extracción sin reemplazo, y la probabilidad de obtener a lo sumo un repuesto azul o rojo es $\prob{X + Y \le 1} = \frac{9}{14} \approx 0{,}6429$.}
+
+\end{document}

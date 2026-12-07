@@ -1,0 +1,239 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 3 - PRÁCTICA 3: VARIABLES ALEATORIAS CONJUNTAS
+% Ubicación: practices/practice_03_joint_distributions/exercises/ex_03.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\clearpage
+\h2{Ejercicio 3}
+
+Se lanza dos veces una moneda. Se definen dos variables aleatorias:
+\begin{align*}
+    W &= \text{``Número de caras en el primer lanzamiento''}, \\
+    H &= \text{``Número total de caras en ambos lanzamientos''}.
+\end{align*}
+Si la moneda no está balanceada y el sello tiene una probabilidad de ocurrencia de $2/3$.
+\begin{enumerate}
+    \item[(a)] Hallar la fdp conjunta de $H$ y $W$.
+    \item[(b)] Hallar la fdp marginal de $H$.
+    \item[(c)] Hallar la fdp marginal de $W$.
+    \item[(d)] Verifique si $W$ y $H$ son independientes.
+    \item[(e)] Hallar la probabilidad de que ocurra al menos una cara en el experimento.
+    \item[(f)] Hallar la esperanza de $H$, dado que resultó cara en el primer lanzamiento.
+    \item[(g)] Hallar la esperanza de $W$, dado que resultó sello en el segundo lanzamiento.
+    \item[(h)] Hallar la esperanza de $W$ y $H$.
+    \item[(i)] Hallar $\mathbb{E}(HW)$.
+    \item[(j)] Hallar $\mathrm{COV}(H, W)$.
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+Denotemos $C$ cuando sale cara y $S$ cuando sale sello. Como $\prob{S} = \frac{2}{3}$, la probabilidad de cara es $\prob{C} = 1 - \frac{2}{3} = \frac{1}{3}$. Los dos lanzamientos son independientes entre sí.
+
+\vspace{2mm}
+\subtituloItem{(a) Función de probabilidad conjunta de $H$ y $W$}
+
+En cada lanzamiento hay $2$ resultados posibles, por lo que el espacio muestral consta de $2 \cdot 2 = 4$ pares ordenados $(l_1, l_2)$ en $\espacioMuestral = \{(S, S), (S, C), (C, S), (C, C)\}$. Como $W$ cuenta las caras del primer lanzamiento y $H$ el total de caras en los dos lanzamientos, sus recorridos son
+\begin{equation*}
+    R_W = \{0, 1\}, \qquad R_H = \{0, 1, 2\}
+\end{equation*}
+En la siguiente tabla listamos cada par $(H, W)$ posible, donde la primera coordenada $h$ indica el total de caras y la segunda coordenada $w$ indica las caras en el primer lanzamiento, junto con el resultado $(l_1, l_2)$ que lo produce y su probabilidad calculada por independencia entre lanzamientos,
+\begin{center}
+    \setlength{\tabcolsep}{14pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{ccc}
+        \hline
+        Par $(H, W)$ & Resultado $(l_1, l_2)$ & Probabilidad $p_{HW}(h, w)$ \\
+        \hline
+        $(0, 0)$ & $(S, S)$ & $\dfrac{2}{3}\cdot\dfrac{2}{3} = \dfrac{4}{9}$ \\[8pt]
+        $(1, 0)$ & $(S, C)$ & $\dfrac{2}{3}\cdot\dfrac{1}{3} = \dfrac{2}{9}$ \\[8pt]
+        $(1, 1)$ & $(C, S)$ & $\dfrac{1}{3}\cdot\dfrac{2}{3} = \dfrac{2}{9}$ \\[8pt]
+        $(2, 1)$ & $(C, C)$ & $\dfrac{1}{3}\cdot\dfrac{1}{3} = \dfrac{1}{9}$ \\[6pt]
+        \hline
+    \end{tabular}
+\end{center}
+Los demás pares de $R_H \times R_W$ que no corresponden a ningún resultado posible, $(0, 1)$ y $(2, 0)$, tienen probabilidad $0$. Resumimos la fdp conjunta en una tabla de doble entrada,
+\begin{center}
+    \setlength{\tabcolsep}{16pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{c|cc}
+        $H \backslash W$ & $0$ & $1$ \\
+        \hline
+        $0$ & $\dfrac{4}{9}$ & $0$ \\[8pt]
+        $1$ & $\dfrac{2}{9}$ & $\dfrac{2}{9}$ \\[8pt]
+        $2$ & $0$ & $\dfrac{1}{9}$ \\[4pt]
+    \end{tabular}
+\end{center}
+Verificamos que la suma es $\frac{4 + 2 + 2 + 1}{9} = \frac{9}{9} = 1$.
+
+\vspace{2mm}
+\subtituloItem{(b) Función de probabilidad marginal de $H$}
+
+Para hallar la marginal de $H$, fijamos cada valor $a$ y sumamos con respecto a la otra variable $w$, que es la que varía en cada fila sobre $R_W = \{0, 1\}$,
+\begin{equation*}
+    p_H(a) = \sum_{w \in R_W} p_{HW}(a, w)
+\end{equation*}
+\begin{gather*}
+    p_H(0) = p_{HW}(0, 0) + p_{HW}(0, 1) = \frac{4}{9} + 0 = \frac{4}{9} \\[4pt]
+    p_H(1) = p_{HW}(1, 0) + p_{HW}(1, 1) = \frac{2}{9} + \frac{2}{9} = \frac{4}{9} \\[4pt]
+    p_H(2) = p_{HW}(2, 0) + p_{HW}(2, 1) = 0 + \frac{1}{9} = \frac{1}{9}
+\end{gather*}
+La fdp marginal de $H$ queda definida como
+\begin{equation*}
+    p_H(h) =
+    \begin{cases}
+        \dfrac{4}{9} & \text{si } h \in \{0, 1\}, \\[8pt]
+        \dfrac{1}{9} & \text{si } h = 2, \\[8pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(c) Función de probabilidad marginal de $W$}
+
+Para hallar la marginal de $W$, fijamos cada valor $b$ y sumamos con respecto a la otra variable $h$, que es la que varía en cada columna sobre $R_H = \{0, 1, 2\}$,
+\begin{equation*}
+    p_W(b) = \sum_{h \in R_H} p_{HW}(h, b)
+\end{equation*}
+\begin{gather*}
+    p_W(0) = p_{HW}(0, 0) + p_{HW}(1, 0) + p_{HW}(2, 0) = \frac{4}{9} + \frac{2}{9} + 0 = \frac{6}{9} = \frac{2}{3} \\[4pt]
+    p_W(1) = p_{HW}(0, 1) + p_{HW}(1, 1) + p_{HW}(2, 1) = 0 + \frac{2}{9} + \frac{1}{9} = \frac{3}{9} = \frac{1}{3}
+\end{gather*}
+La fdp marginal de $W$ queda definida como
+\begin{equation*}
+    p_W(w) =
+    \begin{cases}
+        \dfrac{2}{3} & \text{si } w = 0, \\[8pt]
+        \dfrac{1}{3} & \text{si } w = 1, \\[8pt]
+        0 & \text{en otro caso}
+    \end{cases}
+\end{equation*}
+\begin{cajaNota}
+\textbf{Método práctico a ojo.} En el caso de variables aleatorias conjuntas discretas, también podemos obtener ambas marginales directamente sobre la tabla conjunta sumando los valores de cada fila en una última columna para $p_H(a)$ y sumando los valores de cada columna en una última fila para $p_W(b)$,
+\par\vspace{2.5mm}
+\begin{center}
+    \setlength{\tabcolsep}{16pt}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{c|cc|c}
+        $H \backslash W$ & $0$ & $1$ & $p_H(a)$ \\
+        \hline
+        $0$ & $\dfrac{4}{9}$ & $0$ & $\dfrac{4}{9}$ \\[8pt]
+        $1$ & $\dfrac{2}{9}$ & $\dfrac{2}{9}$ & $\dfrac{4}{9}$ \\[8pt]
+        $2$ & $0$ & $\dfrac{1}{9}$ & $\dfrac{1}{9}$ \\[8pt]
+        \hline
+        $p_W(b)$ & $\dfrac{2}{3}$ & $\dfrac{1}{3}$ & $1$
+    \end{tabular}
+\end{center}
+\end{cajaNota}
+
+\vspace{2mm}
+\subtituloItem{(d) Verificación de independencia entre $W$ y $H$}
+
+Aplicamos la definición de independencia, $p_{HW}(h, w) = p_H(h)\,p_W(w)$ para todo $(h, w) \in \mathbb{R}^2$. Evaluando en $(h, w) = (0, 1)$,
+\begin{equation*}
+    p_{HW}(0, 1) = 0, \qquad p_H(0)\,p_W(1) = \frac{4}{9} \cdot \frac{1}{3} = \frac{4}{27}
+\end{equation*}
+Como $0 \ne \frac{4}{27}$, $W$ y $H$ \textbf{no son independientes}.
+
+\vspace{2mm}
+\subtituloItem{(e) Probabilidad de que ocurra al menos una cara}
+
+Que ocurra al menos una cara equivale al evento $H \ge 1$. Usando la marginal de $H$,
+\begin{equation*}
+    \prob{H \ge 1} = 1 - \prob{H = 0} = 1 - \frac{4}{9} = \frac{5}{9}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(f) Esperanza de $H$ dado que resultó cara en el primer lanzamiento}
+
+Que resulte cara en el primer lanzamiento equivale al evento $W = 1$. Aplicamos la definición de esperanza matemática condicional,
+\begin{equation*}
+    \espcond{H}{W = 1} = \sum_{h \in R_H} h \, p_{H \mid W = 1}(h)
+\end{equation*}
+donde la fdp condicional de $H$ dado $W = 1$ se define como
+\begin{equation*}
+    p_{H \mid W = 1}(h) = \frac{p_{HW}(h, 1)}{p_W(1)}
+\end{equation*}
+Evaluando cada valor de $h \in \{0, 1, 2\}$ con $p_W(1) = \frac{1}{3}$,
+\begin{gather*}
+    p_{H \mid W = 1}(0) = \frac{p_{HW}(0, 1)}{p_W(1)} = \frac{0}{1/3} = 0 \\[4pt]
+    p_{H \mid W = 1}(1) = \frac{p_{HW}(1, 1)}{p_W(1)} = \frac{2/9}{1/3} = \frac{2}{3} \\[4pt]
+    p_{H \mid W = 1}(2) = \frac{p_{HW}(2, 1)}{p_W(1)} = \frac{1/9}{1/3} = \frac{1}{3}
+\end{gather*}
+Sustituyendo en la fórmula de esperanza condicional obtenemos
+\begin{equation*}
+    \espcond{H}{W = 1} = 0(0) + 1\left(\frac{2}{3}\right) + 2\left(\frac{1}{3}\right) = \frac{2}{3} + \frac{2}{3} = \frac{4}{3}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(g) Esperanza de $W$ dado que resultó sello en el segundo lanzamiento}
+
+Definimos el evento dado en su propia expresión,
+\begin{equation*}
+    B = \text{``Resultó sello en el segundo lanzamiento''}
+\end{equation*}
+Queremos hallar la esperanza condicional de $W$ dado $B$,
+\begin{equation*}
+    \espcond{W}{B} = \sum_{w \in R_W} w \, \probcond{W = w}{B}
+\end{equation*}
+donde cada probabilidad condicional se calcula como
+\begin{equation*}
+    \probcond{W = w}{B} = \frac{\prob{\{W = w\} \cap B}}{\prob{B}}
+\end{equation*}
+Para poder sustituir en esta suma, primero hallamos cuánto vale $\prob{B}$. Notemos que el evento $B$ agrupa simplemente las secuencias donde sale sello en el segundo intento, es decir, $(S, S)$ que corresponde a $(H = 0, W = 0)$ y $(C, S)$ que corresponde a $(H = 1, W = 1)$, así que sumamos sus probabilidades de la tabla,
+\begin{equation*}
+    \prob{B} = p_{HW}(0, 0) + p_{HW}(1, 1) = \frac{4}{9} + \frac{2}{9} = \frac{6}{9} = \frac{2}{3}
+\end{equation*}
+Ya con $\prob{B}$, evaluamos cada valor de $W$. Si sale $W = 0$ junto con sello en el segundo lanzamiento ocurrió $(S, S)$, cuya probabilidad en la tabla es $p_{HW}(0, 0)$, mientras que si sale $W = 1$ junto con sello en el segundo lanzamiento ocurrió $(C, S)$, cuya probabilidad es $p_{HW}(1, 1)$,
+\begin{align*}
+    \probcond{W = 0}{B} &= \frac{p_{HW}(0, 0)}{\prob{B}} = \frac{4/9}{2/3} = \frac{2}{3} \\[4pt]
+    \probcond{W = 1}{B} &= \frac{p_{HW}(1, 1)}{\prob{B}} = \frac{2/9}{2/3} = \frac{1}{3}
+\end{align*}
+Por último, sustituimos ambos resultados en la esperanza condicional,
+\begin{equation*}
+    \espcond{W}{B} = 0\left(\frac{2}{3}\right) + 1\left(\frac{1}{3}\right) = \frac{1}{3}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(h) Esperanza de $W$ y de $H$}
+
+Aplicamos la definición de esperanza para cada variable marginal,
+\begin{align*}
+    \esp{W} &= 0\left(\frac{2}{3}\right) + 1\left(\frac{1}{3}\right) = \frac{1}{3} \\[4pt]
+    \esp{H} &= 0\left(\frac{4}{9}\right) + 1\left(\frac{4}{9}\right) + 2\left(\frac{1}{9}\right) = \frac{4}{9} + \frac{2}{9} = \frac{6}{9} = \frac{2}{3}
+\end{align*}
+
+\vspace{2mm}
+\subtituloItem{(i) Esperanza del producto $\esp{HW}$}
+
+Aplicamos la definición de esperanza del producto recorriendo todos los pares $(h, w)$ de la tabla conjunta,
+\begin{align*}
+    \esp{HW} &= \sum_{h \in R_H} \sum_{w \in R_W} h w \, p_{HW}(h, w) \\[4pt]
+    &= 0(0)\,p_{HW}(0, 0) + 0(1)\,p_{HW}(0, 1) + 1(0)\,p_{HW}(1, 0) \\
+    &\quad + 1(1)\,p_{HW}(1, 1) + 2(0)\,p_{HW}(2, 0) + 2(1)\,p_{HW}(2, 1) \\[4pt]
+    &= 0 + 0 + 0 + 1(1)\left(\frac{2}{9}\right) + 0 + 2(1)\left(\frac{1}{9}\right) \\[4pt]
+    &= \frac{2}{9} + \frac{2}{9} = \frac{4}{9}
+\end{align*}
+
+\vspace{2mm}
+\subtituloItem{(j) Covarianza $\cov{H}{W}$}
+
+Aplicamos la fórmula de cálculo de la covarianza,
+\begin{equation*}
+    \cov{H}{W} = \esp{HW} - \esp{H}\esp{W}
+\end{equation*}
+Sustituimos los resultados obtenidos en los apartados **(h)** e **(i)**,
+\begin{equation*}
+    \cov{H}{W} = \frac{4}{9} - \left(\frac{2}{3}\right)\left(\frac{1}{3}\right) = \frac{4}{9} - \frac{2}{9} = \frac{2}{9}
+\end{equation*}
+
+\conclusion{El resultado del primer lanzamiento $W$ y el total de caras $H$ no son independientes y tienen covarianza positiva $\frac{2}{9}$, pues obtener cara al inicio aumenta la cantidad esperada total de caras.}
+
+\end{document}

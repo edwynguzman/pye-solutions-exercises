@@ -1,0 +1,321 @@
+% !TEX root = ../../../practices.tex
+% ==============================================================================
+% EJERCICIO 10 - PRÁCTICA 3: VARIABLES ALEATORIAS CONJUNTAS
+% Ubicación: practices/practice_03_joint_distributions/exercises/ex_10.tex
+% ==============================================================================
+\IfFileExists{practices.tex}{%
+    \documentclass[practices.tex]{subfiles}%
+}{%
+    \documentclass[../../../practices.tex]{subfiles}%
+}
+
+\begin{document}
+
+\clearpage
+\h2{Ejercicio 10}
+
+Sean $X$ e $Y$ dos variables aleatorias continuas con función de densidad de probabilidad conjunta dada por
+\begin{equation*}
+    f(x, y) =
+    \begin{cases}
+        \dfrac{3x(2x + y)}{7} & \text{si } 0 < x < 1,\; 0 < y < 2, \\[10pt]
+        0 & \text{Caso Contrario}
+    \end{cases}
+\end{equation*}
+\begin{enumerate}
+    \item[(a)] Verifique que la función anterior es efectivamente una distribución conjunta.
+    \item[(b)] Encuentre la función de densidad marginal para $X$.
+    \item[(c)] Encuentre la función de densidad marginal para $Y$.
+    \item[(d)] Halle $\mathbb{P}(X < 1/2, \, Y < 1/2)$.
+    \item[(e)] Halle $\mathbb{P}(X > Y)$.
+    \item[(f)] Halle $\mathbb{P}(X = Y)$.
+\end{enumerate}
+
+\h3{Desarrollo y respuesta}
+
+\subtituloItem{(a) Verificación de validez como fdp conjunta}
+
+Por definición, una función $f_{XY}(x, y)$ es una fdp conjunta continua válida si cumple dos condiciones,
+\begin{equation*}
+    f_{XY}(x, y) \ge 0 \quad \forall (x, y) \in \mathbb{R}^2, \qquad \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} f_{XY}(x, y)\,dy\,dx = 1
+\end{equation*}
+Dentro del rectángulo $0 < x < 1$ y $0 < y < 2$, tanto $x$ como $y$ son positivos, así que $\frac{3x(2x + y)}{7} > 0$, y fuera de ese rectángulo la función vale $0$, por lo que la primera condición se cumple en todo $\mathbb{R}^2$.
+
+En $\mathbb{R}^3$, esta función representa una superficie curva cuya altura $z = f_{XY}(x, y)$ se levanta por encima de la base rectangular $(0, 1) \times (0, 2)$ en el plano $xy$. Verificar que la integral doble vale $1$ significa comprobar que el volumen total encerrado debajo de esa superficie es igual a $1$.
+
+\begin{center}
+\begin{tikzpicture}[x={(-1.25cm,-0.70cm)}, y={(1.25cm,0cm)}, z={(0cm,1.15cm)}]
+    % Base rectangular en z = 0
+    \fill[primary!10] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    % Cara frontal en x = 1
+    \fill[primary!14] (1, 0, 0) -- (1, 2, 0) -- (1, 2, {12/7}) -- (1, 0, {6/7}) -- cycle;
+    % Ejes coordenados en R3
+    \draw[-{Stealth}] (0, 0, 0) -- (1.45, 0, 0) node[below left] {$x$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 2.55, 0) node[right] {$y$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 0, 2.15) node[above] {$z$};
+    % Bordes de la base
+    \draw[thick, primary] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    % Aristas verticales y curvas de la superficie z = 3x(2x+y)/7
+    \draw[thick, primary] (1, 0, 0) -- (1, 0, {6/7});
+    \draw[thick, primary] (1, 2, 0) -- (1, 2, {12/7});
+    \draw[thick, primary, smooth, samples=25, domain=0:1] plot (\x, 0, {3*\x*(2*\x)/7});
+    \draw[thick, primary, smooth, samples=25, domain=0:1] plot (\x, 2, {3*\x*(2*\x + 2)/7});
+    \draw[thick, primary] (1, 0, {6/7}) -- (1, 2, {12/7});
+    % Etiquetas
+    \node[left] at (1, 0, 0) {$1$};
+    \node[below] at (0, 2, 0) {$2$};
+    \node[above right] at (1, 2, {12/7}) {\scriptsize $z = f_{XY}(x, y)$};
+\end{tikzpicture}
+\end{center}
+
+Para plantear los límites de integración, observamos que fuera del rectángulo $(0, 1) \times (0, 2)$ la función es $0$ y no aporta nada a la integral. Por eso, la integral desde $-\infty$ hasta $+\infty$ se reduce directamente a los límites de la base, donde $x$ varía de $0$ a $1$ e $y$ varía de $0$ a $2$,
+\begin{align*}
+    \int_{0}^{1} \int_{0}^{2} \frac{3x(2x + y)}{7}\,dy\,dx
+    &= \frac{1}{7} \int_{0}^{1} \left[\int_{0}^{2} \left(6x^2 + 3xy\right)dy\right] dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left. \left(6x^2 y + 3x\frac{y^2}{2}\right) \right|_{y=0}^{y=2} dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left[ \left(6x^2(2) + \frac{3}{2}x(2)^2\right) - \left(6x^2(0) + \frac{3}{2}x(0)^2\right) \right] dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left(12x^2 + \frac{12}{2}x - 0\right) dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left(12x^2 + 6x\right) dx \\
+    &= \frac{1}{7} \left. \left(12\frac{x^3}{3} + 6\frac{x^2}{2}\right) \right|_{0}^{1} \\
+    &= \frac{1}{7} \left. \left(4x^3 + 3x^2\right) \right|_{0}^{1} \\
+    &= \frac{1}{7} \left[ \left(4(1)^3 + 3(1)^2\right) - \left(4(0)^3 + 3(0)^2\right) \right] \\
+    &= \frac{1}{7}\left(4 + 3 - 0\right) = \frac{7}{7} = 1
+\end{align*}
+Al cumplirse ambas condiciones, la función es efectivamente una fdp conjunta válida.
+
+\vspace{2mm}
+\subtituloItem{(b) Función de densidad marginal de $X$}
+
+Aplicamos la definición de fdp marginal continua para $X$,
+\begin{equation*}
+    f_X(a) = \int_{-\infty}^{+\infty} f_{XY}(a, y)\,dy
+\end{equation*}
+Para determinar el intervalo de integración cuando fijamos un valor $a$ entre $0$ y $1$, nos preguntamos qué valores puede tomar $y$ sin salirse del rectángulo donde la función es distinta de cero. Como el ancho en $y$ siempre va de $0$ a $2$ sin importar cuánto valga $a$, integramos $y$ de $0$ a $2$. Geométricamente en $\mathbb{R}^3$, esto equivale a tomar una rebanada o capa vertical fija en $x = a$ y calcular su área,
+\begin{align*}
+    f_X(a)
+    &= \int_{0}^{2} \frac{6a^2 + 3ay}{7}\,dy \\
+    &= \frac{1}{7} \int_{0}^{2} \left(6a^2 + 3ay\right)dy \\
+    &= \frac{1}{7} \left. \left(6a^2 y + 3a\frac{y^2}{2}\right) \right|_{0}^{2} \\
+    &= \frac{1}{7} \left[ \left(6a^2(2) + \frac{3}{2}a(2)^2\right) - \left(6a^2(0) + \frac{3}{2}a(0)^2\right) \right] \\
+    &= \frac{1}{7}\left(12a^2 + \frac{12}{2}a - 0\right) \\[4pt]
+    &= \frac{12a^2 + 6a}{7}
+\end{align*}
+Por tanto, la marginal de $X$ queda definida como
+\begin{equation*}
+    f_X(x) =
+    \begin{cases}
+        \dfrac{12x^2 + 6x}{7} & \text{si } 0 < x < 1, \\[10pt]
+        0 & \text{Caso Contrario}
+    \end{cases}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(c) Función de densidad marginal de $Y$}
+
+Aplicamos la definición de fdp marginal continua para $Y$,
+\begin{equation*}
+    f_Y(b) = \int_{-\infty}^{+\infty} f_{XY}(x, b)\,dx
+\end{equation*}
+De forma similar, fijamos un valor $b$ entre $0$ y $2$ y miramos en qué intervalo se mueve $x$ dentro del rectángulo donde la función es no nula. Como $x$ siempre va de $0$ a $1$, el intervalo de integración es de $0$ a $1$,
+\begin{align*}
+    f_Y(b)
+    &= \int_{0}^{1} \frac{6x^2 + 3xb}{7}\,dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left(6x^2 + 3xb\right)dx \\
+    &= \frac{1}{7} \left. \left(6\frac{x^3}{3} + 3b\frac{x^2}{2}\right) \right|_{0}^{1} \\
+    &= \frac{1}{7} \left. \left(2x^3 + \frac{3}{2}x^2 b\right) \right|_{0}^{1} \\
+    &= \frac{1}{7} \left[ \left(2(1)^3 + \frac{3}{2}(1)^2 b\right) - \left(2(0)^3 + \frac{3}{2}(0)^2 b\right) \right] \\
+    &= \frac{1}{7}\left(2 + \frac{3}{2}b - 0\right) \\[4pt]
+    &= \frac{1}{7}\left(\frac{4 + 3b}{2}\right) = \frac{4 + 3b}{14}
+\end{align*}
+Por tanto, la marginal de $Y$ queda definida como
+\begin{equation*}
+    f_Y(y) =
+    \begin{cases}
+        \dfrac{4 + 3y}{14} & \text{si } 0 < y < 2, \\[10pt]
+        0 & \text{Caso Contrario}
+    \end{cases}
+\end{equation*}
+
+\vspace{2mm}
+\subtituloItem{(d) Cálculo de $\prob{X < 1/2, \, Y < 1/2}$}
+
+Recordamos la definición de la función de distribución acumulada conjunta,
+\begin{equation*}
+    F_{XY}(x, y) = \prob{X \le x, \, Y \le y} = \int_{-\infty}^{x} \int_{-\infty}^{y} f_{XY}(u, v)\,dv\,du
+\end{equation*}
+Como $X$ e $Y$ son variables continuas, incluir o no el signo igual no cambia el resultado y se cumple $\prob{X < 1/2, \, Y < 1/2} = F_{XY}(1/2, 1/2)$. La propia definición ya nos indica directamente cómo plantear la integral hasta $1/2$, pero también podemos visualizar la región de integración en $\mathbb{R}^3$ y en el plano $xy$.
+
+\begin{center}
+\begin{minipage}{0.50\textwidth}
+\centering
+\begin{tikzpicture}[x={(-1.25cm,-0.70cm)}, y={(1.25cm,0cm)}, z={(0cm,1.15cm)}]
+    % Base completa
+    \fill[primary!8] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    % Base del subrectángulo E en z = 0
+    \fill[secondary!25] (0, 0, 0) -- (0.5, 0, 0) -- (0.5, 0.5, 0) -- (0, 0.5, 0) -- cycle;
+    % Capa recortada en R3 sobre E
+    \fill[secondary!30] (0.5, 0, 0) -- (0.5, 0.5, 0) -- (0.5, 0.5, {2.25/7}) -- (0.5, 0, {1.5/7}) -- cycle;
+    % Ejes
+    \draw[-{Stealth}] (0, 0, 0) -- (1.45, 0, 0) node[below left] {$x$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 2.5, 0) node[right] {$y$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 0, 2.1) node[above] {$z$};
+    % Superficie completa en tenue
+    \draw[primary!60] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    \draw[primary!60] (1, 0, 0) -- (1, 0, {6/7}) -- (1, 2, {12/7}) -- (1, 2, 0);
+    \draw[primary!60, smooth, samples=20, domain=0:1] plot (\x, 0, {3*\x*(2*\x)/7});
+    \draw[primary!60, smooth, samples=20, domain=0:1] plot (\x, 2, {3*\x*(2*\x + 2)/7});
+    % Bordes de la capa sobre E
+    \draw[thick, secondary] (0, 0, 0) -- (0.5, 0, 0) -- (0.5, 0.5, 0) -- (0, 0.5, 0) -- cycle;
+    \draw[thick, secondary] (0.5, 0, 0) -- (0.5, 0, {1.5/7});
+    \draw[thick, secondary] (0.5, 0.5, 0) -- (0.5, 0.5, {2.25/7});
+    \draw[thick, secondary] (0.5, 0, {1.5/7}) -- (0.5, 0.5, {2.25/7});
+    \draw[thick, secondary, smooth, samples=15, domain=0:0.5] plot (\x, 0, {3*\x*(2*\x)/7});
+    \draw[thick, secondary, smooth, samples=15, domain=0:0.5] plot (\x, 0.5, {3*\x*(2*\x + 0.5)/7});
+    % Etiquetas sin solapamiento
+    \node[left] at (0.5, 0, 0) {\scriptsize $\frac{1}{2}$};
+    \node[below] at (0, 0.5, 0) {\scriptsize $\frac{1}{2}$};
+\end{tikzpicture}
+\par\vspace{1mm}
+{\scriptsize \tikz[baseline=-0.5ex]{\fill[secondary!30, draw=secondary, thick] (0,0) rectangle (0.25,0.18);} Capa sobre $E$}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+    % Región completa en R2 (0,1) x (0,2)
+    \fill[primary!6] (0, 0) rectangle (2, 4);
+    % Región E: 0 < x < 1/2, 0 < y < 1/2
+    \fill[secondary!26] (0, 0) rectangle (1, 1);
+    % Ejes
+    \draw[-{Stealth}] (-0.25, 0) -- (2.5, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.25) -- (0, 4.35) node[above] {$y$};
+    % Bordes
+    \draw[thick, primary] (0, 0) rectangle (2, 4);
+    \draw[thick, secondary] (0, 0) rectangle (1, 1);
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (1, -0.05) {$\frac{1}{2}$};
+    \node[below] at (2, -0.05) {$1$};
+    \node[left] at (-0.05, 1) {$\frac{1}{2}$};
+    \node[left] at (-0.05, 4) {$2$};
+    \node[secondary] at (0.5, 0.5) {\scriptsize $E$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+Al observar las gráficas, vemos que al cruzar $u < 1/2$ y $v < 1/2$ con la región $0 < u < 1$ y $0 < v < 2$ donde la densidad es distinta de cero, el recorrido se recorta de $0$ a $1/2$ en ambos ejes formando la base cuadrada $E$ en el plano $xy$. En $\mathbb{R}^3$, esto representa el volumen de la capa que se levanta sobre $E$ hasta tocar la superficie $z = f_{XY}(x, y)$, por lo que integramos con límites constantes de $0$ a $1/2$ en ambas variables,
+\begin{align*}
+    \prob{X < \frac{1}{2}, \, Y < \frac{1}{2}}
+    &= \int_{0}^{1/2} \int_{0}^{1/2} \frac{6x^2 + 3xy}{7}\,dy\,dx \\
+    &= \frac{1}{7} \int_{0}^{1/2} \left[\int_{0}^{1/2} \left(6x^2 + 3xy\right)dy\right] dx \\
+    &= \frac{1}{7} \int_{0}^{1/2} \left. \left(6x^2 y + 3x\frac{y^2}{2}\right) \right|_{y=0}^{y=1/2} dx \\
+    &= \frac{1}{7} \int_{0}^{1/2} \left[ \left(6x^2\left(\frac{1}{2}\right) + \frac{3}{2}x\left(\frac{1}{2}\right)^2\right) - \left(6x^2(0) + \frac{3}{2}x(0)^2\right) \right] dx \\
+    &= \frac{1}{7} \int_{0}^{1/2} \left(3x^2 + \frac{3}{8}x - 0\right) dx \\
+    &= \frac{1}{7} \left. \left(3\frac{x^3}{3} + \frac{3}{8}\cdot\frac{x^2}{2}\right) \right|_{0}^{1/2} \\
+    &= \frac{1}{7} \left. \left(x^3 + \frac{3}{16}x^2\right) \right|_{0}^{1/2} \\
+    &= \frac{1}{7} \left[ \left(\left(\frac{1}{2}\right)^3 + \frac{3}{16}\left(\frac{1}{2}\right)^2\right) - \left(0^3 + \frac{3}{16}(0)^2\right) \right] \\
+    &= \frac{1}{7}\left(\frac{1}{8} + \frac{3}{16}\cdot\frac{1}{4} - 0\right) \\
+    &= \frac{1}{7}\left(\frac{1}{8} + \frac{3}{64}\right) = \frac{1}{7}\left(\frac{8 + 3}{64}\right) = \frac{1}{7}\left(\frac{11}{64}\right) = \frac{11}{448} \approx 0{,}02455
+\end{align*}
+
+\vspace{2mm}
+\subtituloItem{(e) Cálculo de $\prob{X > Y}$}
+
+Reescribimos la condición $X > Y$ como $y < x$ y la dibujamos dentro del rectángulo donde la función es no nula, es decir $0 < x < 1$ y $0 < y < 2$. Al trazar la recta frontera $y = x$, que une $(0, 0)$ con $(1, 1)$, la región donde $y < x$ corresponde al triángulo situado por debajo de esa recta. En $\mathbb{R}^3$, la probabilidad buscada es el volumen de la cuña o capa que se levanta sobre esa base triangular hasta tocar la superficie $z = f_{XY}(x, y)$.
+
+\begin{center}
+\begin{minipage}{0.50\textwidth}
+\centering
+\begin{tikzpicture}[x={(-1.25cm,-0.70cm)}, y={(1.25cm,0cm)}, z={(0cm,1.15cm)}]
+    % Base completa
+    \fill[primary!8] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    % Base triangular y < x en z = 0
+    \fill[secondary!25] (0, 0, 0) -- (1, 0, 0) -- (1, 1, 0) -- cycle;
+    % Cara frontal de la cuña en x = 1, y de 0 a 1
+    \fill[secondary!30] (1, 0, 0) -- (1, 1, 0) -- (1, 1, {9/7}) -- (1, 0, {6/7}) -- cycle;
+    % Ejes
+    \draw[-{Stealth}] (0, 0, 0) -- (1.45, 0, 0) node[below left] {$x$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 2.5, 0) node[right] {$y$};
+    \draw[-{Stealth}] (0, 0, 0) -- (0, 0, 2.1) node[above] {$z$};
+    % Superficie completa en tenue
+    \draw[primary!60] (0, 0, 0) -- (1, 0, 0) -- (1, 2, 0) -- (0, 2, 0) -- cycle;
+    \draw[primary!60] (1, 0, 0) -- (1, 0, {6/7}) -- (1, 2, {12/7}) -- (1, 2, 0);
+    \draw[primary!60, smooth, samples=20, domain=0:1] plot (\x, 0, {3*\x*(2*\x)/7});
+    \draw[primary!60, smooth, samples=20, domain=0:1] plot (\x, 2, {3*\x*(2*\x + 2)/7});
+    % Bordes de la capa sobre el triángulo
+    \draw[thick, secondary] (0, 0, 0) -- (1, 0, 0) -- (1, 1, 0) -- cycle;
+    \draw[thick, secondary] (1, 0, 0) -- (1, 0, {6/7});
+    \draw[thick, secondary] (1, 1, 0) -- (1, 1, {9/7});
+    \draw[thick, secondary] (1, 0, {6/7}) -- (1, 1, {9/7});
+    \draw[thick, secondary, smooth, samples=20, domain=0:1] plot (\x, 0, {3*\x*(2*\x)/7});
+    \draw[thick, secondary, smooth, samples=20, domain=0:1] plot (\x, \x, {3*\x*(2*\x + \x)/7});
+    % Etiquetas sin solapamiento
+    \node[left] at (1, 0, 0) {\scriptsize $1$};
+    \node[below] at (0, 1, 0) {\scriptsize $1$};
+\end{tikzpicture}
+\par\vspace{1mm}
+{\scriptsize \tikz[baseline=-0.5ex]{\fill[secondary!30, draw=secondary, thick] (0,0) rectangle (0.25,0.18);} Capa sobre $y < x$}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+    % Región completa en R2
+    \fill[primary!6] (0, 0) rectangle (2, 4);
+    % Triángulo y < x
+    \fill[secondary!26] (0, 0) -- (2, 0) -- (2, 2) -- cycle;
+    % Ejes
+    \draw[-{Stealth}] (-0.25, 0) -- (2.5, 0) node[right] {$x$};
+    \draw[-{Stealth}] (0, -0.25) -- (0, 4.35) node[above] {$y$};
+    % Bordes y recta y = x
+    \draw[thick, primary] (0, 0) rectangle (2, 4);
+    \draw[thick, secondary] (0, 0) -- (2, 2);
+    \draw[dashed, gray!70] (0, 2) -- (2, 2);
+    % Flecha vertical de barrido para mostrar los límites de y
+    \draw[-{Stealth}, thick, secondary!90] (0.8, 0) -- (0.8, 0.8);
+    \node[below left] at (0, 0) {$0$};
+    \node[below] at (2, -0.05) {$1$};
+    \node[left] at (-0.05, 2) {$1$};
+    \node[left] at (-0.05, 4) {$2$};
+    \node[secondary] at (1.55, 0.42) {\scriptsize $y < x$};
+    \node[secondary, above left] at (1.15, 1.15) {\scriptsize $y = x$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+Con el dibujo a la vista, determinamos los límites de integración eligiendo primero el orden $dy\,dx$, integrando primero respecto a $y$. Al trazar la flecha vertical dentro del triángulo sombreado, vemos que siempre entra por el borde inferior $y = 0$ y sale al chocar con la recta diagonal $y = x$, por lo que el primer intervalo va de $0$ a $x$. Luego, para hallar el recorrido de la segunda integral $dx$, observamos entre qué valores horizontales existen esas líneas verticales dentro del triángulo, las cuales empiezan en $x = 0$ y terminan en $x = 1$,
+\begin{align*}
+    \prob{X > Y}
+    &= \int_{0}^{1} \int_{0}^{x} \frac{6x^2 + 3xy}{7}\,dy\,dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left[\int_{0}^{x} \left(6x^2 + 3xy\right)dy\right] dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left. \left(6x^2 y + 3x\frac{y^2}{2}\right) \right|_{y=0}^{y=x} dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left[ \left(6x^2(x) + \frac{3}{2}x(x)^2\right) - \left(6x^2(0) + \frac{3}{2}x(0)^2\right) \right] dx \\
+    &= \frac{1}{7} \int_{0}^{1} \left(6x^3 + \frac{3}{2}x^3 - 0\right) dx \\
+    &= \frac{1}{7} \int_{0}^{1} \frac{12 + 3}{2}x^3\,dx = \frac{1}{7} \cdot \frac{15}{2} \int_{0}^{1} x^3\,dx = \frac{15}{14} \int_{0}^{1} x^3\,dx \\
+    &= \frac{15}{14} \left. \frac{x^4}{4} \right|_{0}^{1} \\
+    &= \frac{15}{14} \left(\frac{1^4}{4} - \frac{0^4}{4}\right) = \frac{15}{14} \cdot \frac{1}{4} = \frac{15}{56} \approx 0{,}2679
+\end{align*}
+
+Si por el contrario hubiéramos planteado la integral partiendo primero con $dx$ y luego $dy$, trazaríamos una línea horizontal dentro del triángulo, la cual entraría por la izquierda en la recta $x = y$ y saldría por la derecha en $x = 1$, mientras que en vertical esas líneas irían desde $y = 0$ hasta $y = 1$, obteniendo exactamente el mismo volumen mediante $\int_{0}^{1}\int_{y}^{1} \frac{6x^2 + 3xy}{7}\,dx\,dy = \frac{15}{56}$.
+
+\vspace{2mm}
+\subtituloItem{(f) Cálculo de $\prob{X = Y}$}
+
+Como $(X, Y)$ es una variable aleatoria conjunta continua, la probabilidad de cualquier región que no ocupa área en el plano $xy$ es nula. En $\mathbb{R}^3$, levantar la superficie sobre la recta $X = Y$ de grosor cero genera una lámina plana sin volumen. Si planteamos los límites partiendo primero con $dy$, una línea vertical en cualquier $x \in (0, 1)$ toca la recta $y = x$ en un único punto, por lo que empieza y termina en $y = x$, mientras que $x$ recorre de $0$ a $1$. Si partimos al revés con $dx$, una línea horizontal empieza y termina en $x = y$ mientras $y$ recorre de $0$ a $1$. En ambos órdenes los límites internos coinciden,
+\begin{equation*}
+    \prob{X = Y} = \int_{0}^{1}\int_{x}^{x} f_{XY}(x, y)\,dy\,dx = \int_{0}^{1}\int_{y}^{y} f_{XY}(x, y)\,dx\,dy = 0
+\end{equation*}
+
+\conclusion{La función dada es una fdp conjunta continua válida sobre $(0, 1) \times (0, 2)$ porque su volumen total en $\mathbb{R}^3$ es $1$, y la probabilidad sobre cualquier evento de área cero como $X = Y$ es nula.}
+
+\begin{cajaNota}
+\textbf{Truco para hallar los límites de integración en cualquier región}
+\par\vspace{1.5mm}
+Para no equivocarte al plantear una integral doble sobre cualquier dibujo en el plano $xy$, recuerda dos reglas simples. Primero, los límites de la integral de \textbf{afuera} siempre son números constantes, mientras que los límites de la integral de \textbf{adentro} pueden depender de la variable de afuera. Segundo, usa el método de la flecha según el diferencial que pongas primero.
+\begin{itemize}
+    \item Si pones primero $dy$ en el orden $dy\,dx$, traza \textbf{flechas verticales hacia arriba} dentro de la región. La curva donde entra la flecha es el límite inferior de $y$, la curva donde sale es el límite superior de $y$, y los extremos izquierdo y derecho de la figura son los números de $x$.
+    \item Si pones primero $dx$ en el orden $dx\,dy$, traza \textbf{flechas horizontales hacia la derecha}. La curva donde entra la flecha es el límite inferior de $x$, la curva donde sale es el límite superior de $x$, y el punto más bajo y más alto de la figura son los números de $y$.
+\end{itemize}
+Si al trazar las flechas en una dirección notas que la curva de entrada o salida cambia a mitad de camino, prueba cambiar el orden de integración, pasando de $dy\,dx$ a $dx\,dy$ o viceversa, para no tener que dividir la integral en dos partes.
+\end{cajaNota}
+
+\end{document}
